@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026年最值得推荐的10篇Agent技术顶会论文</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>2026年最值得推荐的10篇Agent技术顶会论文</h1>
+<p class="sub">Leon（Agent 平台首席架构师）2026-11-29 盘点 ICLR/ICML/ACL/NeurIPS 2026 十篇 Agent 核心论文：DGM 自我进化、FoldGRPO 上下文折叠、AgeMem 统一记忆、HiPER 分层 RL、ReTool 工具策略 RL、MOSAIC 安全，每篇讲背景、方法、实验数字与边界，最后给出六条技术趋势与三环参考架构。做 Agent infra 与后训练的人，一篇顶十篇论文精读。</p>
+<p class="meta">2026-11-30</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2109975075017462448">https://zhuanlan.zhihu.com/p/2109975075017462448</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 开篇问题：Agent 做完 100 个任务，第 101 个会更聪明吗？</h2>
+<ul>
+<li>现状：Agent 积累了交互与反馈，却常常从头再来</li>
+<li>2026 年顶会论文的共同转向：把手写控制策略变成可选择、可训练、可搜索的机制</li>
+<li>作者 Leon：Agent 平台首席架构师，openEuler ANSE SIG 发起人；数据核查于 2026-11-25</li>
+</ul>
+<h2>2. 上下文与记忆：管理信息生命周期</h2>
+<ul>
+<li>Context Folding（ICML 2026）：Branch 展开子轨迹、Fold 在语义边界收回结论，FoldGRPO 以过程奖励学习何时分支与收尾；32K 主动上下文在 BrowseComp-Plus 62.0%、SWE-Bench Verified 58.0%，胜过 327K 的 ReAct+GRPO</li>
+<li>AgeMem（ACL 2026）：长短期记忆统一动作空间（Add/Update/Delete/Retrieve/Summary/Filter），三阶段训练 + 逐步 GRPO 把终态奖励回传到早期记忆决策</li>
+</ul>
+<h2>3. 规划与执行：分层决策</h2>
+<ul>
+<li>HiPER（ICML 2026）：KEEP/SWITCH 双时间尺度策略 + 分层优势估计 HAE，把“子目标错了还是执行错了”分开归因；ALFWorld 97.4%、WebShop 83.3%</li>
+<li>MAS-Orchestra（ICML 2026）：编排器一次生成完整协作描述，GRPO 学习编排策略；MASBENCH 从深度、跨度、广度、并行、鲁棒五维受控评测，多智能体增益取决于任务结构而非数量本身</li>
+</ul>
+<h2>4. 工具与经验：从调用到学会策略</h2>
+<ul>
+<li>ReTool（ICLR 2026）：代码执行进 RL 训练，AIME 32B 达 67%（400 步），纯文本 RL 基线 40%（1080 步）</li>
+<li>Early Experience（ICML 2026）：从专家状态出发试别的动作，收集真实下一状态；隐式世界建模与自我反思，WebShop 自我反思 62.2% vs 模仿学习 51.6%</li>
+<li>SkillRL（NeurIPS 2026）：教师把成败轨迹蒸馏成 SkillBank 条件规则，内层 GRPO 更新策略、外层循环修订技能，经验表示压缩 10–20 倍</li>
+</ul>
+<h2>5. 自我进化、编译与安全</h2>
+<ul>
+<li>DGM 达尔文哥德尔机（ICLR 2026）：Agent 作为可修改代码库，版本档案 + 进化树验证候选，SWE-bench 20.0%→50.0%、Polyglot 14.2%→30.7%</li>
+<li>Agent JIT Compilation（ICML 2026）：把任务编译成可执行程序，JIT-Planner 相对 Browser-Use 提速 10.4 倍、准确率 +28 个百分点</li>
+<li>MOSAIC（ICML 2026）：Plan—Check—Act/Refuse 每步安检，偏好 RL 训练，有害行为最多降 50%，正常任务性能不降</li>
+</ul>
+<h2>6. 综合：六大趋势与三环参考架构</h2>
+<ul>
+<li>六大趋势：分层规划、主动折叠上下文、自主记忆读写、工具策略学习、自适应编排、经验驱动持续学习</li>
+<li>三环架构：任务执行环、经验积累环、系统优化环，三环协作但边界清晰</li>
+<li>结语：下一代 Agent 的能力来自能够被管理和改进的执行系统；自我改进必须回答改进是否真实、是否泛化、是否引入新风险</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[问题：Agent 做 100 个任务后会更聪明吗] --&gt; B[上下文：Context Folding 主动折叠]
+    B --&gt; C[记忆：AgeMem 统一长短期记忆]
+    C --&gt; D[规划：HiPER 分层 KEEP/SWITCH]
+    D --&gt; E[协作：MAS-Orchestra 自适应编排]
+    E --&gt; F[工具：ReTool 学会工具策略]
+    F --&gt; G[经验：Early Experience + SkillRL 蒸馏技能]
+    G --&gt; H[进化：DGM 代码级自我改进]
+    H --&gt; I[编译：Agent JIT 把任务变成程序]
+    I --&gt; J[安全：MOSAIC 每步检查再行动]
+    J --&gt; K[结论：能力来自可管理、可改进的执行系统]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">Agent</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-11-30</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

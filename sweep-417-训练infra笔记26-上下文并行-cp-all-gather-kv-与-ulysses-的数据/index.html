@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>训练infra笔记26：上下文并行 CP——All-Gather KV 与 Ulysses 的数据流、反向通信和显存实测</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>训练infra笔记26：上下文并行 CP——All-Gather KV 与 Ulysses 的数据流、反向通信和显存实测</h1>
+<p class="sub">炼金术士的训练 infra 笔记第 26 篇（2026-11-09）：从第一性原理拆解上下文并行 CP 的两种机制——All-Gather KV 按 query token 分工、Ulysses 按 head 分工——给出通信量公式、反向梯度路由、8×H100 实测显存与步时，并对照 TorchTitan 实现。长上下文训练的硬核实战参考。</p>
+<p class="meta">2026-11-29</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2103420184694354054">https://zhuanlan.zhihu.com/p/2103420184694354054</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 前提：为什么需要上下文并行 CP</h2>
+<ul>
+<li>CP 按 token 切一条长序列，DP 按样本切；假设单序列、标准 MHA、无 TP/GQA/dropout</li>
+<li>因果注意力跨分片依赖：全局 token 6 必须看到 key 0–6，softmax 分母要覆盖全部有效 key</li>
+<li>Q/K/V 是逐 token 线性投影，Q 的归属跟本地 X 走；RoPE 需用正确 position ID</li>
+</ul>
+<h2>2. All-Gather KV：按 query token 分工</h2>
+<ul>
+<li>每卡保留本地 Q，all-gather 全部 K/V：Q 为 [T/P, H, D]，K/V 变为 [T, H, D]</li>
+<li>mask 必须用全局位置：本地下三角是错的；用 FlashAttention 右下对齐因果 mask</li>
+<li>负载不均：T=8、P=2 时每 head 有效对数 rank0=10、rank1=26；Head-Tail / PTRR 是 token 分配策略</li>
+</ul>
+<h2>3. Ulysses：按 head 分工，两次布局交换</h2>
+<ul>
+<li>各 head 的注意力相互独立（输出投影才混合 head）</li>
+<li>第一次 all-to-all：[T/P, H, D] → [T, H/P, D]，每卡拿到全部 token、部分 head</li>
+<li>第二次 all-to-all 把输出按 token 送回原主：[T, H/P, D] → [T/P, H, D]；正向共 4 次集合通信</li>
+</ul>
+<h2>4. 反向：两种梯度通信完全不同</h2>
+<ul>
+<li>AG KV：同一 K/V 被多卡 query 用，反向是 reduce-scatter 求和 dK/dV；dQ 留本地</li>
+<li>Ulysses：反向是逆向 all-to-all，布局置换是一一对应，无需额外求和</li>
+<li>参数梯度：dW_Q(global) = Σ_rank dW_Q(local)，CP 组内 FP32 all-reduce 同步；loss 除以全局元素数后不要再除以 P</li>
+</ul>
+<h2>5. 通信量公式（正向，MHA）</h2>
+<ul>
+<li>V_AG = 2·T·Hkv·D·s·(P−1)/P；V_U = 2·T·(Hq+Hkv)·D·s·(P−1)/P²；比值 = (1+Hq/Hkv)/P</li>
+<li>T=8192、H=16、D=64、BF16：P=2 时 16 vs 16 MiB；P=4 时 24 vs 12；P=8 时 28 vs 7</li>
+<li>GQA 会翻转结论：Hq=32、Hkv=8、P=4 时比值 5/4；MQA 单 KV head 无法直接按 head 切</li>
+</ul>
+<h2>6. 显存实测：理论与实测相反</h2>
+<ul>
+<li>8×H100 80GB，T=2048/8192，CP=2/4/8；T=8192 时 AG KV 峰值 308/196/140 MiB，Ulysses 404/340/312 MiB</li>
+<li>作者明确：未做 profiler 归因，收发缓冲、连续拷贝、autograd 保存值只是可能原因；不证明 Ulysses 一定更费显存</li>
+</ul>
+<h2>7. 正确性与步时</h2>
+<ul>
+<li>10 次 SGD 更新、2% 误差阈值全部通过，参数梯度最大相对 L2 误差约 0.408%</li>
+<li>步时：T=2048 时 AG KV 更快，T=8192 时 Ulysses 更快，但差距小、轮次中位数有重叠</li>
+</ul>
+<h2>8. 落地 TorchTitan</h2>
+<ul>
+<li>三层配置：CP 机制 / 注意力路径（FlexAttention BlockMask 或 Varlen）/ token 分配（contiguous / Head-Tail / PTRR）</li>
+<li>Ulysses 要求 Q、KV head 数均可被 TP×CP 整除；AG KV 的 FlexAttention 路径要求全局 Q 可被 CP×Q block 整除</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[长序列切分到多卡：CP 按 token 或按 head 分工] --&gt; B[All-Gather KV：每卡留本地 Q，收齐全局 K/V]
+    B --&gt; C[Ulysses：两次 all-to-all 换布局，按 head 分工]
+    C --&gt; D[反向：AG KV 用 reduce-scatter 求和 dK/dV；Ulysses 沿原路返回梯度]
+    D --&gt; E[参数梯度再按实际布局汇总，才能正确更新]
+    E --&gt; F[通信量：MHA 下 Ulysses/AG KV = 2/P；GQA 下结论会翻转]
+    F --&gt; G[实测反直觉：教学实现里 Ulysses 峰值显存反而更高]
+    G --&gt; H[落地：TorchTitan 三层配置——机制 / 注意力路径 / token 分配]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">训练Infra</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-11-29</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

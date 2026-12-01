@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vLLM × Mooncake：用分布式 KV Cache Pool 服务大规模 Agentic 推理</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>vLLM × Mooncake：用分布式 KV Cache Pool 服务大规模 Agentic 推理</h1>
+<p class="sub">vLLM 官方文章：分析 610 条真实 Codex/GPT-5.4 agentic trace，发现上下文 12K 涨到 80K 但每轮新增仅约 2,242 token、输入输出比 131:1，共享前缀复用是关键；本地 KV offload 受容量逐出与跨实例 miss 制约，于是用 Mooncake Store 做集群级分布式 KV Cache Pool，GPUDirect RDMA 零拷贝传输，实测吞吐 3.8x、P50 TTFT 降 46x、命中率 1.7%→92.2%。做推理优化与 Agent infra 的人必读的一手实战。</p>
+<p class="meta">2026-11-30</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2037134159764838388">https://zhuanlan.zhihu.com/p/2037134159764838388</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. Agentic 流量和以前不一样</h2>
+<ul>
+<li>长程多轮循环：推理步（处理上下文、产生中间思考）与行动步（调工具、收外部输出）交替</li>
+<li>610 条真实 Codex / GPT-5.4 trace（SWE-bench Pro，HuggingFace 开源）：中位 33 轮，上下文中位从 12K 涨到 80K，第 30 轮时典型 80K、最高超 180K</li>
+</ul>
+<h2>2. Trace 解剖：131:1 的复用机会</h2>
+<ul>
+<li>每轮平均只新增约 2,242 token，输入输出 token 比高达 131:1</li>
+<li>几乎每次 prefill 都在重算共享前缀（系统提示、技能/记忆、之前轮次），真正新的只有几百到几千 token</li>
+<li>结论：缓存住前缀，每轮只付增量成本</li>
+</ul>
+<h2>3. 本地 KV offload 的两个硬上限</h2>
+<ul>
+<li>容量与逐出：100K 上下文的 KV 是 GB 级（Kimi-2.5 FP8 约 3.8 GB），忙实例很快逐出</li>
+<li>跨实例 miss：路由把同一会话下一轮发到别的实例，前缀只能从头重算</li>
+<li>推论：推理服务不能再是一组孤立的 vLLM 副本，需要集群共享的 KV 缓存池</li>
+</ul>
+<h2>4. 架构：vLLM × Mooncake Store</h2>
+<ul>
+<li>Mooncake Store：开源高性能 KV 缓存传输与分布式存储库（此前经 MooncakeConnector 用于 PD 分离）</li>
+<li>Master：管 KV 块元数据（hash、大小）、服务发现、客户端健康与死节点清理</li>
+<li>各 GPU 节点嵌 Mooncake 客户端，管本地 CPU/DRAM/SSD，节点间 RDMA 连成一个分布式池</li>
+<li>调度侧：新请求按 token 块 hash 查 Master，命中情况指导调度；Worker 侧：GPU KV 显存注册为 RDMA buffer，GPUDirect RDMA 在 GPU HBM 与远端 CPU 内存间直搬</li>
+</ul>
+<h2>5. 三个关键机制</h2>
+<ul>
+<li>零拷贝：无 staging buffer、不占 SM，对大量小 KV 块也高效；Transfer Engine 多网卡聚合 + 拓扑感知选路</li>
+<li>全异步：所有 RDMA 操作走专用后台 IO 线程，不阻塞 CPU 路径与 GPU kernel launch</li>
+<li>MultiConnector：PD 分离与分布式池并行——prefill 写池同时备给 PD 连接器，decode 的写入对 prefill 立即可见，prefill 从池加载前缀再交给 decode</li>
+</ul>
+<h2>6. 实测数字</h2>
+<ul>
+<li>真实 Codex trace（Kimi-2.5 NVFP4、GB200、1P1D、12 卡）：吞吐 3.8x，P50 TTFT 降 46x，端到端延迟降 8.6x；命中率从 1.7%（仅系统提示）跃升至 92.2%（数据集可达 94.2%）</li>
+<li>对照扩展测试（合成 Codex 式负载，75→375 会话，12→60 卡，刻意 hostile 的轮询路由）：各规模命中率均 95%+，吞吐近线性扩展</li>
+</ul>
+<h2>7. 后续工作</h2>
+<ul>
+<li>分布式磁盘 offload（NVMe SSD/分布式文件系统）、混合注意力模型的 KV offload、缓存感知路由、多节点 NVLink 与 DualPath 式多路并行加载</li>
+<li>实现：vllm-project/vllm PR #40900</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[Agentic 推理：多轮循环，上下文 12K 涨到 80K] --&gt; B[每轮新增仅约 2242 token，输入输出比 131:1]
+    B --&gt; C[机会：共享前缀复用，缓存后每轮只算增量]
+    C --&gt; D[本地 offload 两瓶颈：容量逐出 + 跨实例 miss]
+    D --&gt; E[解法：Mooncake Store 集群级分布式 KV Cache Pool]
+    E --&gt; F[Master 管元数据与发现，节点客户端管本地 DRAM/SSD]
+    F --&gt; G[GPUDirect RDMA 零拷贝搬运 KV 块，不占 SM]
+    G --&gt; H[全异步传输 + MultiConnector 兼容 PD 分离]
+    H --&gt; I[实测：命中率 1.7% 升至 92.2%，吞吐 3.8x，P50 TTFT 降 46x]
+    I --&gt; J[60 卡规模仍 95%+ 命中率，近线性扩展]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">推理优化</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-11-30</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

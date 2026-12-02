@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我们能看见力了</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · B站推荐</div>
+<h1>我们能看见力了</h1>
+<p class="sub">SteveMould 12:49 硬核物理科普：用偏振片 + 光弹性让颗粒材料里的力链肉眼可见，从偏振光原理、双折射讲到拱形力链、漏斗堵塞，最后用剪切层解释湿沙踩下去反而变干。第一性原理解释，配中英双语字幕。视频内容已完整听看；评论区仅读到前几条（其余需登录查看）。</p>
+<p class="meta">2026-12-02</p>
+</div>
+<div class="src">原文链接：<a href="https://www.bilibili.com/video/BV1Ab1YzaESm">https://www.bilibili.com/video/BV1Ab1YzaESm</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 开场：看不见的力</h2>
+<ul>
+<li>两号橡胶圆片被机械臂挤压：有的圆片还能晃动抽出（像积木游戏），有的纹丝不动</li>
+<li>戴上偏振眼镜：整片圆片网都在受压，但全部力只走少数几条力链</li>
+</ul>
+<h2>2. 单个圆片：偏振光如何显形</h2>
+<ul>
+<li>圆片放平板屏幕上，透过太阳镜（第二片偏振片）看；手指一捏，应力集中处变暗</li>
+<li>平板屏幕为什么出偏振光：前表面是拉伸的长链分子膜（PVC），沿链方向的电场分量被自由电子吸收，横向分量通过</li>
+</ul>
+<h2>3. 光弹性与双折射：挤压改变偏振</h2>
+<ul>
+<li>未挤压：橡胶分子链随机取向，各方向偏振光通过无差别</li>
+<li>挤压：分子链沿受力方向取向，像弱化版偏振片——沿该方向的偏振光被减速</li>
+<li>模型：两组刚度不同的弹簧；光速差使出射光变圆偏振；再加压则转 90° 线偏振，被第二片偏振片挡住而变暗</li>
+<li>持续加压：中心明暗反复翻转并向外迁移成条纹；硬塑料冷却时锁住内应力，暗区预示未来断裂处；玻璃同样适用</li>
+</ul>
+<h2>4. 从圆片到颗粒介质：拱</h2>
+<ul>
+<li>点戳圆片堆：力链如闪电般放射</li>
+<li>人类几千年的拱桥/高架桥就是主动搭出的力链，把力导向地面；悬链线（双曲余弦）是拱的理想形状</li>
+<li>三维受压的球体形成近似拱形的力链（有正有倒有侧向），邻近圆片提供少量侧向支撑防屈曲</li>
+</ul>
+<h2>5. 点载荷与漏斗堵塞</h2>
+<ul>
+<li>点载荷：力链自受力点放射如闪电</li>
+<li>漏斗比单个颗粒宽仍会堵：力链在开口上架起拱（vaulting），托住上方全部圆片</li>
+</ul>
+<h2>6. 收尾：湿沙为什么踩下去变干</h2>
+<ul>
+<li>反直觉：湿海绵一按周围更湿，湿沙却在脚边变干</li>
+<li>常见解释（受压膨胀，dilatancy）大体对，但「沙已最密、压了只能更疏」的理由不成立——摩擦使沙达不到最密，扭动还能再压实出水</li>
+<li>关键在边界：脚下是拱与柱构成的密实区，旁边是长力链区；长力链出现在剪切区</li>
+<li>脚边剪切层：下压的沙体与静止沙体摩擦，剪切迫使颗粒滑出密排，间隙变大，水被吸入脚旁而非脚下区域</li>
+<li>脚下密实区实为倒置的锥形</li>
+<li>结论：应力不均匀扩散，几乎全部载荷走细而分叉的力链，其余颗粒几乎不承力</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[橡胶圆片受压] --&gt; B[偏振片下看见力链]
+    B --&gt; C[原理：偏振光 + 光弹性双折射]
+    C --&gt; D[挤压使分子链取向 光速差改变偏振]
+    D --&gt; E[力链成拱 把载荷导向地面]
+    E --&gt; F[点载荷放射如闪电 漏斗口拱起堵塞]
+    F --&gt; G[湿沙之谜：脚边变干]
+    G --&gt; H[剪切层颗粒滑出密排 间隙变大]
+    H --&gt; I[水被吸入脚旁剪切区 而非脚下]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">物理</span><span class="tag">科普</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-02</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

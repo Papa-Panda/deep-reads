@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>万字长文谈pi agent context 管理</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>万字长文谈pi agent context 管理</h1>
+<p class="sub">以 pi agent 为案例的 1.4 万字长文：把 Skill 是 Prompt 还是 Context 的争论重框为上下文管理问题，从 KV-cache 友好的三原则、会话与运行时分层、工具输出预算、两级容错，一直讲到 compaction 的完整算法——压缩不是截断，而是把远期历史从高成本原始消息变成低成本结构化续跑状态。做 Agent harness 与上下文工程的人值得精读。</p>
+<p class="meta">2026-12-03</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2077441274156790849">https://zhuanlan.zhihu.com/p/2077441274156790849</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 问题的重框：Prompt vs Context</h2>
+<ul>
+<li>Prompt 是相对静态的指令设计；Context 是执行中动态累积的信息环境</li>
+<li>每次 LLM 调用的上下文由五部分组成：System Prompt、Tool Definitions、User Messages、Assistant Messages、Tool Results</li>
+<li>三方分工：Model 决策下一步；Harness 组装管理上下文并执行工具；Environment 持有真实状态</li>
+</ul>
+<h2>2. KV-cache 友好的三原则</h2>
+<ul>
+<li>静态前缀保持稳定，动态信息追加在尾部</li>
+<li>用标准消息结构，不手拼 prompt</li>
+</ul>
+<h2>3. 以 pi agent 为案例：会话结构</h2>
+<ul>
+<li>AgentSession（单会话控制器：prompt / abort / continue、任务队列、重试、compaction）vs AgentSessionRuntime（生命周期容器 + Services：cwd、settingsManager、modelRuntime、resourceLoader）</li>
+<li>切换会话时重建 Services，避免串用别项目的配置、技能与扩展</li>
+<li>上下文标准化为 {systemPrompt, messages}：UserMessage、AssistantMessage（文本与工具调用混合）、ToolResultMessage 以 toolCallId 关联</li>
+<li>Skill 两段式进入：系统提示里先放索引（名称/描述/位置），按需再读完整 SKILL.md</li>
+</ul>
+<h2>4. 长任务的上下文累积与预算</h2>
+<ul>
+<li>runLoop 追加消息到 agent.state.messages；agent_end 只结束一轮，不清上下文</li>
+<li>工具输出预算：截断为预览（2000 行 / 50KB），全文落盘临时文件按需读</li>
+</ul>
+<h2>5. 容错：两级 failover</h2>
+<ul>
+<li>provider 级：同一模型输入重试</li>
+<li>session 级：回滚失败的 assistant 消息，从最后有效上下文重建</li>
+</ul>
+<h2>6. Compaction：不是截断，是表示变换</h2>
+<ul>
+<li>触发点：run 后、新 prompt 前、手动 /compact；切点永不落在 Tool Result 上</li>
+<li>切到半截 turn 时补 split-turn 摘要；摘要增量合并、有预算上限</li>
+<li>确定性事实（读过 / 改过的文件）程序化保留，不靠 LLM 摘要</li>
+<li>摘要由循环外单次独立 LLM 调用生成；重建状态为 [CompactionSummary, ...RecentMessages]，压缩记录持久化</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[每次 LLM 调用：上下文 = 五部分] --&gt; B[Model 决策下一步]
+    B --&gt; C[Harness 组装上下文并执行工具]
+    C --&gt; D[Environment 持有真实状态]
+    D --&gt; E[runLoop 追加消息进 agent.state.messages]
+    E --&gt; F{上下文超预算？}
+    F --&gt;|否| B
+    F --&gt;|是| G[Compaction：选切点 不落在 Tool Result]
+    G --&gt; H[半截 turn 补摘要 确定性事实程序化保留]
+    H --&gt; I[循环外单次 LLM 调用生成摘要]
+    I --&gt; J[重建状态：摘要 + 近期消息]
+    J --&gt; B
+    E --&gt; K[工具输出超预算：截断预览 + 全文落盘按需读]
+    C --&gt; L{调用失败？}
+    L --&gt;|provider 级| M[同一输入重试]
+    L --&gt;|session 级| N[回滚失败消息 从最后有效上下文重建]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">Agent</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-03</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

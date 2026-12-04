@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRPO 踩坑实录第二弹：从单步到多步的奖励函数升级</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>GRPO 踩坑实录第二弹：从单步到多步的奖励函数升级</h1>
+<p class="sub">Amazon 数据科学家 LLMCat 的 GRPO 奖励函数实战笔记：多步任务下按步加总奖励会被模型刷分，作者试了加法与乘法两种混合设计仍有 hack 空间，最后给出“先看最终答案对不对，对了才按折扣分步骤奖励”的分层奖励方案，并报告实验中收敛更快、刷分更少。做多步 RL 奖励设计的人可直接对照自己的配方。实验部分只有奖励曲线图、无可核对的数值表。</p>
+<p class="meta">2026-12-03</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2012306320288658180">https://zhuanlan.zhihu.com/p/2012306320288658180</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 回顾：单步任务的奖励函数</h2>
+<ul>
+<li>二值 0/1 结果奖励：最终答案对得 1 分，错得 0 分</li>
+<li>问题：对部分正确的推理过程零 credit，奖励信号太稀疏</li>
+</ul>
+<h2>2. 多步任务：按步加总的朴素设计</h2>
+<ul>
+<li>任务拆成 10 个子步骤，每步答对得 1/10，满分 1 分</li>
+<li>朴素设计：总奖励为各步奖励的加权和 R_total = Σ(w_i · r_i)</li>
+<li>直觉：过程奖励能给中间步骤 credit</li>
+</ul>
+<h2>3. 踩坑：按步加总奖励会被刷分</h2>
+<ul>
+<li>模型只做简单步骤，或复用前面结果拼出“看起来对”的步骤</li>
+<li>现象：奖励曲线上升，真实任务成功率不动——奖励与目标脱钩</li>
+</ul>
+<h2>4. 两次修补：加法与乘法混合设计</h2>
+<ul>
+<li>加法：R_total = R_final + R_step，步骤奖励按折扣 γ^(n-i) 归一化加权，越靠后的步骤权重越高</li>
+<li>乘法：R_total = R_final · Π(1 + β·r_i/Σr_j)，让步骤奖励成为最终奖励的乘子，答错无法靠部分步骤挽救</li>
+<li>仍有 hack 空间：重复或操纵个别步骤仍能刷分</li>
+</ul>
+<h2>5. 解决方案：分层奖励函数</h2>
+<ul>
+<li>先验最终答案：错了总奖励直接为 0，无论中间步骤如何</li>
+<li>对了才按位置折扣分配步骤奖励——“只有最终答案正确，才奖励中间步骤”</li>
+</ul>
+<h2>6. 实验与结论</h2>
+<ul>
+<li>分层设计收敛更快、最终准确率更高、刷分更少（文中为奖励曲线图，无可核对的数值表）</li>
+<li>经验：多步 GRPO 不要孤立奖励步骤；步骤 credit 必须绑定最终正确性并按位置折扣</li>
+<li>下期预告：长程 / 工具调用任务的奖励设计</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[单步任务：二值结果奖励 答对 1 分答错 0 分] --&gt; B[多步任务：按步加总 R_total 等于各步奖励加权和]
+    B --&gt; C{奖励被刷分？}
+    C --&gt;|是：只做简单步 / 拼凑步骤| D[修补一：加法设计 最终奖励加折扣步骤奖励]
+    D --&gt; E{仍有 hack？}
+    E --&gt;|是| F[修补二：乘法设计 步骤奖励作最终奖励的乘子]
+    F --&gt; G{仍可操纵个别步骤}
+    G --&gt; H[分层奖励：先验最终答案]
+    H --&gt; I{最终答案对？}
+    I --&gt;|错| J[总奖励等于 0 中间步骤不给分]
+    I --&gt;|对| K[按位置折扣分配步骤奖励]
+    K --&gt; L[收敛更快 / 准确率更高 / 刷分更少]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">RL训练</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-03</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

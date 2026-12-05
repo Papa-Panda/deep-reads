@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Infra Agentic 研发：方法和方向</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>AI Infra Agentic 研发：方法和方向</h1>
+<p class="sub">一线 Infra 从业者 15 天狂蹬 neon 的实战手记：Agent 自己规划、包办 CI/CD 与 KV Cache 调优，五种稀疏注意力跨五类硬件并行适配近 SOTA，附四模型分工与 TPS 200→400 目标；但框架级分布式设计仍靠人，RSI 瓶颈在架构质量与资深人审。做 Agent 后训练与 RL infra 的人值得精读。</p>
+<p class="meta">2026-12-04</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2111554961293177268">https://zhuanlan.zhihu.com/p/2111554961293177268</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 新体验：15 天狂蹬 neon</h2>
+<ul>
+<li>完全许愿：不用写 PLAN，Agent 自己规划，可连续跑 3 天直到额度烧完</li>
+<li>端到端优化不止 kernel：CI/CD、精度验收、压测全包，还主动调 KV Cache 与流量调度，自创 RadixTree 优化技巧</li>
+<li>赛马结论：neox 擅长宏观架构设计，国模快在实现细节 → 作者发明“伴随优化”模式（约 A2A）</li>
+<li>人仍要审：代码好到 bug 难找，关键是拆 PR、反复让 Agent 自审</li>
+<li>短板：compaction 太聪明、记忆机制需手搭；Google 账号风控变严</li>
+</ul>
+<h2>2. 老经验：国模 kernel 研发</h2>
+<ul>
+<li>不需要专用 KDA：KernelWiki + ncu-report + 充足测试资源 + Agent 赛马即可接近 SOTA</li>
+<li>五种稀疏注意力并行适配：HySparse2（读论文实现）、厂商 Sparse（读 spec PDF）、MSA、QSA（读 HF 定义）、另一 SA（先于 transformers 发布猜实现）</li>
+<li>跨 H20 / PPU M890 / APU / BPU / CPU 五类硬件同时优化</li>
+<li>RTP-LLM on JAX：GLM-5.3、KIMI-K3、Qwen3.8-next 的 flash + PD + KV cache 复用轻松完成</li>
+<li>失败案例：H20 算力“提升”失败，驱动搞坏后 Agent 无法自启云实例、无法 RSI</li>
+</ul>
+<h2>3. model forward：人审在环 + 充足测试资源</h2>
+<ul>
+<li>RTP-LLM $adapt-model skill + Agent Loop：全特性模型适配 + 全量 Triton fuse + 高性能 kernel 集成</li>
+<li>few-shot prompt：GPU 部分整图优化 30%</li>
+</ul>
+<h2>4. framework / 分布式架构：人仍是瓶颈</h2>
+<ul>
+<li>PD + KV cache + 调度 + 并行 + 模型组合太复杂，模型心智模型不够</li>
+<li>chunked prefill 只做出基础版，bug 肉眼可见</li>
+</ul>
+<h2>5. 模型分工</h2>
+<ul>
+<li>Qwen-3.8 MAX / GLM-5.3：主力执行，快、AI infra 强，但会漏指令，需人提醒反思</li>
+<li>Codex + GPT 6.1 Astra：慢、谨慎、分析细，做 review 与疑难 bug</li>
+<li>KIMI-K3：慢、AI infra 强，review 替补</li>
+<li>DeepSeek V4.1：快，日常运维与脚本，不宜做主力研发</li>
+</ul>
+<h2>6. 当下问题与未来方向</h2>
+<ul>
+<li>Human in Review Loop：架构质量决定 RSI 能否规模化，资深架构师稀缺</li>
+<li>CLI 化 / 黑屏化：资源管理、机器登录、模型下载存储要加速，UI 与长鉴权链是阻力</li>
+<li>测试资源与稳定性：70% 时间在 LLM，30% 在 toolcall；UT CI/CD 与精度/性能测试决定 50% 迭代效率</li>
+<li>TPS：80 不够，200 成常态，400+ 才算高速</li>
+<li>token 总量不足：国模额度要足，opus / gemini / codex 额度也要补</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[问题 Agent 能否真做 AI Infra 研发] --&gt; B[新体验 15 天狂蹬 neon]
+    B --&gt; C[完全许愿 Agent 自己规划 连跑 3 天]
+    C --&gt; D[端到端优化 CI CD 精度验收 压测]
+    D --&gt; E[主动调 KV Cache 与流量调度 自创 RadixTree 优化]
+    B --&gt; F[赛马结论 neox 擅架构 国模快在实现]
+    F --&gt; G[伴随优化模式 约 A2A]
+    A --&gt; H[老经验 国模 kernel 研发]
+    H --&gt; I[五种稀疏注意力并行适配]
+    I --&gt; J[跨五类硬件 近 SOTA]
+    H --&gt; K[RTP-LLM 适配 GLM KIMI Qwen]
+    A --&gt; L[model forward 人审在环加充足测试]
+    L --&gt; M[全量 Triton fuse 整图优化三成]
+    A --&gt; N[框架分布式仍靠人]
+    N --&gt; O[PD KV cache 调度并行太复杂 chunked prefill 只出基础版]
+    E --&gt; P[瓶颈 RSI 能否规模化看架构质量]
+    G --&gt; P
+    O --&gt; P
+    P --&gt; Q[方向 人审在环 CLI 化 测试稳定性 TPS 200 到 400 加 token 额度]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">Agent Infra</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-04</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

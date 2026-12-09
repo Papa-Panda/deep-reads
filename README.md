@@ -218,6 +218,12 @@
 | sweep-100- | 深读 | [Claude Code源码曝光 底层技术硬核拆解：1884个文件背后，Anthropic如何构建Agent Runtime？](./sweep-100-claude-code源码曝光-底层技术硬核拆解-1884个文件背后-anthropic如何构建/) |  |
 | sweep-10-雪 | 深读 | [雪球 402127008 - 抓取受限](./sweep-10-雪球-402127008-抓取受限/) |  |
 | deepread-l | 深读 | [LangChain smithtune × 小米 HySparse2 深读](./deepread-langchain-smithtune-小米-hysparse2-深读/) |  |
+| 2026-12-09 | 扫读 | [把宇宙对半切分，直到普朗克长度 - Quantum Slice](./sweep-471-把宇宙对半切分-直到普朗克长度-quantum-slice/) | Quantum Slice 科普短片（旁白_B 搬运讲解）：把宇宙一次次对半切分，从可观测宇宙、宇宙网、银河系一路缩到地 |
+| 2026-12-09 | 扫读 | [On-policy 自蒸馏为什么会把思考模型训崩？](./sweep-470-on-policy-自蒸馏为什么会把思考模型训崩/) | momo 精讲 UT Austin 论文《Is On-Policy Self-Distillation Done Rig |
+| 2026-12-08 | 扫读 | [DeepSeek Harness背后的“心脏”：Cordis 到底是什么](./sweep-469-deepseek-harness背后的-心脏-cordis-到底是什么/) | yarkli 七章长文拆解 DeepSeek Harness 的底座 Cordis：从 Koishi 聊天机器人框架到统 |
+| 2026-12-08 | 扫读 | [Pegainfer: GLM-5.2 WideEP 深入](./sweep-468-pegainfer-glm-5-2-wideep-深入/) | SuSun 对 Pegainfer 服务 GLM-5.2 的实测拆解：单台 GB300 NVL72、FP8 下扫 EP4 |
+| 2026-12-08 | 扫读 | [用Fable思维链蒸馏让4B模型不再“雷霆大思考”，并让性能接近27B](./sweep-467-用fable思维链蒸馏让4b模型不再-雷霆大思考-并让性能接近27b/) | 林泽毅的完整可复现后训练实战：Claude Fable 结构化 CoT 蒸馏（SFT）→ OPSD 自蒸馏 → Deep |
+| 2026-12-08 | 扫读 | [基模面试被拷打：训练数据从哪来？从合成、验证到蒸馏](./sweep-466-基模面试被拷打-训练数据从哪来-从合成-验证到蒸馏/) | AI椰青翻译扩写张嘉欣 2026 年 7 月长文《Where Training Data Comes From》：训练数 |
 | 2026-12-08 | 扫读 | [为什么规模越大的模型蒸馏效果越好？OPD Scaling Law 论文解读](./sweep-465-为什么规模越大的模型蒸馏效果越好-opd-scaling-law-论文解读/) | 浙大博士生 colored-dye 亲解自己的论文《Scaling Properties of Same-Family  |
 | 2026-12-08 | 扫读 | [乞拉朋齐：地球雨极，地球上最疯狂的“水帘洞”长什么样？](./sweep-464-乞拉朋齐-地球雨极-地球上最疯狂的-水帘洞-长什么样/) | 两颗太阳Show 9 分钟实地科普：印度乞拉朋齐何以成为地球雨极——印度洋西南季风遇喜马拉雅南麓漏斗地形被迫抬升成暴雨， |
 | 2026-12-07 | 扫读 | [重新审视 Mid-training 阶段：为 Agentic RL 而做，并与其协同](./sweep-463-重新审视-mid-training-阶段-为-agentic-rl-而做-并与其协同/) | a'晨（97 赞、202 收藏）梳理的论文综述《Re-visiting Mid-training Stage: for  |

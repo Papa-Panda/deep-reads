@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基模面试被拷打：训练数据从哪来？从合成、验证到蒸馏</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎收藏</div>
+<h1>基模面试被拷打：训练数据从哪来？从合成、验证到蒸馏</h1>
+<p class="sub">AI椰青翻译扩写张嘉欣 2026 年 7 月长文《Where Training Data Comes From》：训练数据在六个阶段（预训练→mid-training→SFT→RL→Agent→蒸馏）到底是什么、谁来保证正确——三种监督来源（人/教师/世界）、合成八式、验证阶梯、容量差距 1.315、蒸馏 playbook 与评测污染检测，附面试问答附录。Jun 的 post-training 数据管线工作可直接当手册查。</p>
+<p class="meta">2026-12-08</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2113756014528968476">https://zhuanlan.zhihu.com/p/2113756014528968476</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 核心框架：数据问题只有一个</h2>
+<ul>
+<li>每个数据问题背后是同一个问题：每个训练阶段，什么算一条训练样本、谁保证它正确</li>
+<li>六个阶段六种“数据”：单位/来源/验证者/典型失败各不相同</li>
+<li>经济学倒置：越往上走，单样本验证成本高几个量级，样本数少几个量级——预训练买 10^9–10^10 文档近乎零验证；RLVR 买 10^3–10^5 prompt，每条要人写可验证 checker；Agent RL 买可执行软件</li>
+</ul>
+<h2>2. 三种监督来源与合成八式</h2>
+<ul>
+<li>人：演示/标注/偏好/品味——天花板无限、不可扩展</li>
+<li>教师：更强模型的输出——便宜可并行，天花板就是教师</li>
+<li>世界：编译器/单测/证明检查器/仿真器/环境——检查器写一次跑永远，能给人从未产出的行为打分</li>
+<li>关键洞见：教师最好的活是验证不是创作；最大的“合成数据”胜利其实是合成标签（FineWeb-Edu：Llama-3-70B 标注 46 万条）</li>
+<li>合成八式：策展手写 / 改写 / 蒸馏重标 / 自产自筛 / 逆向构造 / 种子条件扩多样性 / 进化升级难度 / Agent 管线生成，各有可预测的失败模式</li>
+<li>多样性才是紧约束：后训练逐级坍缩（诗歌任务多样性 45.4%→SFT 后 20.8%→DPO 后更低）；条件多样性与分布级提示不是一回事</li>
+</ul>
+<h2>3. 验证阶梯与两类错误</h2>
+<ul>
+<li>十种验证机制按单样本成本排序：选能约束你真正在乎的那类错误的最低一级，别“越高越好”</li>
+<li>错误不对称：规则验证器高精度（&gt;99%）低召回；有偏噪声会 steering 模型、无偏噪声只降性能</li>
+<li>验证地平线：验证器静态指标变好（召回 0.49→0.62），训出的模型反而更差</li>
+<li>便宜工具：对抗测试集 + oracle 通道</li>
+</ul>
+<h2>4. 预训练与 Mid-training</h2>
+<ul>
+<li>预训练：模型过滤是杠杆最大的旋钮；“质量”=“像任务”；AskLLM 与人标注一致性约 82% ROC-AUC，训出的模型却不如 fastText 分类器筛的</li>
+<li>去重非单调好：FineWeb 全局 MinHash 删掉早期爬取高达 90%，剩 4T token</li>
+<li>数据墙：索引网约 510T token → 质量调整后中位约 100T → 允许重复约 320T；4 epoch 内重复近乎免费</li>
+<li>模型崩塌是协议 bug 不是合成数据的属性：只在“替换”式递归训练下成立；“累积”式下测试误差有与迭代次数无关的上界</li>
+<li>混合比例实验会骗人：排序不变性失效——重复混杂、目标混合随规模移动、粒度敏感；DoReMi 同样通不过自检</li>
+<li>Mid-training：定义未定、配方未定、验证者最弱（proxy 评测 + replay 比例），却是面试问得最多的一段</li>
+<li>CPT：约三分之一的“灾难遗忘”其实是学习率调度问题；replay 比例应按分布偏移定</li>
+<li>知识注入“认得出≠答得出”：逐 token 背下 10 万篇传记却答不出问题；5 次改写 + 句序打乱把 QA 准确率 9.7%→96.6%</li>
+<li>EntiGraph：265 本冷门书 1.3M token，实体关系图组合覆盖做到约 56.2%（基座 +16.73），接近 RAG 的 60.35</li>
+<li>长上下文是造出来的：500M token 解锁大部，5B 达峰；100% 长数据反而不如 60% 长数据；短上下文 mid-training 会删掉 128K 能力</li>
+<li>Mid-training 是 RL 的准备：语料质量胜过规模；约 1% 指令数据是承重墙（89:10:1 混合）；mid-training 决定模型能做什么，RL 只决定做得多可靠；样本形态应是（问题，一组验证正确且策略多样的解），n 约等于 RL rollout 组大小</li>
+</ul>
+<h2>5. SFT、RL 与 Agent 数据</h2>
+<ul>
+<li>SFT：就绪闸门不是能力来源；优先级：正确性是门槛不是轴（错数据有负价值）→ prompt 多样性定天花板 → 回答质量定斜率 → 数量最后；30 条多轮样本把“优秀”回复 45.2%→76.1%</li>
+<li>RL 数据是 prompt 不是答案：RLVR 样本 = 任务 + 检查器；好 prompt 的一阶性质是奖励方差——组内全同分贡献零梯度</li>
+<li>“解不出来”比“没有”更糟：训不可解题把 MATH500 拖到 45.0；单条训练样本平均 35.7 分，1209 条全集 35.9 分</li>
+<li>教还是激发：Qwen2.5-Math-7B 上随机奖励都让 MATH-500 +21.4——是（模型，领域）对的属性；格式奖励能拿走大头增益时，验证器投入就白费</li>
+<li>标签噪声：形状比比率重要——60% 随机错标签只 cost 约 1.3 分</li>
+<li>Agent 数据：顶层样本是一段软件——可重置环境 + 环境状态上的任务 + 读最终状态判完成的程序；环境优先，先建环境再对它铸任务；检查器与任务同次生成、靠执行验证；三分之二候选在第一次 rollout 前就被拒</li>
+<li>Trajectory 是错误的采集单位、正确的过滤单位：SWE-smith 17906 次尝试 → 6457 次成功；只留成功轨迹在固定任务与教师下更有价值</li>
+<li>Rubric 两种死法：饱和（策略变好后奖励失去方差）与错位（步骤分与轨迹分脱钩）；检查器的作者不能看到解，Agent 不能看到检查器</li>
+</ul>
+<h2>6. 蒸馏、污染与数据平台</h2>
+<ul>
+<li>容量差距有数字了：L_T / L̃_S = 1.315（90% CI 1.302–1.327）——学习能力之比，不是参数量之比；更强的教师可以教出更差的学生</li>
+<li>access tier 决定目标：全 logits → top-k → 黑盒；全 logits 到 top-k=128 只 +0.11 nats 验证损失</li>
+<li>Playbook：先测初始逐 token KL/top-k 重叠 → 先离线蒸馏（比在线便宜 4–5 倍）→ 误差会复合时再付在线的钱 → 黑盒/跨家族/想超教师时让教师当验证器别当作者 → 跨家族教师放进 RL 梯度里 → 别随手把蒸馏 loss 加在 RL loss 旁（2/3 学生上 1:1 混合不如纯 RL）</li>
+<li>卫生守则：风格迁移约 100%、知识迁移约 0%，裁判看不见；缺陷前缀陷阱：学生写出分布外前缀后，教师的条件分布本身未校准</li>
+<li>底线：蒸馏可靠地买行为、不可靠地买能力；没有真实世界锚点，天花板就是教师</li>
+<li>污染 = 构建物与测量仪器之间的分隔崩塌；可干净测量的基准过拟合最多值 8 个点，且按模型家族聚类</li>
+<li>检测是群体统计量不是判决书：Min-K% Prob 只看最低概率 20% 的 token</li>
+<li>过滤器看不见的通道：部署日志回收、检索把干净模型变污染评测（MedQA 前 100 题，60% 轨迹访问了同时含问题与答案的页面）</li>
+<li>评测完整性是系统属性：并排报一个明确分布外评测、给每个分数附尝试次数、私有轮换评测集、动态再生</li>
+<li>数据平台：血缘服务、去污染服务、打分器注册表、验证器注册表 + 对抗集、oracle 通道、环境注册表、私有轮换评测集</li>
+<li>八个未解问题：replay 与知识增强的交互、frontier 尺度下的模型崩塌、混合比例优化器的自洽、验证器基准不预测 RL 结果、教师→学生的污染传播从未被测量、条件多样性与采样多样性从未结合、on-policy 下的反向 KL 与容量差距、每阶段的数据归因缺失</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[核心问题 每阶段什么算样本 谁保证正确] --&gt; B[三种监督来源 人 教师 世界]
+    B --&gt; C[合成八式 各有可预测失败]
+    C --&gt; D[紧约束 多样性 后训练逐级坍缩]
+    B --&gt; E[验证阶梯 选最低够用一级]
+    E --&gt; F[预训练 过滤即产品 510T 到 100T 到 320T]
+    F --&gt; G[Mid-training RL 的准备 1% 指令承重]
+    G --&gt; H[SFT 就绪闸门 正确性是门槛]
+    H --&gt; I[RL 数据是 prompt 奖励方差定梯度]
+    I --&gt; J[Agent 数据是一段软件 环境优先]
+    J --&gt; K[蒸馏 容量差距 1.315 教师当验证器]
+    K --&gt; L[污染与评测完整性 系统属性]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">训练数据</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-08</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

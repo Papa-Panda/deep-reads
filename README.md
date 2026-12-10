@@ -218,6 +218,13 @@
 | sweep-100- | 深读 | [Claude Code源码曝光 底层技术硬核拆解：1884个文件背后，Anthropic如何构建Agent Runtime？](./sweep-100-claude-code源码曝光-底层技术硬核拆解-1884个文件背后-anthropic如何构建/) |  |
 | sweep-10-雪 | 深读 | [雪球 402127008 - 抓取受限](./sweep-10-雪球-402127008-抓取受限/) |  |
 | deepread-l | 深读 | [LangChain smithtune × 小米 HySparse2 深读](./deepread-langchain-smithtune-小米-hysparse2-深读/) |  |
+| 2026-12-10 | 扫读 | [[大模型 62] 大模型评测的科学与踩坑](./sweep-478-大模型-62-大模型评测的科学与踩坑/) | hzwer 整理阶跃星辰内部评测分享：预训练/midtrain/后训练各看什么指标、上下游相关性怎么建、以及 parse |
+| 2026-12-10 | 扫读 | [Agent Harness 第 5 章｜上下文腐化（Context Rot）、KV Cache 与子 Agent 隔离](./sweep-477-agent-harness-第-5-章-上下文腐化-context-rot-kv-cache-与/) | AI学徒拆 harness 的上下文工程：masking 旧工具输出可省成本，但改历史会打碎 prefix KV cac |
+| 2026-12-09 | 扫读 | [deepseek这次真的让老黄睡不着觉了！用昇腾芯片推理，速度翻倍](./sweep-476-deepseek这次真的让老黄睡不着觉了-用昇腾芯片推理-速度翻倍/) | 喵工智能KONG 10:15 视频（推荐流卡片 84.4万播放）：DeepSeek 在昇腾芯片上推理、号称速度翻倍，属推 |
+| 2026-12-09 | 扫读 | [跨机秒传RL模型参数更新的一些探索](./sweep-475-跨机秒传rl模型参数更新的一些探索/) | 陈乐群的异步 RL 系统实战（Read Later 收藏）：训练与 rollout 分机时，把权重同步做成预计算路由表  |
+| 2026-12-09 | 扫读 | [Beam 2 预训练报告：困惑度评测的几个坑，和算力效率达到上一代 2.03 倍的配方](./sweep-474-beam-2-预训练报告-困惑度评测的几个坑-和算力效率达到上一代-2-03-倍的配方/) | momo 拆 Reflection Beam 2（839B/39B active MoE、30.7T tokens）预训 |
+| 2026-12-09 | 扫读 | [十五五规划里，工业AI的中国方案](./sweep-473-十五五规划里-工业ai的中国方案/) | 小王Albert 41 分钟长视频（19.1万播放）：从十五五规划看工业 AI 的中国方案，属 AI 科技商业/产业战略 |
+| 2026-12-09 | 扫读 | [推理优化：让 FP8 KV 只在真正被读取时才转换](./sweep-472-推理优化-让-fp8-kv-只在真正被读取时才转换/) | 梁斌的推理系统实测：稀疏注意力下大量 FP8 KV 只写不读，提前反量化成 BF16 是白费算力与带宽；KV Sieve |
 | 2026-12-09 | 扫读 | [把宇宙对半切分，直到普朗克长度 - Quantum Slice](./sweep-471-把宇宙对半切分-直到普朗克长度-quantum-slice/) | Quantum Slice 科普短片（旁白_B 搬运讲解）：把宇宙一次次对半切分，从可观测宇宙、宇宙网、银河系一路缩到地 |
 | 2026-12-09 | 扫读 | [On-policy 自蒸馏为什么会把思考模型训崩？](./sweep-470-on-policy-自蒸馏为什么会把思考模型训崩/) | momo 精讲 UT Austin 论文《Is On-Policy Self-Distillation Done Rig |
 | 2026-12-08 | 扫读 | [DeepSeek Harness背后的“心脏”：Cordis 到底是什么](./sweep-469-deepseek-harness背后的-心脏-cordis-到底是什么/) | yarkli 七章长文拆解 DeepSeek Harness 的底座 Cordis：从 Koishi 聊天机器人框架到统 |

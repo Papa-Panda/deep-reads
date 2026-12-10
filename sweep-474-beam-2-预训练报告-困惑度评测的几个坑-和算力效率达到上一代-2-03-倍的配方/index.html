@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beam 2 预训练报告：困惑度评测的几个坑，和算力效率达到上一代 2.03 倍的配方</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>Beam 2 预训练报告：困惑度评测的几个坑，和算力效率达到上一代 2.03 倍的配方</h1>
+<p class="sub">momo 拆 Reflection Beam 2（839B/39B active MoE、30.7T tokens）预训练报告：重点不只在配方，而在困惑度评测的坑——验证集从训练语料切分再模糊去重会虚增算力效率 3.4–18 倍，文档呈现格式能翻转模型排名；2.03× 只是对自家上一代的 bpb 口径、无下游任务分，引用前须回原报告核对。</p>
+<p class="meta">2026-12-09</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2113684946321666696">https://zhuanlan.zhihu.com/p/2113684946321666696</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 评测设计</h2>
+<ul>
+<li>三个留出集：私有代码、近期 arXiv、近期网页</li>
+<li>用 bits-per-byte 跨 tokenizer 比较后等权平均</li>
+<li>小模型 scaling ladder 外推 360.9× 算力，预测 0.3784 vs 实测 0.3823 bpb</li>
+</ul>
+<h2>2. 两个评测坑</h2>
+<ul>
+<li>验证集源自训练语料时，模糊去重后仍偏易，效率虚增 3.41×/10.77×/18.17×</li>
+<li>同一代码加路径元数据或打包方式不同，排名可翻转</li>
+</ul>
+<h2>3. 配方要点</h2>
+<ul>
+<li>60 层局部/全局注意力交替、256 专家 top-8、MuonH、SiTU-GLU</li>
+<li>代码跨文件依赖排序、PR 数据、多语言再平衡</li>
+<li>MTP 头兼顾投机解码与 RL rollout；GB300 goodput 76.9%→92.4%</li>
+</ul>
+<h2>4.  caveat</h2>
+<ul>
+<li>2.03× 为对上一代 Beam 的困惑度口径，无下游分数</li>
+<li>竞品经作者 base recovery、私有集不可复现</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[Beam 2 预训练报告] --&gt; B[留出集 bpb 评测]
+    B --&gt; C[坑一 验证集源自训练语料]
+    B --&gt; D[坑二 文档格式翻转排名]
+    A --&gt; E[架构与数据配方]
+    E --&gt; F[MTP 与 GB300 训练]
+    C --&gt; G[2.03倍效率须打折看]
+    D --&gt; G
+    F --&gt; G</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">预训练</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-09</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

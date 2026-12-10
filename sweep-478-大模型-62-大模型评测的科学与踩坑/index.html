@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[大模型 62] 大模型评测的科学与踩坑</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎收藏</div>
+<h1>[大模型 62] 大模型评测的科学与踩坑</h1>
+<p class="sub">hzwer 整理阶跃星辰内部评测分享：预训练/midtrain/后训练各看什么指标、上下游相关性怎么建、以及 parser 不执行、上下文参数不匹配、截断记 0 等一手踩坑。对做 post-training 数据与评测的人是实用清单，但广度大于深度、几乎不给分数与对照。</p>
+<p class="meta">2026-12-10</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2039737306895087076">https://zhuanlan.zhihu.com/p/2039737306895087076</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 总框架</h2>
+<ul>
+<li>评测是对半黑盒能力的近似量化；三阶段指标不同</li>
+<li>最坑的是不知道存在的坑</li>
+</ul>
+<h2>2. 预训练看什么</h2>
+<ul>
+<li>Perplexity 依赖 tokenizer，只能追单模型；每字符 NLL 的压缩率可跨家比，测试集需 &gt;1M tokens、滑动窗口只算新增 logprob</li>
+<li>Few-shot/困惑度打分/FIM 探能力；上游可信的只有单选与 BBH 类，指令/多轮/agent 评测上游无信号</li>
+<li>提升上下游相关：原子化 proxy benchmark、相关指标集、小模型预测下游</li>
+</ul>
+<h2>3. Midtrain：因果归因</h2>
+<ul>
+<li>固定后训练配方、消融 midtrain 变量，用最终效果锚定价值</li>
+<li>按目的选探针：pass@k 看能力边界、长上下文套件、遗忘探针</li>
+</ul>
+<h2>4. 后训练与踩坑</h2>
+<ul>
+<li>数学/代码/长上下文/指令遵循的高优先级榜单清单</li>
+<li>新模型先 re-baseline：gpt-oss-120b 因 parser 不执行其读入函数，正确答案被判错</li>
+<li>推理参数须匹配模型（上下文长度、截断处理）；同义答案会被规则判分误杀</li>
+<li>Agent 评测是系统问题：任务有效性、工具调用正确率、超时/沙箱/基础设施抖动都会变成分数抖动</li>
+</ul>
+<h2>5. 统计决策</h2>
+<ul>
+<li>重复跑取平均、checkpoint 滑动平均；repeat=4 时差值需 &gt;60% 标准差才约有 80% 置信</li>
+<li>Avg 与 pass@n 并看；防泄漏、低方差、多样化；多指标冲突按 P0–Pn 排序</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[评测近似量化半黑盒能力] --&gt; B[预训练看压缩率与单选探针]
+    B --&gt; C[建上下游相关指标集]
+    C --&gt; D[Midtrain固定后训练做因果消融]
+    D --&gt; E[后训练看数学代码长上下文榜单]
+    E --&gt; F[先排除测量假象]
+    F --&gt; G[Parser与参数与截断对齐]
+    G --&gt; H[Agent评测稳住基础设施]
+    H --&gt; I[重复平均与Pass at n统计决策]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">评测</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-10</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

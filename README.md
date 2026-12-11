@@ -218,6 +218,14 @@
 | sweep-100- | 深读 | [Claude Code源码曝光 底层技术硬核拆解：1884个文件背后，Anthropic如何构建Agent Runtime？](./sweep-100-claude-code源码曝光-底层技术硬核拆解-1884个文件背后-anthropic如何构建/) |  |
 | sweep-10-雪 | 深读 | [雪球 402127008 - 抓取受限](./sweep-10-雪球-402127008-抓取受限/) |  |
 | deepread-l | 深读 | [LangChain smithtune × 小米 HySparse2 深读](./deepread-langchain-smithtune-小米-hysparse2-深读/) |  |
+| 2026-12-11 | 扫读 | [调查黄仁勋背后的金主](./sweep-486-调查黄仁勋背后的金主/) | 内部看美国21:39长视频（推荐流卡片11.3万播放）：从黄仁勋背后的资金方切入英伟达的资本与权力结构，属AI芯片商业分 |
+| 2026-12-11 | 扫读 | [重新审视 Mid-training：为 Agentic RL 提供更好的探索底座](./sweep-485-重新审视-mid-training-为-agentic-rl-提供更好的探索底座/) | a'晨的文献综述（转译合成，非原创实验）：mid-training从可选管线升为agentic RL的战略阶段——它建知 |
+| 2026-12-11 | 扫读 | [[技术分享]用 Coding Agent 构建极简大模型训练框架](./sweep-484-技术分享-用-coding-agent-构建极简大模型训练框架/) | 陈乐群（Perplexity，FlashInfer共同作者）AgentSys演讲整理：Megatron式全组合框架的特性 |
+| 2026-12-10 | 扫读 | [摔倒、打人、闯祸，机器人离真正干活还有多远？【阿Test正经比比】](./sweep-483-摔倒-打人-闯祸-机器人离真正干活还有多远-阿test正经比比/) | 阿Test正经比比（57.8万播放，2026-12-03）从机器人摔倒打人闯祸的翻车现场切入，落点是世界模型：简介参考资 |
+| 2026-12-10 | 扫读 | [Agentic Post-training技术调研](./sweep-482-agentic-post-training技术调研/) | 虚怀若谷的21篇论文调研（ToRA到RAGEN-2）：Agent=tool+LLM+loop，harness优化之外，模 |
+| 2026-12-10 | 扫读 | [RL 训练里，哪几条 rollout 教会了模型这个行为？](./sweep-481-rl-训练里-哪几条-rollout-教会了模型这个行为/) | momo 精讲伯克利 On-Policy Counterfactual Influence：传统数据归因假设删一条样本其 |
+| 2026-12-10 | 扫读 | [【基德】为什么说中国模型正在全球云上崛起？](./sweep-480-基德-为什么说中国模型正在全球云上崛起/) | 吟游诗人基德（43.6万播放，2026-12-08）借今年 re:Invent 谈中国大模型从高性价比备胎登上全球领先云 |
+| 2026-12-10 | 扫读 | [如何让GDN2更稳定一些？（二）](./sweep-479-如何让gdn2更稳定一些-二/) | 苏剑林续篇：GDN2 线性注意力的稳定性修正不再用 ‖DA‖≤‖D‖‖A‖ 的充分条件硬压，而是把谱范数≤1 等价改写为 |
 | 2026-12-10 | 扫读 | [[大模型 62] 大模型评测的科学与踩坑](./sweep-478-大模型-62-大模型评测的科学与踩坑/) | hzwer 整理阶跃星辰内部评测分享：预训练/midtrain/后训练各看什么指标、上下游相关性怎么建、以及 parse |
 | 2026-12-10 | 扫读 | [Agent Harness 第 5 章｜上下文腐化（Context Rot）、KV Cache 与子 Agent 隔离](./sweep-477-agent-harness-第-5-章-上下文腐化-context-rot-kv-cache-与/) | AI学徒拆 harness 的上下文工程：masking 旧工具输出可省成本，但改历史会打碎 prefix KV cac |
 | 2026-12-09 | 扫读 | [deepseek这次真的让老黄睡不着觉了！用昇腾芯片推理，速度翻倍](./sweep-476-deepseek这次真的让老黄睡不着觉了-用昇腾芯片推理-速度翻倍/) | 喵工智能KONG 10:15 视频（推荐流卡片 84.4万播放）：DeepSeek 在昇腾芯片上推理、号称速度翻倍，属推 |

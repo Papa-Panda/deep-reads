@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>（二）从零训练 Agentic RL: 手搓完整Rollout&amp;Train代码</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>（二）从零训练 Agentic RL: 手搓完整Rollout&amp;Train代码</h1>
+<p class="sub">大海无量手搓单卡 GRPO 全链路（Qwen3-0.6B + 可验证算术游戏）：rollout、组内优势、只对 response 算 loss、权重同步回采样器全自己写，不用 vLLM/TRL/veRL。最值得看的是精度坑——lr 1e-6 的更新量远小于 bf16 间距、主权重必须 fp32，否则更新被静默舍入为零；rollout/train log-prob 平均差约 0.01 nat 也会影响重要性比。玩具任务、数字是示例演算，价值在把框架藏起来的边界摊开。</p>
+<p class="meta">2026-12-11 · 作者：大海无量</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2114673332566111998">https://zhuanlan.zhihu.com/p/2114673332566111998</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 为什么手搓</h2>
+<ul>
+<li>重框架藏起 rollout/train/权重同步的边界</li>
+<li>最小单卡闭环把每个设计决策摊开，换环境与奖励即可概念上扩到多轮工具使用</li>
+</ul>
+<h2>2. 可验证玩具环境</h2>
+<ul>
+<li>Qwen3-0.6B；给定数字用四则运算凑目标（如24）</li>
+<li>奖励二值、可精确验证，逼模型探索而非回忆</li>
+</ul>
+<h2>3. 组采样与 GRPO 优势</h2>
+<ul>
+<li>每 prompt 采一组（例：8 条，温度0.7）</li>
+<li>优势=(r-组均值)/组标准差；8中1对时对的约+2.65、错的约-0.38，稀有成功被大梯度放大</li>
+</ul>
+<h2>4. 训练细节</h2>
+<ul>
+<li>分块（1024）重算 log-prob，避免物化 15万词表 logits</li>
+<li>loss 只算 response token，prompt 掩码；AdamW lr 1e-6、梯度裁剪1.0</li>
+</ul>
+<h2>5. 精度坑（核心）</h2>
+<ul>
+<li>主权重/优化器 fp32、仅推理时 cast：lr 1e-6 更新远小于 bf16 间距（如权重0.02附近约8e-5），bf16 训练会把更新舍入为零</li>
+<li>rollout 与 train 的 log-prob 平均差约0.01 nat，影响重要性比/裁剪</li>
+</ul>
+<h2>6. 依赖与同步</h2>
+<ul>
+<li>仅 torch+transformers+safetensors+pyyaml；每步把权重拷回采样模型，on-policy 无陈旧</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[可验证环境定奖励] --&gt; B[组采样 rollout]
+    B --&gt; C[组内优势]
+    C --&gt; D[只对回复算损失]
+    D --&gt; E[fp32 主权重更新]
+    E --&gt; F[权重同步回采样器]
+    F --&gt; B</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">Agentic RL</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-11</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

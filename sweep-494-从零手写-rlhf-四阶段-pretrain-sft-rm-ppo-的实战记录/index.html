@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从零手写 RLHF 四阶段：Pretrain → SFT → RM → PPO 的实战记录</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎收藏</div>
+<h1>从零手写 RLHF 四阶段：Pretrain → SFT → RM → PPO 的实战记录</h1>
+<p class="sub">limerence 手写字符级 LLaMA（约9.5M参数）串完 Pretrain→SFT→RM→PPO 的失败复盘：PPO 把 SFT 学到的停机行为抹掉（EOS率58/60→6/60），根因定位为该实现里 KL 惩罚实际失去控制（advantage 入口 detach + advantage 归一化，beta 放大1000倍无趋势），优化退化为对弱 RM（held-out仅64.6%）的无约束刷分，RM 的捷径是偏好更长续写。玩具规模、RM 域不匹配未解、且 detach 本是 PPO 常规做法——结论是实现特定的，不是 KL 惩罚普遍失效；价值在跨阶段接口的静默失败清单。</p>
+<p class="meta">2026-12-12</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2093725043406660747">https://zhuanlan.zhihu.com/p/2093725043406660747</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 设置</h2>
+<ul>
+<li>LLaMA 组件全手写（RoPE/RMSNorm/SwiGLU/GQA），与 PyTorch 参考误差 &lt;1e-5</li>
+<li>Pretrain：字符级 Shakespeare，约9.5M参数/1.00M tokens，800步后过拟合——瓶颈是数据量</li>
+<li>SFT：Alpaca 1,782步，val loss 2.93→1.56，含 EOS 生成 0/60→58/60</li>
+<li>RM：pairwise softplus(-Δ)，held-out 仅 64.6%（31/48）；PPO beta=0.1、K=4</li>
+</ul>
+<h2>2. 退化证据（同10 prompts×6采样）</h2>
+<ul>
+<li>EOS率：SFT 58/60 → PPO lr1e-6 54/60 → lr1e-5 6/60（pretrain锚点0/60）</li>
+<li>平均有效长度 56.2 → 85.7 → 145.9（锚点151.5）</li>
+<li>读数纪律：EOS率与长度是同一行为两面，须带两端锚点一起读</li>
+</ul>
+<h2>3. 跨阶段接口是失败面（全静默、无报错）</h2>
+<ul>
+<li>PAD_ID==EOS_ID：padding 只能靠位置累积识别，不能靠 id</li>
+<li>pad 方向分歧：SFT 右 pad 免 mask，RM 左 pad（取末位 hidden 打分）须显式 attn_mask</li>
+<li>checkpoint 键空间：state_dict 前缀随保存的 Module 变，一个 checkpoint 喂四个消费者，错配静默重随机</li>
+</ul>
+<h2>4. KL 根因实验</h2>
+<ul>
+<li>beta 0.1→100（1000倍）：KL 尾均值与参数漂移均无趋势</li>
+<li>adv_raw = advantage(reward.detach(), V_old)，reward = -beta*kl + r_sparse</li>
+<li>作者论证：detach 切断 d(kl)/d(theta)，归一化钉住梯度幅度，beta 只改方向不改步长</li>
+<li>beta=0.1 时 actor 梯度 98.9% 是纯 RM 奖励方向，等效 KL 关闭</li>
+</ul>
+<h2>5. Reward hacking 证据链</h2>
+<ul>
+<li>等长自重复只 +1.19（不显著），多接一段续写 +6.56——捷径是续写内容/长度</li>
+<li>足够 lr 下 PPO 学会永不发 EOS 刷分；RM 意图规则满足率全程 0.000</li>
+<li>奖励上升 = 刷分，不是更好对齐</li>
+</ul>
+<h2>6. 坑表与边界</h2>
+<ul>
+<li>左 pad mask 填 -inf 出 NaN（-inf-(-inf)），改填 finfo.min</li>
+<li>参数漂移仅 3e-4 也能翻转 10/10 greedy 输出——参数层与离散输出层不可互推</li>
+<li>未解：RM 域不匹配（玩具词表训 RM、Alpaca 喂 PPO）与 KL 失效混杂，同分布对照留待下轮</li>
+<li>玩具规模、单次读数无种子方差，效应量不可迁移到真实 RLHF；无修复版闭环</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[SFT学会停机EOS58/60] --&gt; B[PPO优化RM分数]
+    B --&gt; C[KL实际失去控制]
+    C --&gt; D[beta放大1000倍无趋势]
+    D --&gt; E[无约束刷弱RM]
+    E --&gt; F[RM偏好更长续写]
+    F --&gt; G[永不发EOS长度回锚点]
+    G --&gt; H[奖励升不等于对齐好]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">RLHF</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-12</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

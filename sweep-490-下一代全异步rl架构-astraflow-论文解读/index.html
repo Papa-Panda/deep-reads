@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下一代全异步RL架构？AstraFlow 论文解读</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>下一代全异步RL架构？AstraFlow 论文解读</h1>
+<p class="sub">JustBeClaw 解读 AstraFlow（arXiv:2605.15565）：现有 RL 系统僵硬的根源是 trainer 坐在控制回路里当全局协调者，把协调挪到 dataflow 层后，弹性伸缩、异构/跨区 rollout、多策略训练、数据算法插件化都变成配置问题。关键数字：Solver+Verifier 迭代时间约 verl 的 1/2.7、权重更新稀疏度≥0.97 支撑跨区同步、与 AReaL 单负载对比无抽象税；但 2.7× 未做数值分解、旧策略轨迹的 off-policy 修正未交代、trainer 本身还不能弹性伸缩。</p>
+<p class="meta">2026-12-11</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2040503208553009225">https://zhuanlan.zhihu.com/p/2040503208553009225</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 诊断：僵硬来自控制权位置</h2>
+<ul>
+<li>verl 同步共置 vs AReaL/SLIME 异步分离，物理解耦了，trainer 仍是控制器（何时 rollout、何时同步权重、选哪些 batch）</li>
+<li>7 项能力对照：多策略、可替换 trainer/rollout、模块化数据算法、跨区异构 rollout 多数系统做不到</li>
+</ul>
+<h2>2. 设计翻转：dataflow 协调</h2>
+<ul>
+<li>prompt/轨迹走共享流式层，各组件互不知拓扑、数量、速度</li>
+<li>Dataflow Layer：数据获取（prompt 画像、选择性 rollout、过滤）+ 数据服务（新鲜度 buffer、replay、选择），全可插拔</li>
+<li>Rollout-as-a-Service：最小契约把现有 agent serving runtime 插成任意地点/任意 GPU 的 rollout 后端</li>
+<li>Trainer 只拉 batch、优化、发更新；权重 pull 式、只传稀疏 delta、全异步</li>
+</ul>
+<h2>3. 实验：同一系统三种用法</h2>
+<ul>
+<li>多策略协作：数学 Solver+Verifier 77.65 vs 212.64 s/iter（约2.7×），均分 56.5 vs verl 版 54.4；代码加 Selector/Test-Case Generator 30.29→32.14/34.55</li>
+<li>弹性/异构/跨区：GPU 小时省约13%，trainer 等待占比 26.9%→3.0%；4 Gbit/s、300ms RTT 跨区链路下 trainer 不阻塞</li>
+<li>数据算法插件：GRESO+Dynamic Sampling+replay，约62%→66-67% 且 rollout 更少</li>
+<li>无抽象税：对 AReaL 准确率 ±1、s/iter ±2% 内</li>
+</ul>
+<h2>4. 物理基础与边界</h2>
+<ul>
+<li>每迭代权重更新稀疏度≥0.97（多模型多任务），跨区同步 1-2 迭代内可达</li>
+<li>未交代：2.7× 的数值分解、dataflow 容错/流控、稀疏编解码 CPU 成本、旧策略轨迹的 off-policy 修正、trainer 弹性</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[trainer当全局协调者] --&gt; B[每加能力就改系统]
+    B --&gt; C[协调挪到dataflow层]
+    C --&gt; D[数据算法插件化]
+    C --&gt; E[RaaS任意地点rollout]
+    C --&gt; F[trainer只拉batch发更新]
+    F --&gt; G[稀疏delta异步同步]
+    D --&gt; H[弹性与多策略成配置问题]
+    E --&gt; H
+    G --&gt; H</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">RL训练框架</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-11</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

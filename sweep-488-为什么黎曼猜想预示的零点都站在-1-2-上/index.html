@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么黎曼猜想预示的零点都站在 1/2 上？</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎收藏</div>
+<h1>为什么黎曼猜想预示的零点都站在 1/2 上？</h1>
+<p class="sub">离心率e 的启发式短文（非证明）：把素数和看作随机游走，s=σ+it 时每项大小 p^-σ、相位随 t 旋转，典型涨落约 sqrt(Σ p^-2σ)，该级数恰在 σ&gt;1/2 收敛——1/2 是平方根抵消的临界指数；再加函数方程 σ↔1-σ 对称，自洽位置只剩临界线。相位实为确定性、论证排除不了线外例外零点，价值在解释 1/2 为何自然，与素数计数 sqrt(x) 量级误差同源。</p>
+<p class="meta">2026-12-11 · 作者：离心率e</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2108699237928194402">https://zhuanlan.zhihu.com/p/2108699237928194402</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 零点即抵消</h2>
+<ul>
+<li>非平凡零点对应素数和中的抵消</li>
+</ul>
+<h2>2. 随机游走模型</h2>
+<ul>
+<li>每素数贡献大小 p^-σ 的项，相位随 t 旋转</li>
+<li>相位近似独立随机方向时，涨落约 sqrt(Σ p^-2σ)（平方根抵消）</li>
+</ul>
+<h2>3. 临界指数 1/2 的来源</h2>
+<ul>
+<li>Σ p^-2σ 收敛当且仅当 2σ&gt;1，即 σ&gt;1/2</li>
+<li>线右侧涨落太小、难以抵消出零点；线上恰够大</li>
+</ul>
+<h2>4. 对称性锁定</h2>
+<ul>
+<li>函数方程把 σ 处的零点配到 1-σ</li>
+<li>自洽位置是固定线 σ=1/2</li>
+</ul>
+<h2>5. 启发式的边界</h2>
+<ul>
+<li>相位确定而非独立随机；不排除线外例外零点</li>
+<li>解释的是 1/2 为何是自然临界指数，与素数计数 sqrt(x) 误差同源</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[素数和的抵消] --&gt; B[随机游走模型]
+    B --&gt; C[涨落为方差和的平方根]
+    C --&gt; D[sigma 大于二分之一时收敛]
+    D --&gt; E[临界线在二分之一]
+    F[函数方程对称] --&gt; E</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">数学</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-11</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

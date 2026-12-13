@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>（四）从零训练 Agentic RL: Agent + 工具调用 + metric</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>（四）从零训练 Agentic RL: Agent + 工具调用 + metric</h1>
+<p class="sub">大海无量 nano-RL 系列第四篇（2026-12-11）：在单轮 GRPO 闭环上加多轮计算器工具调用——轨迹拍平成一条 response_ids、observation token 用 loss_mask=0 屏蔽、continuation 必须与 Qwen3 chat template 逐字节对齐，reward 只判最后一轮。单卡 4090、0.6B 模型，每步换新题时 100 步解题率 0.156→0.428。注意作者自承工具在主 prompt 下大多没被调用，增益主要证明单轮 GRPO 而非学会工具策略；玩具规模、无基线/消融/多 seed。</p>
+<p class="meta">2026-12-13</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2114774659241620189">https://zhuanlan.zhihu.com/p/2114774659241620189</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 出发点</h2>
+<ul>
+<li>前三章已搭单轮闭环：采样→打分→advantage→loss→更新→双进程权重同步</li>
+<li>本章补多轮：想→调工具→看 observation→再决策</li>
+</ul>
+<h2>2. 核心设计：不改轨迹结构</h2>
+<ul>
+<li>每条轨迹循环至 agent.max_turns：生成 assistant 段→提取工具调用→执行→拼 observation→再生成</li>
+<li>轨迹仍是一条扁平 response_ids，assistant 与 observation token 交错，仅靠 loss_mask/logprobs 区分</li>
+<li>因此 collate/forward/policy loss 代码零改动复用</li>
+</ul>
+<h2>3. 最小协议与掩码</h2>
+<ul>
+<li>纯文本 <calc>表达式</calc> 正则提取，不加新词表/特殊 token</li>
+<li>assistant token mask=1，observation token mask=0、logprob=0：程序插入的 token 不是策略生成的，进 loss 会污染策略梯度</li>
+<li>工具可选：主 prompt 下 0.6B 常直接作答（tool_calls=0）；命令式 prompt 在纯算术上可把调用率拉到近 100%</li>
+</ul>
+<h2>4. 最危险的坑：continuation 模板对齐</h2>
+<ul>
+<li>不能每轮用 apply_chat_template 重渲染全历史：enable_thinking=False 时空 think 块只给下一轮 assistant，重渲染会丢旧 think 块、位置错位</li>
+<li>正解：第一轮渲染一次，后续手工拼接与模板逐字节一致的 continuation</li>
+<li>子坑：上一段已以 EOS 结尾就别再加轮次结束 token；tokenize 用 add_special_tokens=False</li>
+</ul>
+<h2>5. 安全求值与 reward</h2>
+<ul>
+<li>计算器用 AST 白名单（数字、+ - * / ** %、括号），绝不用 eval；除零、指数过大、表达式过长返回错误字符串而非抛异常，模型下一轮可自纠</li>
+<li>reward 只判最后一轮 assistant 文本（二值 1/0），observation 与中间 <calc> 不进裁判</li>
+<li>数据：3 数凑目标数（countdown），每步可重新生成、构造上保证有解；group_size 降到 4（单卡显存）</li>
+</ul>
+<h2>6. 实测与诚实限定</h2>
+<ul>
+<li>固定 8 题：reward 约 12 步 0.125→0.50 后平台——组内全对/全错使方差→0、GRPO advantage→0</li>
+<li>每步换新题 100 步：平均解题率 0.156（前 10 步）→0.428（后 20 步），每步 advantage 非零</li>
+<li>限定：0.6B 玩具规模、无基线/消融/多 seed/置信区间；工具大多未被调用，学会调用易、找对表达式才是瓶颈；改进方向是更大 task.count、难度课程或 SFT 冷启动</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[单轮GRPO闭环已通] --&gt; B[需多轮想调工具看结果]
+    B --&gt; C[确定性计算外包计算器]
+    C --&gt; D[calc文本协议无新token]
+    D --&gt; E[轨迹拍平observation掩码为0]
+    E --&gt; F[复用GRPO训练代码]
+    F --&gt; G[continuation对齐Qwen3模板]
+    G --&gt; H[AST白名单安全求值]
+    H --&gt; I[reward只判最后一轮]
+    I --&gt; J[每步换新题保组内方差]
+    J --&gt; K[固定题零方差平台]
+    J --&gt; L[新题解题率0.156到0.428]
+    L --&gt; M[工具调用未证表达式是瓶颈]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">Agentic RL</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-13</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

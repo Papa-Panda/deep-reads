@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浅谈 Test-Time Scaling 与免训练 RL（一）：Sampling</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎收藏</div>
+<h1>浅谈 Test-Time Scaling 与免训练 RL（一）：Sampling</h1>
+<p class="sub">sheriyuo（StepFun 后训练，2026-03 编辑）：RL 多半只是把基座分布磨尖（pass@1 升、pass@k 降），那能否不训练、直接从 RL 本应产出的分布里采样——Power Sampling 用 Metropolis-Hastings 采 p^α，作者的 ETS 从 KL 约束 RL 的闭式最优策略直接能量引导采样。Qwen3-1.7B 上 ETS 平均 51.01 胜 Best-of-N 48.90 与 RL 训练的 VRPO 46.40，但推理成本 30.6 倍，算力只是搬家没有消失。</p>
+<p class="meta">2026-12-13</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2001982062979215914">https://zhuanlan.zhihu.com/p/2001982062979215914</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 问题与分类</h2>
+<ul>
+<li>能否用推理算力替代 RL 训练：直接采 RL 会产出的分布，不做梯度更新</li>
+<li>TTS 四类：Sequential（CoT，严格不算）、Parallel（Best-of-N/Self-Consistency）、Hybrid（ToT/Beam/MCTS 搜索）、Internal（训练自评/预算学习）</li>
+<li>自评估是 TTS 与 RL 的桥：logits/熵/多数票当 reward，也可做 RL 内的 Co-rewarding</li>
+</ul>
+<h2>2. 前提：RL 是磨尖不是注入知识</h2>
+<ul>
+<li>pass@1 升以 pass@k 降为代价，故采幂分布 p^α 应能复现 RL 行为</li>
+<li>低温采样不是真 p^α：它对未来轨迹贪心解码</li>
+<li>前提有争议：评论区指出「只磨尖」对 0/1 reward 成立，作者回应多数 RLVR 正是 {0,1}</li>
+</ul>
+<h2>3. Power Sampling</h2>
+<ul>
+<li>Metropolis-Hastings MCMC 目标 q=p^α</li>
+<li>提议：随机截断当前序列为前缀、重采后缀，双向提议密度可算</li>
+<li>按 MH 接受率取舍，候选越多越接近目标分布；文内无其实验数字</li>
+</ul>
+<h2>4. ETS：从闭式最优策略直接采样</h2>
+<ul>
+<li>KL 约束 RLHF/RLVR（PPO/GRPO 式）有闭式最优：参考策略按 exp(reward/λ) 重加权</li>
+<li>不用策略梯度去拟合它，直接采样：最优转移 = 参考转移 × 能量项（对补全的 exp(r/λ) 期望，蒙特卡洛估计）</li>
+<li>加速：异步推理流水线 + ETS-IS 重要性采样</li>
+</ul>
+<h2>5. 数字与代价（Qwen3-1.7B-Base）</h2>
+<ul>
+<li>平均分：Base 46.71（1.0×）、Beam 47.93（17.6×）、Best-of-N 48.90（17.4×）、ETS 51.01（30.6×）、ETS-IS 49.36（16.1×）、RL 训练 VRPO 46.40（1.0×）</li>
+<li>弱点：单模型 1.7B、最佳成绩 30.6 倍推理成本、证明细节在 ETS 论文与 GitHub</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[RL只磨尖分布] --&gt; B[pass1升passk降]
+    B --&gt; C[直接采磨尖分布]
+    C --&gt; D[Power Sampling采p的alpha次幂]
+    C --&gt; E[KL约束RL闭式最优]
+    E --&gt; F[ETS能量引导采样]
+    F --&gt; G[胜Best-of-N与RL训练]
+    G --&gt; H[代价30倍推理算力]
+    H --&gt; I[ETS-IS减半成本]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">Agentic RL</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-13</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

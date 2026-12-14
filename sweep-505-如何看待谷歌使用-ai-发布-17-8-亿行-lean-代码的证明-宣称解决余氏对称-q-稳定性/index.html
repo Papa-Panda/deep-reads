@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何看待谷歌使用 AI 发布 17.8 亿行 Lean 代码的证明，宣称解决余氏对称 Q 稳定性猜想?</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>如何看待谷歌使用 AI 发布 17.8 亿行 Lean 代码的证明，宣称解决余氏对称 Q 稳定性猜想?</h1>
+<p class="sub">酱紫君（2026-12-11，约千字短评）：亲查仓库把「17.8 亿行」拆开——656,221 个 Lean 文件、约 169.7 GB 里，人可读的证明逻辑只有约 43.4 万行（0.024%，QStab 基础库 + q=1/2 的 YuHalf + q=9 的 YuQ9），其余 99.976% 是不影响逻辑的数值证书；并解释 q=9 为何是硬端（对称性撕裂、37 区域划分、此前只到 q=5）。注意：未陈述猜想本身、未核验证明是否真证了所宣称命题、未谈谷歌方法，后半是哲学发挥，CFSG 行数等断言较松。</p>
+<p class="meta">2026-12-13</p>
+</div>
+<div class="src">原文链接：<a href="https://www.zhihu.com/question/2114312564272382940/answer/2114871713704027006">https://www.zhihu.com/question/2114312564272382940/answer/2114871713704027006</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 标题数字的拆解（作者亲查仓库）</h2>
+<ul>
+<li>656,221 个 Lean 文件、1,781,952,636 行、约 169.7 GB</li>
+<li>README 口径：人可读证明逻辑约 43.4 万行，占 0.024%</li>
+<li>QStab 基础库：254 文件、86,961 行</li>
+<li>YuHalf（q=1/2）：579 文件、209,100 行</li>
+<li>YuQ9（q=9）：142 模块、138,380 行</li>
+<li>其余 99.976% 是数值证书，不影响整体逻辑</li>
+</ul>
+<h2>2. 为何 q=9 是硬端</h2>
+<ul>
+<li>q=2 时对称性完美，张量积论证可一路推进</li>
+<li>逼近相变边界对称性撕裂，q=9 几乎无余量，须对非对称局部性质层层上不等式</li>
+<li>原论文用 37 区域划分做 case analysis，把 q 从此前的 5 推到 9</li>
+</ul>
+<h2>3. 作者的推广（发挥部分）</h2>
+<ul>
+<li>与有限单群分类（CFSG，称 4000 万+ 行且几乎全是必要逻辑）对照</li>
+<li>主张：足够丰富的形式系统里多数真命题不可压缩，终有定理超出人类理解</li>
+<li>四色定理 633 个构型作「人类处理不了大量 case」的类比</li>
+</ul>
+<h2>4. 阅读时要核对</h2>
+<ul>
+<li>猜想的准确陈述是什么、Lean 证明证的是否正是该陈述——本文未核</li>
+<li>谷歌/Gemini 的生成方法本文未谈</li>
+<li>CFSG 行数与「无填充」等断言出处</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[17.8亿行Lean证明] --&gt; B[亲查仓库统计]
+    B --&gt; C[逻辑仅43.4万行]
+    B --&gt; D[99.976%数值证书]
+    C --&gt; E[q=9对称性撕裂]
+    E --&gt; F[37区域划分]
+    F --&gt; G[q从5推到9]
+    G --&gt; H[不可压缩性议论]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">数学</span><span class="tag">AI4Math</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-13</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

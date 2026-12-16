@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把搜广推从「管线」重构成「议会」｜AgenticRec：一个 1200 行的轻量级智能体推荐框架</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎收藏</div>
+<h1>把搜广推从「管线」重构成「议会」｜AgenticRec：一个 1200 行的轻量级智能体推荐框架</h1>
+<p class="sub">GuoXun（2026-05-18，83赞/181收藏）：把搜广推五段管线拆成五位议员 agent + 主席编排的 1200 行开源框架，论点是 agent 化的价值不在模型本身，而在把选路/跳段/兜底这类元决策从硬编码 if-else 变成可反思、可热更新的策略。正合你 Agent infra/harness 主线，可对照你对 harness 层价值的判断；注意是周末实验、无 HitRate/NDCG 效果数字，demo 跑在 MockLLM 上，1.4ms 不是生产延迟证据。</p>
+<p class="meta">2026-12-16</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2039843956624725473">https://zhuanlan.zhihu.com/p/2039843956624725473</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 问题：通用 agent 框架解决的不是搜广推的问题</h2>
+<ul>
+<li>LangGraph/AutoGen 等解决给 LLM 工具做开放任务；搜广推是在端到端 &lt;200ms 内让固定五段管线能反思、改路、兜底，且不破坏 A/B 可观测性</li>
+<li>需要的是业务语义的元决策层：哪个场景走哪条召回路、候选少到什么程度跳粗排、什么分布偏差触发重跑</li>
+</ul>
+<h2>2. Council 模型：五位议员 + 一位主席</h2>
+<ul>
+<li>OrchestratorAgent 只路由仲裁不生成；全链统一 AgentMessage 并出 trace 供 A/B 归因</li>
+<li>RecallAgent：向量/标签/KG/热门多路动态选路加权，多样性不足自开第二路</li>
+<li>RankAgent：候选数低于阈值自动跳粗排，省 10~20ms</li>
+<li>RerankAgent：按场景切策略，业务规则、打散、商业插入都在这层</li>
+<li>ExplainAgent：每条结果给一句人话理由；CriticAgent：只盯分布偏差/意图漂移/商业化比例，异常一票否决重跑</li>
+</ul>
+<h2>3. 工程取舍</h2>
+<ul>
+<li>轻量优先：核心 &lt;1200 行 Python、零外部依赖，目标 90 分钟读完源码</li>
+<li>无魔法：手写普通类、prompt 可见可改，拒绝装饰器与隐式 schema 推断</li>
+<li>LLM 可选：内置规则版 MockLLM 跑全链；生产每请求调 LLM 付不起，只在低 QPS 高价值点（召回选路、Critic 兜底）用 agent 化</li>
+<li>工具先于模型：推荐系统约90%复杂度在数据/特征/规则，工具与 agent 平级，agent 只做决策</li>
+</ul>
+<h2>4. 作者的中长期判断</h2>
+<ul>
+<li>2026 不会出现全 LLM 推荐管线，会有很多 LLM-as-orchestrator：LLM 决定怎么打分而非直接打分</li>
+<li>Critic 类监督 agent 先于生成 agent 落地：可异步、价值可量化</li>
+<li>护城河是业务工具集而非 agent 本身：谁把 A/B 平台、特征服务、规则引擎包成干净 Tool 谁有基础设施</li>
+</ul>
+<h2>5. 局限与待核对</h2>
+<ul>
+<li>作者明说：周末实验、无真实工业数据 HitRate/NDCG 对比，真实 LLM/向量后端/在线服务都在 TODO</li>
+<li>demo 1.4ms 是 MockLLM + 玩具数据，不含真实 LLM 调用与特征拉取</li>
+<li>未讲清：元决策如何学习（无训练回路/reward）、Critic 否决重跑的终止上界、LLM 路由一致性对 A/B 有效性的影响</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[请求 query 加用户状态加场景] --&gt; B[Orchestrator 路由仲裁]
+    B --&gt; C[RecallAgent 多路选路加权]
+    C --&gt; D{候选多样性够吗}
+    D --&gt;|不够| E[反思加开一路]
+    E --&gt; C
+    D --&gt;|够| F{候选数低于阈值}
+    F --&gt;|是| G[跳过粗排]
+    F --&gt;|否| H[粗排]
+    G --&gt; I[精排传统模型]
+    H --&gt; I
+    I --&gt; J[RerankAgent 场景规则与打散]
+    J --&gt; K[ExplainAgent 逐条给理由]
+    K --&gt; L{CriticAgent 查分布偏差}
+    L --&gt;|异常| M[否决重跑]
+    M --&gt; B
+    L --&gt;|通过| N[输出 Top-N 加全链 trace]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">Agent infra</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-16</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

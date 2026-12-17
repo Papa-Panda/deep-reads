@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推理引擎已死：把任意 PyTorch 模型自动变成高速推理系统</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>推理引擎已死：把任意 PyTorch 模型自动变成高速推理系统</h1>
+<p class="sub">Sunt（2026-12-16，128赞）：InferGen（arXiv:2612.18018）不改模型源码，从普通全序列 PyTorch forward 自动推导增量 decode 与持久状态——算子三分类、历史读转 cache、scan 用符号分解压成 O(1) 递推，再生成 vLLM/SGLang 等后端适配。正合你推理优化与后训练主线：新架构/RL 变体不用等引擎适配、也不怕手写 KV 逻辑与训练不一致。注意数字缺条件：成熟模型与手写 vLLM 几何平均 1.00x、无原生支持模型最高 789.1 倍但未给基线/硬件/负载，量化与多卡并行文中未述。</p>
+<p class="meta">2026-12-16</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2116508715112146195">https://zhuanlan.zhihu.com/p/2116508715112146195</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 问题：新架构等引擎适配</h2>
+<ul>
+<li>长尾/新架构没有 vLLM、SGLang 原生支持时，要人手重写 KV cache 与新算子逻辑，慢且易与训练不一致</li>
+<li>预训练探索与 RL 后训练都需要新变体立刻能正确、高效推理（作者称 ad hoc inference）</li>
+</ul>
+<h2>2. 核心洞察：批处理自动转流处理</h2>
+<ul>
+<li>训练 forward、prefill、decode 共用同一核心逻辑，decode 只多出 KV/状态 cache</li>
+<li>借增量计算/dataflow 谱系（Noria、Timely/Differential Dataflow）：从全序列 forward 推导单步 step 与持久状态，而非人再实现一遍架构</li>
+</ul>
+<h2>3. 编译机制</h2>
+<ul>
+<li>torch.export 把未改动的 forward 展成低层 ATen 图，暴露形状、时间轴与数据依赖，编译器不需知道模型名</li>
+<li>算子三分类：token-local 只算新 token；历史读（注意力/滑窗/短卷积）先证前缀稳定性再转 cache 读/追加；recurrent/scan（线性注意力、SSM）用 SymPy 符号分解把 O(t) 全历史扫描压成 O(1) 状态递推</li>
+<li>不透明/自定义算子回退重算并经等价验证；热点子图匹配后换融合 kernel，须先过等价认证，失败则 fail-closed 回退</li>
+</ul>
+<h2>4. 状态管理</h2>
+<ul>
+<li>共享生产者的分支 KV 合并进同一分页 KV 池；异构状态的可恢复集求交，算出精确的前缀恢复边界</li>
+<li>注意力 KV 可截断回滚；SSM/线性注意力状态是压缩矩阵，只能靠 savepoint 的 copy-on-write 回滚</li>
+<li>生成 Native/vLLM/SGLang/Transformers 后端适配；论文后又加 Rust 调度、打包 H2D 传输、Radix Cache 等</li>
+</ul>
+<h2>5. 声称的结果与边界</h2>
+<ul>
+<li>扫过 183 个 HuggingFace causal 架构族；成熟模型与手写 vLLM 几何平均 1.00x；无原生支持的新模型吞吐最高 789.1 倍（基线/硬件/负载未给）；LFM2-2.6B 比原生 SGLang 快 9%～18%</li>
+<li>作者承认标题半是玩笑：调度与生态不会消失，极端特化引擎（如 DeepInfer）仍是一极；死的是手写模型适配</li>
+<li>未述：量化、张量/流水并行、投机解码、连续批处理细节；非 causal/多模态/MoE/多卡未在文中 substantiate</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[未改动的 PyTorch 全序列 forward] --&gt; B[torch.export 展成 ATen 图]
+    B --&gt; C{算子分类}
+    C --&gt; D[token-local: 只算新 token]
+    C --&gt; E[历史读: 前缀稳定性证明后转 cache]
+    C --&gt; F[scan: 符号分解压成 O1 递推]
+    C --&gt; G[不透明算子: 重算加等价验证]
+    D --&gt; H[推导增量 step 与持久状态]
+    E --&gt; H
+    F --&gt; H
+    G --&gt; H
+    H --&gt; I[分页 KV 池与前缀恢复边界]
+    I --&gt; J[生成 vLLM/SGLang/Native 适配]
+    J --&gt; K[新架构免等引擎适配]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">推理优化</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-16</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

@@ -43,7 +43,14 @@
 | sweep-38-h | 深读 | [How TikTok Shop Became The Fastest Growing Social Media Shopping Platform](./sweep-38-how-tiktok-shop-became-the-fastest-growing-socia/) |  |
 | sweep-35-美 | 深读 | [美团 agwnt](./sweep-35-美团-agwnt/) |  |
 | sweep-34-大 | 深读 | [大厂便利店](./sweep-34-大厂便利店/) |  |
+| sweep-330- | 深读 | [一只鹈鹕，怎么成了全球顶级AI的噩梦？](./sweep-330-一只鹈鹕-怎么成了全球顶级ai的噩梦/) |  |
 | sweep-33-i | 深读 | [inference 技术](./sweep-33-inference-技术/) |  |
+| sweep-329- | 深读 | [Meta FAIR 把 Transformer 循环了 32 次：循环哪里、要不要分化、能不能并行](./sweep-329-meta-fair-把-transformer-循环了-32-次-循环哪里-要不要分化-能不能并/) |  |
+| sweep-328- | 深读 | [更快更省的 RL 权重同步传输](./sweep-328-更快更省的-rl-权重同步传输/) |  |
+| sweep-327- | 深读 | [耗时5个月，5万元成本，我用AI拍了一部68分钟的原创中国科幻长片《灰蚀危机》【ai全民制作人】](./sweep-327-耗时5个月-5万元成本-我用ai拍了一部68分钟的原创中国科幻长片-灰蚀危机-ai全民制作人/) |  |
+| sweep-326- | 深读 | [Weight Resharding in RL System](./sweep-326-weight-resharding-in-rl-system/) |  |
+| sweep-325- | 深读 | [投机采样 ReaDy 论文：给 DSpark 增加循环状态读取，为什么还能提速？](./sweep-325-投机采样-ready-论文-给-dspark-增加循环状态读取-为什么还能提速/) |  |
+| sweep-324- | 深读 | [上帝之光：当人类第一次拥有操纵大脑的能力](./sweep-324-上帝之光-当人类第一次拥有操纵大脑的能力/) |  |
 | sweep-323- | 深读 | [3D 打印机都这么成熟了，为什么还打不准一个小方块？](./sweep-323-3d-打印机都这么成熟了-为什么还打不准一个小方块/) |  |
 | sweep-322- | 深读 | [VLA 训练如何一步步提速：以 Pi0.5 为例的 3 倍加速实践](./sweep-322-vla-训练如何一步步提速-以-pi0-5-为例的-3-倍加速实践/) |  |
 | sweep-321- | 深读 | [几百G的DeepSeek，竟然被洋垃圾给跑起来了，速度快的出乎意料！](./sweep-321-几百g的deepseek-竟然被洋垃圾给跑起来了-速度快的出乎意料/) |  |
@@ -276,6 +283,12 @@
 | sweep-100- | 深读 | [Claude Code源码曝光 底层技术硬核拆解：1884个文件背后，Anthropic如何构建Agent Runtime？](./sweep-100-claude-code源码曝光-底层技术硬核拆解-1884个文件背后-anthropic如何构建/) |  |
 | sweep-10-雪 | 深读 | [雪球 402127008 - 抓取受限](./sweep-10-雪球-402127008-抓取受限/) |  |
 | deepread-l | 深读 | [LangChain smithtune × 小米 HySparse2 深读](./deepread-langchain-smithtune-小米-hysparse2-深读/) |  |
+| 2026-12-17 | 扫读 | [登登三人行-聊聊黄仁勋](./sweep-530-登登三人行-聊聊黄仁勋/) | 窦文涛的聊客 2:03:20（2026-12-14 发布，约 97 万播放）：窦文涛/许子东/马家辉三人以视频播客形式聊 |
+| 2026-12-17 | 扫读 | [FuseFlow：把 GEMM、通信、归一化融进一个 mega kernel](./sweep-529-fuseflow-把-gemm-通信-归一化融进一个-mega-kernel/) | 想飞的石头（2026-12-12，34赞/59收藏）解读 FuseFlow（arXiv:2612.16414）：把 GE |
+| 2026-12-16 | 扫读 | [论文速读｜华为：RL 让回答变长，可能只是释放了原有习惯](./sweep-527-论文速读-华为-rl-让回答变长-可能只是释放了原有习惯/) | 师门大幸（2026-12-13）速读华为 Steepest Paths First：用 Fisher 几何把 RL 权重 |
+| 2026-12-16 | 扫读 | [须鲸：独属此生此世的奇观](./sweep-526-须鲸-独属此生此世的奇观/) | 芳斯塔芙 19:53（2026-12-16 发布，约 39.2 万播放）：从数千万年前世界坠向冰窟讲起，追问地球史上最大 |
+| 2026-12-16 | 扫读 | [解读RL中的权重更新（一）：从NCCL走向RDMA](./sweep-525-解读rl中的权重更新-一-从nccl走向rdma/) | 源码级拆解 LMSys/SGLang/Miles 的 RDMA 权重同步：R-Fork 冷启动拉权重与 P2P Upda |
+| 2026-12-16 | 扫读 | [推理引擎已死：把任意 PyTorch 模型自动变成高速推理系统](./sweep-524-推理引擎已死-把任意-pytorch-模型自动变成高速推理系统/) | Sunt（2026-12-16，128赞）：InferGen（arXiv:2612.18018）不改模型源码，从普通全序 |
 | 2026-12-16 | 扫读 | [把搜广推从「管线」重构成「议会」｜AgenticRec：一个 1200 行的轻量级智能体推荐框架](./sweep-523-把搜广推从-管线-重构成-议会-agenticrec-一个-1200-行的轻量级智能体推荐框架/) | GuoXun（2026-05-18，83赞/181收藏）：把搜广推五段管线拆成五位议员 agent + 主席编排的 12 |
 | 2026-12-16 | 扫读 | [【OPD】Rubric-based OPD：用 Rubric 替代 teacher logit信号，让闭源 teacher 也能蒸馏](./sweep-522-opd-rubric-based-opd-用-rubric-替代-teacher-logit信号/) | Lei Tian（128赞/235收藏）：解读 ROPD（arXiv:2605.07396）——闭源 teacher 拿 |
 | 2026-12-15 | 扫读 | [什么是 AGI？又何时到来？聊聊后 AI 时代最重要的问题](./sweep-521-什么是-agi-又何时到来-聊聊后-ai-时代最重要的问题/) | WorkFisher 19:39（2026-12-06发布，约40.2万播放）：围绕冯骥《后AI时代最重要的问题》讨论什 |
@@ -469,13 +482,6 @@
 | 2026-11-12 | 扫读 | [英伟达的生意，美国越来越看不顺眼了](./sweep-333-英伟达的生意-美国越来越看不顺眼了/) | 解密狗讲英伟达遭美国本土反弹的机制：矛盾不在芯片本身，而在数据中心——白宫 2026 年 3 月 4 日的 Ratepa |
 | 2026-11-11 | 扫读 | [面向 SGLang 的 Profile Analysis SKILL: 3 张表定位 Kernel Fuse 和 Overlap 机会](./sweep-332-面向-sglang-的-profile-analysis-skill-3-张表定位-kernel/) | BBuf 做的 SGLang Profile Analysis SKILL：把 torch profiler 的 tra |
 | 2026-11-11 | 扫读 | [HyperAgent：openJiuwen对未来Agent架构的思考和实践](./sweep-331-hyperagent-openjiuwen对未来agent架构的思考和实践/) | 金雪锋解读 openJiuwen 9 月发布的 HyperAgent 架构：Agent 既是软件程序又是智能主体，从 D |
-| 2026-11-11 | 扫读 | [一只鹈鹕，怎么成了全球顶级AI的噩梦？](./sweep-330-一只鹈鹕-怎么成了全球顶级ai的噩梦/) | 林亦LYi 讲 Simon Willison 的“鹈鹕骑自行车”民间测试如何走红又失效：它测的是无法靠记忆作弊的原创空间 |
-| 2026-11-11 | 扫读 | [Meta FAIR 把 Transformer 循环了 32 次：循环哪里、要不要分化、能不能并行](./sweep-329-meta-fair-把-transformer-循环了-32-次-循环哪里-要不要分化-能不能并/) | momo 全文解读 Meta FAIR 2026-10 论文《How to Loop Your Transformer》 |
-| 2026-11-10 | 扫读 | [更快更省的 RL 权重同步传输](./sweep-328-更快更省的-rl-权重同步传输/) | 实习作者做的 RL 权重同步中间件 ShardFly：零冗余发送计划（算一次、每步复用）+ GPU 发起网络（NCCL  |
-| 2026-11-10 | 扫读 | [耗时5个月，5万元成本，我用AI拍了一部68分钟的原创中国科幻长片《灰蚀危机》【ai全民制作人】](./sweep-327-耗时5个月-5万元成本-我用ai拍了一部68分钟的原创中国科幻长片-灰蚀危机-ai全民制作人/) | UP 主陶冶AI 用 5 个月、5 万元成本做了一部 68 分钟原创 AI 科幻长片《灰蚀危机》（2051 年蚀核坠入东 |
-| 2026-11-10 | 扫读 | [Weight Resharding in RL System](./sweep-326-weight-resharding-in-rl-system/) | NVIDIA 上海工程师讲 RL 系统里训练权重同步到推理侧的 resharding：训练（FSDP/TP/PP/EP） |
-| 2026-11-10 | 扫读 | [投机采样 ReaDy 论文：给 DSpark 增加循环状态读取，为什么还能提速？](./sweep-325-投机采样-ready-论文-给-dspark-增加循环状态读取-为什么还能提速/) | willow 图解 ReaDy 论文（arXiv:2610.20503v2）：给 DSpark 草稿模型加一个只读 St |
-| 2026-11-10 | 扫读 | [上帝之光：当人类第一次拥有操纵大脑的能力](./sweep-324-上帝之光-当人类第一次拥有操纵大脑的能力/) | 大圆镜科普 2026-11-09 的诺奖生物系列：从电休克治疗抹去记忆的代价出发，讲绿藻感光蛋白 Channelrhod |
 | 2026-09-29 | 想法 | [Muse 替代信息流](./idea-8-muse-替代信息流/) | 核心判断：信息流时间会少，但不会自动少。设计从刷流到定向提问的替代回路——找答案就问 Muse、无聊就离屏、睡前听音频— |
 | 2026-09-29 | 想法 | [CPU 与虚拟机](./idea-7-cpu-与虚拟机/) | 讲清 socket / core / thread / vCPU 四级概念、hypervisor 时间片调度、硬件虚拟化 |
 | 2026-09-29 | 想法 | [Loop / Graph Engineering](./idea-6-loop-graph-engineering/) | 澄清三个易混概念：Loop 是运行时控制结构，Graph 是控制流的显式表示，Engineering 是让循环可靠的整套 |

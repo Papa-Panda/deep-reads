@@ -43,6 +43,11 @@
 | sweep-38-h | 深读 | [How TikTok Shop Became The Fastest Growing Social Media Shopping Platform](./sweep-38-how-tiktok-shop-became-the-fastest-growing-socia/) |  |
 | sweep-35-美 | 深读 | [美团 agwnt](./sweep-35-美团-agwnt/) |  |
 | sweep-34-大 | 深读 | [大厂便利店](./sweep-34-大厂便利店/) |  |
+| sweep-335- | 深读 | [乱谈kernel之large EP is not all you need](./sweep-335-乱谈kernel之large-ep-is-not-all-you-need/) |  |
+| sweep-334- | 深读 | [字节OneTrans-GSR：一场本末倒置的执念](./sweep-334-字节onetrans-gsr-一场本末倒置的执念/) |  |
+| sweep-333- | 深读 | [英伟达的生意，美国越来越看不顺眼了](./sweep-333-英伟达的生意-美国越来越看不顺眼了/) |  |
+| sweep-332- | 深读 | [面向 SGLang 的 Profile Analysis SKILL: 3 张表定位 Kernel Fuse 和 Overlap 机会](./sweep-332-面向-sglang-的-profile-analysis-skill-3-张表定位-kernel/) |  |
+| sweep-331- | 深读 | [HyperAgent：openJiuwen对未来Agent架构的思考和实践](./sweep-331-hyperagent-openjiuwen对未来agent架构的思考和实践/) |  |
 | sweep-330- | 深读 | [一只鹈鹕，怎么成了全球顶级AI的噩梦？](./sweep-330-一只鹈鹕-怎么成了全球顶级ai的噩梦/) |  |
 | sweep-33-i | 深读 | [inference 技术](./sweep-33-inference-技术/) |  |
 | sweep-329- | 深读 | [Meta FAIR 把 Transformer 循环了 32 次：循环哪里、要不要分化、能不能并行](./sweep-329-meta-fair-把-transformer-循环了-32-次-循环哪里-要不要分化-能不能并/) |  |
@@ -283,6 +288,13 @@
 | sweep-100- | 深读 | [Claude Code源码曝光 底层技术硬核拆解：1884个文件背后，Anthropic如何构建Agent Runtime？](./sweep-100-claude-code源码曝光-底层技术硬核拆解-1884个文件背后-anthropic如何构建/) |  |
 | sweep-10-雪 | 深读 | [雪球 402127008 - 抓取受限](./sweep-10-雪球-402127008-抓取受限/) |  |
 | deepread-l | 深读 | [LangChain smithtune × 小米 HySparse2 深读](./deepread-langchain-smithtune-小米-hysparse2-深读/) |  |
+| 2026-12-18 | 扫读 | [AI在数学界横行霸道，怎么一到物理就吃瘪了？？？](./sweep-537-ai在数学界横行霸道-怎么一到物理就吃瘪了/) | 中科院物理所翻译专栏（2026-12-14，69赞/46收藏）译 Fessus 的 AI Is Bad at Physi |
+| 2026-12-18 | 扫读 | [RL 修炼第十弹 · KL 散度估计器：k1、k2、k3](./sweep-536-rl-修炼第十弹-kl-散度估计器-k1-k2-k3/) | 大海无量（2026-11-18，6赞/5收藏）把 k1/k2/k3 讲透：估 KL 的值和估它的梯度是两件事，值无偏与梯 |
+| 2026-12-17 | 扫读 | [量子启发 AI 破解 PDE 难题：QIDNNF 让流体、波动力学模拟更稳更准](./sweep-535-量子启发-ai-破解-pde-难题-qidnnf-让流体-波动力学模拟更稳更准/) | 玻色量子（2026-03-09编辑，3赞/2收藏）解读浙大团队QIDNNF：把全局相位不变与归一化守恒写进网络，再用Sc |
+| 2026-12-17 | 扫读 | [ICLR 2027 录用：为什么多 Agent 强化学习里，轨迹本身就是状态？](./sweep-534-iclr-2027-录用-为什么多-agent-强化学习里-轨迹本身就是状态/) | Battam（2026-12-17编辑，1赞/2收藏）自述其ICLR 2027论文C3：多Agent团队里若对话、工具返 |
+| 2026-12-17 | 扫读 | [【巫师】中国出口，屠戮全球，年度盘点中企海外成绩](./sweep-533-巫师-中国出口-屠戮全球-年度盘点中企海外成绩/) | 巫师财经 26:21（2026-12-16 发布，约 38.3 万播放）：年度盘点中国企业出海与出口成绩，属产业/商业深 |
+| 2026-12-17 | 扫读 | [大模型生产流程- mid-training](./sweep-532-大模型生产流程-mid-training/) | wxz131（2026-09-03，5赞/20收藏）系统梳理 mid-training：它不是新 loss，而是预训练与 |
+| 2026-12-17 | 扫读 | [REINFORCE-K：十行 PyTorch，让大模型异步 RL 训练不再崩](./sweep-531-reinforce-k-十行-pytorch-让大模型异步-rl-训练不再崩/) | 初七9527（2026-12-16，26赞/46收藏）解读 NVIDIA REINFORCE-K：异步 RL 的 rol |
 | 2026-12-17 | 扫读 | [登登三人行-聊聊黄仁勋](./sweep-530-登登三人行-聊聊黄仁勋/) | 窦文涛的聊客 2:03:20（2026-12-14 发布，约 97 万播放）：窦文涛/许子东/马家辉三人以视频播客形式聊 |
 | 2026-12-17 | 扫读 | [FuseFlow：把 GEMM、通信、归一化融进一个 mega kernel](./sweep-529-fuseflow-把-gemm-通信-归一化融进一个-mega-kernel/) | 想飞的石头（2026-12-12，34赞/59收藏）解读 FuseFlow（arXiv:2612.16414）：把 GE |
 | 2026-12-16 | 扫读 | [论文速读｜华为：RL 让回答变长，可能只是释放了原有习惯](./sweep-527-论文速读-华为-rl-让回答变长-可能只是释放了原有习惯/) | 师门大幸（2026-12-13）速读华为 Steepest Paths First：用 Fisher 几何把 RL 权重 |
@@ -477,11 +489,6 @@
 | 2026-11-13 | 扫读 | [FP8 预训练与中训练的 Train Loss 系统性比 BF16 高 5%该怎么办？](./sweep-338-fp8-预训练与中训练的-train-loss-系统性比-bf16-高-5-该怎么办/) | 知乎提问：FP8 预训练/中训练的 Train Loss 为何系统性比 BF16 高 5%？主答（附 114 篇文献）把 |
 | 2026-11-12 | 扫读 | [洞穿 AI 泡沫迷雾，预见全球金融变局](./sweep-337-洞穿-ai-泡沫迷雾-预见全球金融变局/) | 高志凯博士预测美国 AI 泡沫破灭倒计时并推演全球金融危机：以犀利视角直击全球科技与资本的核心逻辑，拨开大国博弈的迷雾。 |
 | 2026-11-12 | 扫读 | [从 Dual GEMM 到 MXFP8：拆解与加速 DeepSeek V4 DSA](./sweep-336-从-dual-gemm-到-mxfp8-拆解与加速-deepseek-v4-dsa/) | Dingirsu 拆解 DeepSeek V4 稀疏注意力 DSA 在 Blackwell 上的 BF16 kernel |
-| 2026-11-12 | 扫读 | [乱谈kernel之large EP is not all you need](./sweep-335-乱谈kernel之large-ep-is-not-all-you-need/) | 是小肖啊在 NVL72 上实测 DeepInfer 的 DeepGEMM MegaMoE kernel，拆解 DeepS |
-| 2026-11-12 | 扫读 | [字节OneTrans-GSR：一场本末倒置的执念](./sweep-334-字节onetrans-gsr-一场本末倒置的执念/) | 石塔西（清华博士、《互联网大厂推荐算法实战》作者）拆解字节 2026 年 11 月的 OneTrans-GSR 论文：用 |
-| 2026-11-12 | 扫读 | [英伟达的生意，美国越来越看不顺眼了](./sweep-333-英伟达的生意-美国越来越看不顺眼了/) | 解密狗讲英伟达遭美国本土反弹的机制：矛盾不在芯片本身，而在数据中心——白宫 2026 年 3 月 4 日的 Ratepa |
-| 2026-11-11 | 扫读 | [面向 SGLang 的 Profile Analysis SKILL: 3 张表定位 Kernel Fuse 和 Overlap 机会](./sweep-332-面向-sglang-的-profile-analysis-skill-3-张表定位-kernel/) | BBuf 做的 SGLang Profile Analysis SKILL：把 torch profiler 的 tra |
-| 2026-11-11 | 扫读 | [HyperAgent：openJiuwen对未来Agent架构的思考和实践](./sweep-331-hyperagent-openjiuwen对未来agent架构的思考和实践/) | 金雪锋解读 openJiuwen 9 月发布的 HyperAgent 架构：Agent 既是软件程序又是智能主体，从 D |
 | 2026-09-29 | 想法 | [Muse 替代信息流](./idea-8-muse-替代信息流/) | 核心判断：信息流时间会少，但不会自动少。设计从刷流到定向提问的替代回路——找答案就问 Muse、无聊就离屏、睡前听音频— |
 | 2026-09-29 | 想法 | [CPU 与虚拟机](./idea-7-cpu-与虚拟机/) | 讲清 socket / core / thread / vCPU 四级概念、hypervisor 时间片调度、硬件虚拟化 |
 | 2026-09-29 | 想法 | [Loop / Graph Engineering](./idea-6-loop-graph-engineering/) | 澄清三个易混概念：Loop 是运行时控制结构，Graph 是控制流的显式表示，Engineering 是让循环可靠的整套 |

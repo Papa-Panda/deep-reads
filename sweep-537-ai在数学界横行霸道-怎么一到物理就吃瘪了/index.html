@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI在数学界横行霸道，怎么一到物理就吃瘪了？？？</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎收藏</div>
+<h1>AI在数学界横行霸道，怎么一到物理就吃瘪了？？？</h1>
+<p class="sub">中科院物理所翻译专栏（2026-12-14，69赞/46收藏）译 Fessus 的 AI Is Bad at Physics：数学有 Lean 这样的编译器兜底，物理没有，PRBench 让 LLM agent 端到端复现实验物理论文数值结果，复现率全员 0%、最强 Codex/GPT-5.3 综合指数也只有 34%。正对你 AI4Math 的 verifier 主线——可验证性决定 agent 能走多远，五类失败模式（公式错、算法保真度不足、约定混淆、静默失败不会调试、执行受限）可直接当 eval 设计清单；注意是单篇预印本的二手评论、模型与 harness 都已过时，0% 是当时配置的下限不是能力天花板。</p>
+<p class="meta">2026-12-18</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2116166862509823651">https://zhuanlan.zhihu.com/p/2116166862509823651</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 框架：物理没有 Lean</h2>
+<ul>
+<li>数学证明过 checker 即令人信服；物理正确性仍靠物理直觉与真实实验，没有等价「编译器」</li>
+<li>证据：arXiv 预印本 PRBench，测 LLM agent 端到端复现实验物理论文的数值结果</li>
+</ul>
+<h2>2. 头条结果</h2>
+<ul>
+<li>所有 agent 端到端复现率 0%，无一在要求精度内复现任何完整数值结果</li>
+<li>当时最强 OpenAI Codex（GPT-5.3）综合复现指数仅 34%（论文理解+代码准确+结果准确）</li>
+<li>阅读理解全过：能答方法问题，却在数据分析/数值模拟的小错上翻船——要么懂方法不会实现，要么只是复述论文</li>
+<li>难点：论文不告诉你用什么数值方法、如何把物理设置翻译成代码，模型自己补全就出错</li>
+</ul>
+<h2>3. 五类失败模式</h2>
+<ul>
+<li>公式错误：符号错、指标约定错等低层小错</li>
+<li>算法保真度不足：过度简化——该解带自旋-轨道耦合的 Skyrme-Hartree-Fock，却解固定势单粒子薛定谔方程，把核模型降成课本习题；迭代法参数乱选</li>
+<li>方法一致性/完整性：用训练分布里的现代约定替换论文的冷门写法——格点 QCD 里把夸克质量换成 hopping parameter κ，又把表弦张力的 k 误认成 κ，两套参数化混用</li>
+<li>不会调试静默失败：不抛异常就当没事，不用物理直觉/特例做 sanity check；查出问题也不修根源，要么再简化、要么编造看起来合理的方程</li>
+<li>执行与资源限制：模拟可能对但太慢跑不完（最不致命）</li>
+</ul>
+<h2>4. 为什么：作者三条解释</h2>
+<ul>
+<li>模型与 harness 都弱：GPT-5.3 非 SOTA、prompt 粗糙诱导走捷径、无 skills、单 agent；作者想用 Opus 4.7 / GPT-5.5 + 多 agent 重测</li>
+<li>任务弱交互：没有东西逼 agent 审视结果；hacking 有评测反馈、数学有 Lean 编译错误，物理复现两者皆无</li>
+<li>物理系统更难编码：训练数据稀缺（冷门模型只有几篇论文、从未是代码）；须整体把握全模型；隐含假设多且随领域变，模型倾向选过度简化的那套</li>
+</ul>
+<h2>5. 对 AI 自我改进的含义</h2>
+<ul>
+<li>已知证据：AlphaEvolve 改数据中心效率、Anthropic 员工靠 Claude Code 提效；AI 尚未独立做出算法改进</li>
+<li>低层试错（prompt/harness/skills）会先被自动化；配方级突破可能需要物理式思维——统计力学本就是现代 AI 的源头之一</li>
+<li>作者因此推迟对 automated AI researcher 的时间表；结尾指向 MIT FormalGen 想造「物理的 Lean」</li>
+</ul>
+<h2>6. 局限</h2>
+<ul>
+<li>翻译的观点文、只谈一篇预印本：无样本量、无精度阈值、无 PRBench 链接，0% 无法从本文审计；作者自承结论是推测</li>
+<li>评论区方法论质疑：数值模拟本有误差，不同离散化可以合理却对不上论文数字，严格复现可能把「不同但可辩护的数值」算成「物理错误」</li>
+<li>Mythos/GPT-5.4 解 Erdős/AlphaEvolve 等承重论断均无出处；数学一侧只拿 Lean 已验证证明当代表</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[数学有Lean编译器] --&gt; B[agent错误被checker抓住]
+    C[物理没有编译器] --&gt; D[PRBench端到端复现]
+    D --&gt; E[复现率全员0% 综合最高34%]
+    E --&gt; F{五类失败}
+    F --&gt; G[公式与约定小错]
+    F --&gt; H[过度简化算法]
+    F --&gt; I[静默失败不会调试]
+    G --&gt; J{根源}
+    H --&gt; J
+    I --&gt; J
+    J --&gt; K[弱交互 无反馈逼审视]
+    J --&gt; L[数据稀缺 隐含假设多]
+    K --&gt; M[可验证性决定agent上限]
+    L --&gt; M
+    M --&gt; N[FormalGen造物理的Lean]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">物理</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-18</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

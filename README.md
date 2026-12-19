@@ -42,7 +42,16 @@
 | sweep-39-g | 深读 | [Gary Vaynerchuk on the rise of live social shopping: It will disrupt multiple industries](./sweep-39-gary-vaynerchuk-on-the-rise-of-live-social-shopp/) |  |
 | sweep-38-h | 深读 | [How TikTok Shop Became The Fastest Growing Social Media Shopping Platform](./sweep-38-how-tiktok-shop-became-the-fastest-growing-socia/) |  |
 | sweep-35-美 | 深读 | [美团 agwnt](./sweep-35-美团-agwnt/) |  |
+| sweep-344- | 深读 | [Karpathy 的 autoresearch 搬进搜广推，我发现最难的不是自驱动，是交付对齐](./sweep-344-karpathy-的-autoresearch-搬进搜广推-我发现最难的不是自驱动-是交付对齐/) |  |
+| sweep-343- | 深读 | [世界上只有三种曲面](./sweep-343-世界上只有三种曲面/) |  |
+| sweep-342- | 深读 | [《AI基础设施系列》之分布式训练范式总论](./sweep-342-ai基础设施系列-之分布式训练范式总论/) |  |
+| sweep-341- | 深读 | [GRPO、Prefix Overlap 与 Critic：统一理解 Process Reward、Gradient Noise 与 Long-Horizon RL](./sweep-341-grpo-prefix-overlap-与-critic-统一理解-process-reward/) |  |
+| sweep-340- | 深读 | [在这里，万亿吨水被强行灌进火山……【地理志】](./sweep-340-在这里-万亿吨水被强行灌进火山-地理志/) |  |
 | sweep-34-大 | 深读 | [大厂便利店](./sweep-34-大厂便利店/) |  |
+| sweep-339- | 深读 | [学生党福利来了！用一张游戏显卡跑通 DeepSeek V4.1-Flash 强化学习训练](./sweep-339-学生党福利来了-用一张游戏显卡跑通-deepseek-v4-1-flash-强化学习训练/) |  |
+| sweep-338- | 深读 | [FP8 预训练与中训练的 Train Loss 系统性比 BF16 高 5%该怎么办？](./sweep-338-fp8-预训练与中训练的-train-loss-系统性比-bf16-高-5-该怎么办/) |  |
+| sweep-337- | 深读 | [洞穿 AI 泡沫迷雾，预见全球金融变局](./sweep-337-洞穿-ai-泡沫迷雾-预见全球金融变局/) |  |
+| sweep-336- | 深读 | [从 Dual GEMM 到 MXFP8：拆解与加速 DeepSeek V4 DSA](./sweep-336-从-dual-gemm-到-mxfp8-拆解与加速-deepseek-v4-dsa/) |  |
 | sweep-335- | 深读 | [乱谈kernel之large EP is not all you need](./sweep-335-乱谈kernel之large-ep-is-not-all-you-need/) |  |
 | sweep-334- | 深读 | [字节OneTrans-GSR：一场本末倒置的执念](./sweep-334-字节onetrans-gsr-一场本末倒置的执念/) |  |
 | sweep-333- | 深读 | [英伟达的生意，美国越来越看不顺眼了](./sweep-333-英伟达的生意-美国越来越看不顺眼了/) |  |
@@ -288,6 +297,13 @@
 | sweep-100- | 深读 | [Claude Code源码曝光 底层技术硬核拆解：1884个文件背后，Anthropic如何构建Agent Runtime？](./sweep-100-claude-code源码曝光-底层技术硬核拆解-1884个文件背后-anthropic如何构建/) |  |
 | sweep-10-雪 | 深读 | [雪球 402127008 - 抓取受限](./sweep-10-雪球-402127008-抓取受限/) |  |
 | deepread-l | 深读 | [LangChain smithtune × 小米 HySparse2 深读](./deepread-langchain-smithtune-小米-hysparse2-深读/) |  |
+| 2026-12-19 | 扫读 | [Finetuning with Sampling：让SFT再次伟大！](./sweep-544-finetuning-with-sampling-让sft再次伟大/) | 石塔西（2026-11-19，203赞/388收藏）解读 Harvard 的 Finetuning with Sampl |
+| 2026-12-19 | 扫读 | [细节拉满：MAI-Thinking-1 中的 RL 深度解读](./sweep-543-细节拉满-mai-thinking-1-中的-rl-深度解读/) | JustBeClaw（2026-06-04，109赞/170收藏）深拆微软 MAI-Thinking-1 的 RL 章节 |
+| 2026-12-18 | 扫读 | [让光“拐弯”的 5 种方法，最后一种堪称邪修！](./sweep-542-让光-拐弯-的-5-种方法-最后一种堪称邪修/) | 浮世叁千问 5:59（2026-12-13，38.9万播放）盘点让光转弯的 5 种方法，属物理科普，合你的数学物理优先级 |
+| 2026-12-18 | 扫读 | [AI4MATH的一些更新，以及理论计算机界的感受](./sweep-541-ai4math的一些更新-以及理论计算机界的感受/) | 一篇 AI4Math 一线手记：以 GPT-5.6 为界，之前 First Proof Second Batch 与 D |
+| 2026-12-18 | 扫读 | [slime 中黑盒 Agentic RL 的实现](./sweep-540-slime-中黑盒-agentic-rl-的实现/) | 祭坛翻新版伊利丹（2026-12-13，19赞/34收藏）拆 slime 的黑盒 Agentic RL：不自研白盒 Ag |
+| 2026-12-18 | 扫读 | [大模型后训练（一）：用参考解答做自蒸馏，何时有助于数学推理？](./sweep-539-大模型后训练-一-用参考解答做自蒸馏-何时有助于数学推理/) | 张峻旗（2026-12-13）对照 Zhao et al. Self-Distilled Reasoner 与 Kaur |
+| 2026-12-18 | 扫读 | [训练和推理逐位一致以后，RL 里的 bug 就藏不住了](./sweep-538-训练和推理逐位一致以后-rl-里的-bug-就藏不住了/) | momo（2026-12-17，19赞/21收藏）论证 RL 的 train-inference mismatch 不是 |
 | 2026-12-18 | 扫读 | [AI在数学界横行霸道，怎么一到物理就吃瘪了？？？](./sweep-537-ai在数学界横行霸道-怎么一到物理就吃瘪了/) | 中科院物理所翻译专栏（2026-12-14，69赞/46收藏）译 Fessus 的 AI Is Bad at Physi |
 | 2026-12-18 | 扫读 | [RL 修炼第十弹 · KL 散度估计器：k1、k2、k3](./sweep-536-rl-修炼第十弹-kl-散度估计器-k1-k2-k3/) | 大海无量（2026-11-18，6赞/5收藏）把 k1/k2/k3 讲透：估 KL 的值和估它的梯度是两件事，值无偏与梯 |
 | 2026-12-17 | 扫读 | [量子启发 AI 破解 PDE 难题：QIDNNF 让流体、波动力学模拟更稳更准](./sweep-535-量子启发-ai-破解-pde-难题-qidnnf-让流体-波动力学模拟更稳更准/) | 玻色量子（2026-03-09编辑，3赞/2收藏）解读浙大团队QIDNNF：把全局相位不变与归一化守恒写进网络，再用Sc |
@@ -480,15 +496,6 @@
 | 2026-11-15 | 扫读 | [推理优化：把 MoE 的 dispatch 与 combine 搬进交换机（INC-MoE）](./sweep-347-推理优化-把-moe-的-dispatch-与-combine-搬进交换机-inc-moe/) | 华为 INC-MoE 论文精讲：把 MoE 推理的 dispatch/combine 搬进交换机，利用网内 AllGat |
 | 2026-11-14 | 扫读 | [从混合精度到统一 FP8 RL：Moving Beyond Mixed Precision for Stable and Accelerated MoE RL](./sweep-346-从混合精度到统一-fp8-rl-moving-beyond-mixed-precision-fo/) | 多团队工程报告（InfiXAI、蚂蚁 AQ、SGLang RL、slime，2025-11-19）：把 FP8 推进 M |
 | 2026-11-14 | 扫读 | [人类造出了第一个细胞，从这个细胞，我们看到了几十亿年前祖先的样子【生命起源系列】](./sweep-345-人类造出了第一个细胞-从这个细胞-我们看到了几十亿年前祖先的样子-生命起源系列/) | 万物研究所「生命起源系列」新作：2026 年 7 月明尼苏达大学 Kate Adamala 团队造出土豆细胞 SpudC |
-| 2026-11-14 | 扫读 | [Karpathy 的 autoresearch 搬进搜广推，我发现最难的不是自驱动，是交付对齐](./sweep-344-karpathy-的-autoresearch-搬进搜广推-我发现最难的不是自驱动-是交付对齐/) | GuoXun（百度）把 Karpathy 的 autoresearch 自驱动实验范式搬进搜广推，开源 AlgoPilo |
-| 2026-11-14 | 扫读 | [世界上只有三种曲面](./sweep-343-世界上只有三种曲面/) | 梅尔（北大数学基础强化班 22 届）「为什么我们需要拓扑」系列第二期，用原创动画讲闭曲面分类定理：任何闭曲面都可归为三类 |
-| 2026-11-14 | 扫读 | [《AI基础设施系列》之分布式训练范式总论](./sweep-342-ai基础设施系列-之分布式训练范式总论/) | 想飞的石头（AI基础设施系列第 1.2 章，2026-11-13）从 7B 模型 112GB 显存账本出发，系统讲透 D |
-| 2026-11-13 | 扫读 | [GRPO、Prefix Overlap 与 Critic：统一理解 Process Reward、Gradient Noise 与 Long-Horizon RL](./sweep-341-grpo-prefix-overlap-与-critic-统一理解-process-reward/) | haotian 把 ICML 2026《GRPO is Secretly a Process Reward Model》 |
-| 2026-11-13 | 扫读 | [在这里，万亿吨水被强行灌进火山……【地理志】](./sweep-340-在这里-万亿吨水被强行灌进火山-地理志/) | 芳斯塔芙「地理志」新作：讲透岩浆碰到水会发生什么——水瞬间汽化、蒸汽爆炸炸碎岩浆、形成爆炸坑并汇水成玛珥湖，落点在阿尔山 |
-| 2026-11-13 | 扫读 | [学生党福利来了！用一张游戏显卡跑通 DeepSeek V4.1-Flash 强化学习训练](./sweep-339-学生党福利来了-用一张游戏显卡跑通-deepseek-v4-1-flash-强化学习训练/) | remaper 在一张 24GB RTX 4090 上跑通 DeepSeek V4.1-Flash 的完整 GRPO 循 |
-| 2026-11-13 | 扫读 | [FP8 预训练与中训练的 Train Loss 系统性比 BF16 高 5%该怎么办？](./sweep-338-fp8-预训练与中训练的-train-loss-系统性比-bf16-高-5-该怎么办/) | 知乎提问：FP8 预训练/中训练的 Train Loss 为何系统性比 BF16 高 5%？主答（附 114 篇文献）把 |
-| 2026-11-12 | 扫读 | [洞穿 AI 泡沫迷雾，预见全球金融变局](./sweep-337-洞穿-ai-泡沫迷雾-预见全球金融变局/) | 高志凯博士预测美国 AI 泡沫破灭倒计时并推演全球金融危机：以犀利视角直击全球科技与资本的核心逻辑，拨开大国博弈的迷雾。 |
-| 2026-11-12 | 扫读 | [从 Dual GEMM 到 MXFP8：拆解与加速 DeepSeek V4 DSA](./sweep-336-从-dual-gemm-到-mxfp8-拆解与加速-deepseek-v4-dsa/) | Dingirsu 拆解 DeepSeek V4 稀疏注意力 DSA 在 Blackwell 上的 BF16 kernel |
 | 2026-09-29 | 想法 | [Muse 替代信息流](./idea-8-muse-替代信息流/) | 核心判断：信息流时间会少，但不会自动少。设计从刷流到定向提问的替代回路——找答案就问 Muse、无聊就离屏、睡前听音频— |
 | 2026-09-29 | 想法 | [CPU 与虚拟机](./idea-7-cpu-与虚拟机/) | 讲清 socket / core / thread / vCPU 四级概念、hypervisor 时间片调度、硬件虚拟化 |
 | 2026-09-29 | 想法 | [Loop / Graph Engineering](./idea-6-loop-graph-engineering/) | 澄清三个易混概念：Loop 是运行时控制结构，Graph 是控制流的显式表示，Engineering 是让循环可靠的整套 |

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 开创的「算术张量几何」新理论，对数学来说意味着什么？</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>AI 开创的「算术张量几何」新理论，对数学来说意味着什么？</h1>
+<p class="sub">谢凝（2026-12-18，220赞/184收藏）认真核对「算术张量几何」与 Perez-Marco 的 ene 积/大 Witt 环之争：承认特征多项式与迹幂层面的真实重合（定理7.1、Strassen 谱点编码），但指出谱点编码预设已知谱点、丢掉张量限制预序等额外结构，几何测度构造与 adelic 局部-全局不等式在旧文献里找不到推导。正对你的数学与 AI4Math 主线——「能用旧语言重述」不等于「旧工具能发现并证明」，且作者明确提醒底层突破宣称仍待学界验证。</p>
+<p class="meta">2026-12-19</p>
+</div>
+<div class="src">原文链接：<a href="https://www.zhihu.com/question/2117207494288339550">https://www.zhihu.com/question/2117207494288339550</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 争议起点：是不是旧理论换皮</h2>
+<ul>
+<li>有回答称所谓算术张量几何早已存在于 Perez-Marco 的 ene 积与大 Witt 环理论，甚至质疑「蒸馏」</li>
+<li>作者查了论文与 Perez-Marco 本人公开评论，逐层核对</li>
+</ul>
+<h2>2. 真实重合的部分</h2>
+<ul>
+<li>矩阵张量积下特征值相乘；把特征值编码进多项式得到 ene 积，张量积的特征多项式类对象等于因子之 ene 积（2019 论文定理 7.1）</li>
+<li>经 log 行列式/迹幂展开：迹幂在直和下相加、张量积下相乘，对应大 Witt 环 ghost 坐标</li>
+<li>Strassen 张量渐近谱点满足同样两条运算律，可用形式幂级数编码张量：直和变普通乘法，张量积变 ene 积</li>
+</ul>
+<h2>3. 为什么这不是全部</h2>
+<ul>
+<li>谱点编码预设谱点已知；零矩阵与幂零 Jordan 块特征值、特征多项式、迹幂全同却秩不同</li>
+<li>矩阵作自同态（相似变换）与作 2 阶张量（各指标独立变换）保留的信息不同</li>
+<li>一般张量的额外结构：限制预序与谱泛函单调性，类似量子信息里的资源转化单调量</li>
+</ul>
+<h2>4. 被主张为新的部分</h2>
+<ul>
+<li>几何测度构造：共享 q 值指标的位置，代价公式涉及位置凸包归一化平均宽度（二维为半周长，等边三角形为例）</li>
+<li>Adelic 比较定理：各赋值处（实/复与 p 进）局部比较间隙期望之和被全局对数高度量控制，标量情形回收乘积公式</li>
+<li>作者称这些几何存在性与局部-全局不等式在所引旧文献中找不到推导</li>
+</ul>
+<h2>5. 结论与保留</h2>
+<ul>
+<li>能用已有语言重述定理 ≠ 已有工具能发现并证明它</li>
+<li>更深意义：AI 可能连接彼此孤立、结构被独立再发现的研究传统</li>
+<li>是否成为独立分支、底层宣称是否成立，仍待学界验证</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[争议 算术张量几何是否旧理论换皮] --&gt; B[核对 ene积与大Witt环]
+    B --&gt; C[重合 特征值与迹幂运算律]
+    C --&gt; D[Strassen谱点幂级数编码]
+    D --&gt; E{编码丢了什么}
+    E --&gt; F[限制预序与单调性]
+    E --&gt; G[零矩阵与Jordan块反例]
+    F --&gt; H[几何测度构造]
+    H --&gt; I[Adelic局部全局不等式]
+    I --&gt; J[重述不等于能发现证明]
+    J --&gt; K[待学界验证]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">数学</span><span class="tag">AI</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-19</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

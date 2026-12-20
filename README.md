@@ -41,7 +41,14 @@
 | sweep-41-a | 深读 | [applovin q2财报](./sweep-41-applovin-q2财报/) |  |
 | sweep-39-g | 深读 | [Gary Vaynerchuk on the rise of live social shopping: It will disrupt multiple industries](./sweep-39-gary-vaynerchuk-on-the-rise-of-live-social-shopp/) |  |
 | sweep-38-h | 深读 | [How TikTok Shop Became The Fastest Growing Social Media Shopping Platform](./sweep-38-how-tiktok-shop-became-the-fastest-growing-socia/) |  |
+| sweep-351- | 深读 | [从一次GDR的D2H拷贝，理解 QP、MR、CQ 和网卡 DMA](./sweep-351-从一次gdr的d2h拷贝-理解-qp-mr-cq-和网卡-dma/) |  |
+| sweep-350- | 深读 | [驯化小麦：人类为什么对碳水如此死心塌地？](./sweep-350-驯化小麦-人类为什么对碳水如此死心塌地/) |  |
 | sweep-35-美 | 深读 | [美团 agwnt](./sweep-35-美团-agwnt/) |  |
+| sweep-349- | 深读 | [PagedAttention 与 RadixAttention：KV Cache 的两场救赎](./sweep-349-pagedattention-与-radixattention-kv-cache-的两场救赎/) |  |
+| sweep-348- | 深读 | [大模型推理夯实：并行策略图解](./sweep-348-大模型推理夯实-并行策略图解/) |  |
+| sweep-347- | 深读 | [推理优化：把 MoE 的 dispatch 与 combine 搬进交换机（INC-MoE）](./sweep-347-推理优化-把-moe-的-dispatch-与-combine-搬进交换机-inc-moe/) |  |
+| sweep-346- | 深读 | [从混合精度到统一 FP8 RL：Moving Beyond Mixed Precision for Stable and Accelerated MoE RL](./sweep-346-从混合精度到统一-fp8-rl-moving-beyond-mixed-precision-fo/) |  |
+| sweep-345- | 深读 | [人类造出了第一个细胞，从这个细胞，我们看到了几十亿年前祖先的样子【生命起源系列】](./sweep-345-人类造出了第一个细胞-从这个细胞-我们看到了几十亿年前祖先的样子-生命起源系列/) |  |
 | sweep-344- | 深读 | [Karpathy 的 autoresearch 搬进搜广推，我发现最难的不是自驱动，是交付对齐](./sweep-344-karpathy-的-autoresearch-搬进搜广推-我发现最难的不是自驱动-是交付对齐/) |  |
 | sweep-343- | 深读 | [世界上只有三种曲面](./sweep-343-世界上只有三种曲面/) |  |
 | sweep-342- | 深读 | [《AI基础设施系列》之分布式训练范式总论](./sweep-342-ai基础设施系列-之分布式训练范式总论/) |  |
@@ -297,6 +304,13 @@
 | sweep-100- | 深读 | [Claude Code源码曝光 底层技术硬核拆解：1884个文件背后，Anthropic如何构建Agent Runtime？](./sweep-100-claude-code源码曝光-底层技术硬核拆解-1884个文件背后-anthropic如何构建/) |  |
 | sweep-10-雪 | 深读 | [雪球 402127008 - 抓取受限](./sweep-10-雪球-402127008-抓取受限/) |  |
 | deepread-l | 深读 | [LangChain smithtune × 小米 HySparse2 深读](./deepread-langchain-smithtune-小米-hysparse2-深读/) |  |
+| 2026-12-20 | 扫读 | [Harness Engineering：同一个模型，从42%到78%——Vibe Coding时代真正的护城河](./sweep-551-harness-engineering-同一个模型-从42-到78-vibe-coding时代真/) | 蔡荔谈AI（2026-03-07编辑，510赞/1235收藏）用同模型不同harness的对照讲Agent工程重心迁移： |
+| 2026-12-20 | 扫读 | [PD Next：重构长上下文稀疏MoE的Prefill与Decode](./sweep-550-pd-next-重构长上下文稀疏moe的prefill与decode/) | BBuf（2026-12-19发布，3赞/7收藏）精讲一篇稀疏MoE服务论文：长上下文多轮Agent负载下瓶颈从算力变成 |
+| 2026-12-19 | 扫读 | [全球AI监管，为何G20毫无进展？](./sweep-549-全球ai监管-为何g20毫无进展/) | 内部看美国 14:20（2026-12-19发布，约5.5万播放）从迈阿密G20峰会讲到荷兰光刻机与DeepSeek新模 |
+| 2026-12-19 | 扫读 | [从算术张量几何到具身智能 — 一个关于 5.585 比特的思想实验](./sweep-548-从算术张量几何到具身智能-一个关于-5-585-比特的思想实验/) | BlackJS（2026-12-17编辑，17赞/25收藏）从算术张量几何的log m代价出发做思想实验：未知机械臂三轴 |
+| 2026-12-19 | 扫读 | [知识蒸馏与强化学习（以 ms-swift 为参考）](./sweep-547-知识蒸馏与强化学习-以-ms-swift-为参考/) | 冬色（2026-12-19编辑，1赞/2收藏）把后训练方法放进二维坐标：采样来源（off-policy/on-polic |
+| 2026-12-19 | 扫读 | [为什么 veRL 不到两年就几乎重构了整套大模型强化学习系统？——从 HybridFlow、GRPO、AgentLoop、异步 RL、Model Engine 到 OPD的技术思想史](./sweep-546-为什么-verl-不到两年就几乎重构了整套大模型强化学习系统-从-hybridflow-grpo/) | 万理的探求者（372赞/528收藏）把 veRL 两年重构写成技术思想史：每阶段都把上一阶段瓶颈抽象成新系统对象——Hy |
+| 2026-12-19 | 扫读 | [AI 开创的「算术张量几何」新理论，对数学来说意味着什么？](./sweep-545-ai-开创的-算术张量几何-新理论-对数学来说意味着什么/) | 谢凝（2026-12-18，220赞/184收藏）认真核对「算术张量几何」与 Perez-Marco 的 ene 积/大 |
 | 2026-12-19 | 扫读 | [Finetuning with Sampling：让SFT再次伟大！](./sweep-544-finetuning-with-sampling-让sft再次伟大/) | 石塔西（2026-11-19，203赞/388收藏）解读 Harvard 的 Finetuning with Sampl |
 | 2026-12-19 | 扫读 | [细节拉满：MAI-Thinking-1 中的 RL 深度解读](./sweep-543-细节拉满-mai-thinking-1-中的-rl-深度解读/) | JustBeClaw（2026-06-04，109赞/170收藏）深拆微软 MAI-Thinking-1 的 RL 章节 |
 | 2026-12-18 | 扫读 | [让光“拐弯”的 5 种方法，最后一种堪称邪修！](./sweep-542-让光-拐弯-的-5-种方法-最后一种堪称邪修/) | 浮世叁千问 5:59（2026-12-13，38.9万播放）盘点让光转弯的 5 种方法，属物理科普，合你的数学物理优先级 |
@@ -489,13 +503,6 @@
 | 2026-11-17 | 扫读 | [RL修炼第六弹：低精度FP8，FP4 和 Trace](./sweep-354-rl修炼第六弹-低精度fp8-fp4-和-trace/) | 大海无量（2026-11-05，RL修炼系列第六弹）把 RL 训练的低精度 rollout 从头讲透：FP8/FP4/M |
 | 2026-11-16 | 扫读 | [GPU 同步方法与实现：以DeepEP、MegaMoE 与 NVLinkOneSided为例](./sweep-353-gpu-同步方法与实现-以deepep-megamoe-与-nvlinkonesided为例/) | 盖茨比（编辑于 2026-11-16）以 DeepEP、DeepGEMM MegaMoE 与 NVLinkOneSide |
 | 2026-11-16 | 扫读 | [Post-train RL 的近期有意思的工作](./sweep-352-post-train-rl-的近期有意思的工作/) | 孙元宝儿（echo-r1 团队）介绍两项后训练 RL 工作：Echo-N1 把 RL 从数学/代码拓展到共情对话（con |
-| 2026-11-16 | 扫读 | [从一次GDR的D2H拷贝，理解 QP、MR、CQ 和网卡 DMA](./sweep-351-从一次gdr的d2h拷贝-理解-qp-mr-cq-和网卡-dma/) | 德布劳钦（LLM Infra 底层码农，2026-10-25）以 DeepSeek DeepInfer 的 KV swa |
-| 2026-11-15 | 扫读 | [驯化小麦：人类为什么对碳水如此死心塌地？](./sweep-350-驯化小麦-人类为什么对碳水如此死心塌地/) | 大圆镜科普今日新作：从第一个把麦子磨成粉的人讲起，追问小麦如何被驯化、传入中国并成为约 25 亿人的主食，以及人类为何对 |
-| 2026-11-15 | 扫读 | [PagedAttention 与 RadixAttention：KV Cache 的两场救赎](./sweep-349-pagedattention-与-radixattention-kv-cache-的两场救赎/) | Arthur（芯片公司 AI Infra 工程师）把 PagedAttention 与 RadixAttention 两 |
-| 2026-11-15 | 扫读 | [大模型推理夯实：并行策略图解](./sweep-348-大模型推理夯实-并行策略图解/) | 科英（2026-05-09，491 赞 / 1402 收藏）把推理并行 7 种策略 TP、PP、DP、EP、DP Att |
-| 2026-11-15 | 扫读 | [推理优化：把 MoE 的 dispatch 与 combine 搬进交换机（INC-MoE）](./sweep-347-推理优化-把-moe-的-dispatch-与-combine-搬进交换机-inc-moe/) | 华为 INC-MoE 论文精讲：把 MoE 推理的 dispatch/combine 搬进交换机，利用网内 AllGat |
-| 2026-11-14 | 扫读 | [从混合精度到统一 FP8 RL：Moving Beyond Mixed Precision for Stable and Accelerated MoE RL](./sweep-346-从混合精度到统一-fp8-rl-moving-beyond-mixed-precision-fo/) | 多团队工程报告（InfiXAI、蚂蚁 AQ、SGLang RL、slime，2025-11-19）：把 FP8 推进 M |
-| 2026-11-14 | 扫读 | [人类造出了第一个细胞，从这个细胞，我们看到了几十亿年前祖先的样子【生命起源系列】](./sweep-345-人类造出了第一个细胞-从这个细胞-我们看到了几十亿年前祖先的样子-生命起源系列/) | 万物研究所「生命起源系列」新作：2026 年 7 月明尼苏达大学 Kate Adamala 团队造出土豆细胞 SpudC |
 | 2026-09-29 | 想法 | [Muse 替代信息流](./idea-8-muse-替代信息流/) | 核心判断：信息流时间会少，但不会自动少。设计从刷流到定向提问的替代回路——找答案就问 Muse、无聊就离屏、睡前听音频— |
 | 2026-09-29 | 想法 | [CPU 与虚拟机](./idea-7-cpu-与虚拟机/) | 讲清 socket / core / thread / vCPU 四级概念、hypervisor 时间片调度、硬件虚拟化 |
 | 2026-09-29 | 想法 | [Loop / Graph Engineering](./idea-6-loop-graph-engineering/) | 澄清三个易混概念：Loop 是运行时控制结构，Graph 是控制流的显式表示，Engineering 是让循环可靠的整套 |

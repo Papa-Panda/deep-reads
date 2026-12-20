@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识蒸馏与强化学习（以 ms-swift 为参考）</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>知识蒸馏与强化学习（以 ms-swift 为参考）</h1>
+<p class="sub">冬色（2026-12-19编辑，1赞/2收藏）把后训练方法放进二维坐标：采样来源（off-policy/on-policy）×反馈密度（序列稀疏/token稠密），SFT与离线蒸馏、GRPO/GSPO、on-policy蒸馏各就其位；核心推导是GKD与OPD-RL期望更新方向等价、只差梯度路径（全词表logits vs采样token的标量log比），并落到ms-swift的GKD/OPD-RL/OPSD三范式配置与GRPO→GSPO→GSPO-token的重要性采样粒度。正对你的蒸馏+RL主线，是一张难得的概念地图；属分类学与推导，无实验数字，方差/稳定性说法为论证而非实测。</p>
+<p class="meta">2026-12-19</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2117697870765757923">https://zhuanlan.zhihu.com/p/2117697870765757923</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 二维坐标：采样来源 × 反馈密度</h2>
+<ul>
+<li>off-policy：固定教师数据，曝光偏差——训练前缀是教师铺的，推理一步错进未见状态雪崩</li>
+<li>on-policy：学生采自己的轨迹并在其上被纠正，训推分布一致</li>
+<li>SFT/离线KD=off-policy+稠密；GRPO/GSPO=on-policy+稀疏；on-policy KD=on-policy+稠密（甜点）</li>
+<li>澄清：SFT交叉熵即对one-hot硬教师的KL蒸馏；GKD与OPD-RL同族，信号都是逐token把学生拉向教师</li>
+</ul>
+<h2>2. 两层拆分：优化器层 vs 信号层</h2>
+<ul>
+<li>RL优化器层（GRPO/GSPO）：给定rollout与奖励，基线、重要性比、clip怎么算；同族含PPO/VAPO、RLOO/ReMax、DAPO/Dr.GRPO/GDPO/CISPO</li>
+<li>信号层（GKD/OPD-RL/OPSD）：MiniLLM、DistiLLM、KDRL/RLSD/ATOD、SDPO/ROSD/BOPD等</li>
+<li>包含关系：OPD是伞，GKD的λ在off/on-policy间插值；OPD-RL不独立、寄生在GRPO/GSPO/PPO上；OPSD（同模型看特权信息当教师）与两者正交可组合</li>
+</ul>
+<h2>3. 核心数学：GKD与OPD-RL等价，只差梯度路径</h2>
+<ul>
+<li>共同目标：学生在自己访问的状态上接受教师逐token纠正</li>
+<li>推导：反向KL梯度化简后写成采样期望，与优势A_t=logπ_T(y_t)−logπ_θ(y_t)的策略梯度期望方向相同</li>
+<li>差别：GKD走全词表/top-k分布（教师给整张成绩单，未采样token也被推）；OPD-RL只用采样token的标量log比作优势（教师当裁判，未采样token靠softmax归一化+反复采样调整）</li>
+<li>工程账：GKD低方差但要传[B,L,V] logits、难混任务奖励；OPD-RL高方差但每token只传一个标量、远程教师便宜、天然融合RLVR奖励</li>
+</ul>
+<h2>4. 散度选择：前向KL / 反向KL / 广义JSD</h2>
+<ul>
+<li>容量无限时三者最优都是Q=P，差别只在容量受限时（双峰教师、单峰学生的玩具模型）</li>
+<li>前向KL：零回避/覆盖模式，召回与多样性好，但平均化导致幻觉与含糊</li>
+<li>反向KL：零强制/寻模式，精度与流畅好，但模式坍缩、模板化</li>
+<li>广义JSD：两边惩罚都有界、梯度平滑；救回反向KL会放死的弱分支，又能战略性丢弃前向KL硬追的长尾噪声</li>
+<li>选型：创意高召回用前向KL；通用对话JSD（β≈0.5）；数学/代码/小模型蒸馏/OPD-RL用反向KL</li>
+</ul>
+<h2>5. ms-swift三范式落地</h2>
+<ul>
+<li>GKD：--rlhf_type gkd，--lmbda在线比例，--beta散度，--gkd_logits_topk远程接入；稳但logits传输重</li>
+<li>OPD-RL：--rlhf_type grpo+教师，A_t=A_base+α·(logπ_teacher−logπ_student)；无reward funcs即纯蒸馏，有则RLVR+稠密过程指导</li>
+<li>OPSD：数据带teacher_prompt，学生闭卷、同一权重教师开卷打分；Dynamic（教师随学生更新）vs Fixed（base锚定）</li>
+<li>教师接入：本地--teacher_model、远程--teacher_model_server（含多教师路由）、自蒸馏</li>
+</ul>
+<h2>6. GRPO→GSPO→GSPO-token：粒度必须匹配</h2>
+<ul>
+<li>GRPO粒度错配：序列级奖励（一条链一个分）却做token级重要性比/clip——单样本比噪声沿长链累积、无关填充token触发极端权重、MoE路由翻转致概率跳变崩训</li>
+<li>GSPO：序列级长度归一化几何平均比，一个序列一次clip，局部抖动被平均掉</li>
+<li>GSPO-token：stop-gradient解耦——序列比作全局尺度/clip（纪律检查员），token项携带梯度；优势相等时退化为GSPO，逐token优势不同时保留差异，是OPD-RL+GSPO稳定的桥</li>
+</ul>
+<h2>7. 约束与局限</h2>
+<ul>
+<li>师生tokenizer必须一致（GKD分布维度对齐、OPD-RL逐位置logp相减），跨tokenizer蒸馏（ULD/GOLD）ms-swift未原生支持（issue #6479/#7950）</li>
+<li>全文无实验与benchmark数字：分类学+推导+配置指南，方差/稳定性/MoE崩溃均为论证未实测</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[后训练二维坐标 采样来源x反馈密度] --&gt; B[SFT与离线KD off-policy稠密]
+    A --&gt; C[GRPO与GSPO on-policy稀疏]
+    A --&gt; D[on-policy KD on-policy稠密甜点]
+    D --&gt; E{梯度路径}
+    E --&gt;|全词表分布损失| F[GKD 低方差重logits]
+    E --&gt;|采样token标量优势| G[OPD-RL 便宜可混RLVR]
+    F --&gt; H[散度选择 前向KL或JSD或反向KL]
+    G --&gt; H
+    H --&gt; I[教师来源 外部大模型或OPSD特权信息]
+    I --&gt; J[ms-swift三范式配置]
+    J --&gt; K[重要性采样粒度 GRPO到GSPO到GSPO-token]
+    K --&gt; L[长链与MoE蒸馏配方 OPD-RL加GSPO-token]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">后训练</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-19</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

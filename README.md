@@ -41,6 +41,13 @@
 | sweep-41-a | 深读 | [applovin q2财报](./sweep-41-applovin-q2财报/) |  |
 | sweep-39-g | 深读 | [Gary Vaynerchuk on the rise of live social shopping: It will disrupt multiple industries](./sweep-39-gary-vaynerchuk-on-the-rise-of-live-social-shopp/) |  |
 | sweep-38-h | 深读 | [How TikTok Shop Became The Fastest Growing Social Media Shopping Platform](./sweep-38-how-tiktok-shop-became-the-fastest-growing-socia/) |  |
+| sweep-358- | 深读 | [Qwen4还没出来，先聊聊 Inkling 2 Small：594B 参数、全程 NVFP4 训练，顺带看下 NF12 和 MaxxBench](./sweep-358-qwen4还没出来-先聊聊-inkling-2-small-594b-参数-全程-nvfp4-训/) |  |
+| sweep-357- | 深读 | [Zero-SM NCCL：把 GPU 集合通信从 SM 上彻底摘下来](./sweep-357-zero-sm-nccl-把-gpu-集合通信从-sm-上彻底摘下来/) |  |
+| sweep-356- | 深读 | [[护城河] Mac 在 AI 时代何以领先？](./sweep-356-护城河-mac-在-ai-时代何以领先/) |  |
+| sweep-355- | 深读 | [EUV光刻机 \| &quot;上帝的手术刀&quot;](./sweep-355-euv光刻机-上帝的手术刀/) |  |
+| sweep-354- | 深读 | [RL修炼第六弹：低精度FP8，FP4 和 Trace](./sweep-354-rl修炼第六弹-低精度fp8-fp4-和-trace/) |  |
+| sweep-353- | 深读 | [GPU 同步方法与实现：以DeepEP、MegaMoE 与 NVLinkOneSided为例](./sweep-353-gpu-同步方法与实现-以deepep-megamoe-与-nvlinkonesided为例/) |  |
+| sweep-352- | 深读 | [Post-train RL 的近期有意思的工作](./sweep-352-post-train-rl-的近期有意思的工作/) |  |
 | sweep-351- | 深读 | [从一次GDR的D2H拷贝，理解 QP、MR、CQ 和网卡 DMA](./sweep-351-从一次gdr的d2h拷贝-理解-qp-mr-cq-和网卡-dma/) |  |
 | sweep-350- | 深读 | [驯化小麦：人类为什么对碳水如此死心塌地？](./sweep-350-驯化小麦-人类为什么对碳水如此死心塌地/) |  |
 | sweep-35-美 | 深读 | [美团 agwnt](./sweep-35-美团-agwnt/) |  |
@@ -304,6 +311,13 @@
 | sweep-100- | 深读 | [Claude Code源码曝光 底层技术硬核拆解：1884个文件背后，Anthropic如何构建Agent Runtime？](./sweep-100-claude-code源码曝光-底层技术硬核拆解-1884个文件背后-anthropic如何构建/) |  |
 | sweep-10-雪 | 深读 | [雪球 402127008 - 抓取受限](./sweep-10-雪球-402127008-抓取受限/) |  |
 | deepread-l | 深读 | [LangChain smithtune × 小米 HySparse2 深读](./deepread-langchain-smithtune-小米-hysparse2-深读/) |  |
+| 2026-12-21 | 扫读 | [DeepSeek v4.1 RL训练踩坑日记](./sweep-558-deepseek-v4-1-rl训练踩坑日记/) | sallon88（2026-11-13编辑，734赞/989收藏）一手记录在自研LoongSage框架里把DeepSee |
+| 2026-12-21 | 扫读 | [2029泡沫，8个月后我更坚定了｜王钦文对话王煜全](./sweep-557-2029泡沫-8个月后我更坚定了-王钦文对话王煜全/) | 王钦文对话王煜全（2026-12-18发布，46:13，约17万播放），是其8个月前「我认为的泡沫是2029年」的续篇： |
+| 2026-12-21 | 扫读 | [MegaMoE与Consistent RL：FlashInfer与cuDNN在Blackwell/Rubin上的最新进展](./sweep-556-megamoe与consistent-rl-flashinfer与cudnn在blackwell/) | BBuf（2026-12-20发布，5赞/15收藏）精讲GPU MODE Lecture 123（NVIDIA Flas |
+| 2026-12-20 | 扫读 | [算术张量几何讲义 01 带位置张量与限制预序](./sweep-555-算术张量几何讲义-01-带位置张量与限制预序/) | 一只小肥猫（北大基础数学博士，2026-12-17编辑，193赞/267收藏）讲义第一讲：给每个张量因子标位置，定义带位 |
+| 2026-12-20 | 扫读 | [Agentic RL 之路：多轮交互中的信用分配](./sweep-554-agentic-rl-之路-多轮交互中的信用分配/) | skydive（2026-12-19编辑，13赞/16收藏）用改签火车票等玩具例把Agentic RL信用分配讲成一条链 |
+| 2026-12-20 | 扫读 | [AWS有望成为万亿美元业务！亚马逊CEO贾西详解AI战略：为什么既投Anthropic，又做自己的模型……](./sweep-553-aws有望成为万亿美元业务-亚马逊ceo贾西详解ai战略-为什么既投anthropic-又做自己/) | 聪明投资者（2026-12-17）整理的贾西 All-In 播客访谈实录（约67分钟，12月16日）：核心主张是AI让A |
+| 2026-12-20 | 扫读 | [算术张量几何到底是什么？](./sweep-552-算术张量几何到底是什么/) | EntropyIncreaser（2026-12-19编辑，139赞/111收藏）从渐近谱讲算术张量几何：一句话是过去只 |
 | 2026-12-20 | 扫读 | [Harness Engineering：同一个模型，从42%到78%——Vibe Coding时代真正的护城河](./sweep-551-harness-engineering-同一个模型-从42-到78-vibe-coding时代真/) | 蔡荔谈AI（2026-03-07编辑，510赞/1235收藏）用同模型不同harness的对照讲Agent工程重心迁移： |
 | 2026-12-20 | 扫读 | [PD Next：重构长上下文稀疏MoE的Prefill与Decode](./sweep-550-pd-next-重构长上下文稀疏moe的prefill与decode/) | BBuf（2026-12-19发布，3赞/7收藏）精讲一篇稀疏MoE服务论文：长上下文多轮Agent负载下瓶颈从算力变成 |
 | 2026-12-19 | 扫读 | [全球AI监管，为何G20毫无进展？](./sweep-549-全球ai监管-为何g20毫无进展/) | 内部看美国 14:20（2026-12-19发布，约5.5万播放）从迈阿密G20峰会讲到荷兰光刻机与DeepSeek新模 |
@@ -496,13 +510,6 @@
 | 2026-11-18 | 扫读 | [故意画错的图纸：芯片的掩模为什么长得像一团虫子](./sweep-361-故意画错的图纸-芯片的掩模为什么长得像一团虫子/) | 辞月赴尘（2026-11-17）从影子雕塑讲起：光会拐弯、手里的光比要画的线还粗，工程师只能先定好结果再倒推掩模该画什么 |
 | 2026-11-18 | 扫读 | [大模型推理引擎vllm、sglang已经优化到上限了？](./sweep-360-大模型推理引擎vllm-sglang已经优化到上限了/) | 不归牛顿管的熊猫（2026-11-17）论证：固定模型、硬件与负载时推理引擎确有上限（8B BF16 在 H100 上约 |
 | 2026-11-18 | 扫读 | [Agent 负载一直在变，PD 分离的推理集群怎么跟着变](./sweep-359-agent-负载一直在变-pd-分离的推理集群怎么跟着变/) | momo（2026-11-17）解读 Georgia Tech 等的论文《Evolving Infra: Agent-A |
-| 2026-11-17 | 扫读 | [Qwen4还没出来，先聊聊 Inkling 2 Small：594B 参数、全程 NVFP4 训练，顺带看下 NF12 和 MaxxBench](./sweep-358-qwen4还没出来-先聊聊-inkling-2-small-594b-参数-全程-nvfp4-训/) | OLDPAN（2026-11-16）拆解 Thinking Machines 开源的 Inkling 2 Small：5 |
-| 2026-11-17 | 扫读 | [Zero-SM NCCL：把 GPU 集合通信从 SM 上彻底摘下来](./sweep-357-zero-sm-nccl-把-gpu-集合通信从-sm-上彻底摘下来/) | Arthur（2026-11-16，31 赞 / 71 收藏）解读 ETH Zurich + NVIDIA 的 Zero |
-| 2026-11-17 | 扫读 | [[护城河] Mac 在 AI 时代何以领先？](./sweep-356-护城河-mac-在-ai-时代何以领先/) | 两颗皮蛋（2026-11-16，14 分 49 秒）从 Mac 营收新高切入：真正的故事不是跑分，而是 OpenClaw |
-| 2026-11-17 | 扫读 | [EUV光刻机 \| "上帝的手术刀"](./sweep-355-euv光刻机-上帝的手术刀/) | Vibe-SCI（2026-11-15，5 分 02 秒）硬核科普：激光轰击锡滴打出极紫外光、真空反射镜与掩模如何把电路 |
-| 2026-11-17 | 扫读 | [RL修炼第六弹：低精度FP8，FP4 和 Trace](./sweep-354-rl修炼第六弹-低精度fp8-fp4-和-trace/) | 大海无量（2026-11-05，RL修炼系列第六弹）把 RL 训练的低精度 rollout 从头讲透：FP8/FP4/M |
-| 2026-11-16 | 扫读 | [GPU 同步方法与实现：以DeepEP、MegaMoE 与 NVLinkOneSided为例](./sweep-353-gpu-同步方法与实现-以deepep-megamoe-与-nvlinkonesided为例/) | 盖茨比（编辑于 2026-11-16）以 DeepEP、DeepGEMM MegaMoE 与 NVLinkOneSide |
-| 2026-11-16 | 扫读 | [Post-train RL 的近期有意思的工作](./sweep-352-post-train-rl-的近期有意思的工作/) | 孙元宝儿（echo-r1 团队）介绍两项后训练 RL 工作：Echo-N1 把 RL 从数学/代码拓展到共情对话（con |
 | 2026-09-29 | 想法 | [Muse 替代信息流](./idea-8-muse-替代信息流/) | 核心判断：信息流时间会少，但不会自动少。设计从刷流到定向提问的替代回路——找答案就问 Muse、无聊就离屏、睡前听音频— |
 | 2026-09-29 | 想法 | [CPU 与虚拟机](./idea-7-cpu-与虚拟机/) | 讲清 socket / core / thread / vCPU 四级概念、hypervisor 时间片调度、硬件虚拟化 |
 | 2026-09-29 | 想法 | [Loop / Graph Engineering](./idea-6-loop-graph-engineering/) | 澄清三个易混概念：Loop 是运行时控制结构，Graph 是控制流的显式表示，Engineering 是让循环可靠的整套 |

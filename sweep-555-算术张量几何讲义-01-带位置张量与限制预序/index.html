@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算术张量几何讲义 01 带位置张量与限制预序</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎收藏</div>
+<h1>算术张量几何讲义 01 带位置张量与限制预序</h1>
+<p class="sub">一只小肥猫（北大基础数学博士，2026-12-17编辑，193赞/267收藏）讲义第一讲：给每个张量因子标位置，定义带位置张量、按点分组、局部线性映射与限制预序，证预序与环境点集选择无关、分组不改变限制关系，推前函子保序而合并位置会严格粗化预序，最后用对角张量、两点秩分类与展平秩单调性证不可比元存在——单个实值不变量不可能完全刻画该预序。正对你的AI4Math地基线；本讲尚无算术层（整数/赋值/高度未出现，指定基推给未定义的[B]），且与ChatGPT合作完成，关键步宜自行复推。</p>
+<p class="meta">2026-12-20</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2116063977826533996">https://zhuanlan.zhihu.com/p/2116063977826533996</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 动机：位置记录可变换性</h2>
+<ul>
+<li>V⊗W 作为普通向量空间时任意非零张量可经全局线性映射互变</li>
+<li>只许分别作用于各因子时，互变当且仅当秩相等；给因子标位置正是记录这一区别</li>
+<li>约定：同位置的因子可被任意线性映射联合变换</li>
+</ul>
+<h2>2. 带位置张量与按点分组</h2>
+<ul>
+<li>位置空间 X，配置 p:L→X，张量 (T,p)；纤维 p^{-1}(x) 是 x 处的因子集</li>
+<li>环境点集 S 上按点分组：每点因子空间为该点各因子之张量积，未占点补单位因子 k</li>
+<li>分组由结合律/对称性/单位的典范同构给出，逐点即分组后整块参与</li>
+</ul>
+<h2>3. 局部映射与限制预序</h2>
+<ul>
+<li>局部映射=分组后分解为逐点映射的张量积；A(U)=T 时称 T 是 U 的限制，记 T⪯U</li>
+<li>互为限制即等价，注意复合只需固定指定张量、不必全局互逆</li>
+<li>证与环境点集 S 选择无关（多出点的标量可吸收进任一逐点映射）；恒等与复合保局部性，故 ⪯ 是预序、等价类上成偏序</li>
+<li>分组不改变限制关系，张量与其分组限制等价</li>
+</ul>
+<h2>4. 推前与合并位置</h2>
+<ul>
+<li>位置映射 f 诱导推前 f_<em>：张量不变、配置复合 f∘p；f_</em> 是函子且保序</li>
+<li>f 在已占点上单射时只是改名、保序可逆；合并点则可能产生新限制</li>
+<li>例：合并 a,b 后简单张量与秩2纠缠张量变为等价，合并严格粗化预序</li>
+</ul>
+<h2>5. 对角张量与展平秩</h2>
+<ul>
+<li>对角张量 D_I(r)：每点取同指标基向量求和，是秩 r 的标准形</li>
+<li>两点情形完全由秩分类：T⪯U 当且仅当 rank T≤rank U</li>
+<li>切分展平秩 r_I 在限制下单调，是限制的障碍量</li>
+<li>例：D_{a,b}(2) 与 D_{b,c}(2) 展平秩向量 (2,2,1) 对 (1,2,2)，互不可比——单个实值函数不可能完全刻画预序</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[全局变换抹掉因子结构] --&gt; B[给因子标位置]
+    B --&gt; C[带位置张量与配置]
+    C --&gt; D[按点分组补单位因子]
+    D --&gt; E[局部映射逐点分解]
+    E --&gt; F[限制预序与等价类]
+    F --&gt; G[与环境点集选择无关]
+    F --&gt; H[推前函子保序]
+    H --&gt; I{位置映射是否合并点}
+    I --&gt;|单射改名| J[限制关系不变]
+    I --&gt;|合并| K[产生新限制 预序粗化]
+    F --&gt; L[对角张量标准形]
+    L --&gt; M[两点由秩完全分类]
+    M --&gt; N[展平秩单调障碍]
+    N --&gt; O[不可比元 单实值不变量不够]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">数学</span><span class="tag">AI</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-20</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

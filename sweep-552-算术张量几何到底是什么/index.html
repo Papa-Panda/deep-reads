@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算术张量几何到底是什么？</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>算术张量几何到底是什么？</h1>
+<p class="sub">EntropyIncreaser（2026-12-19编辑，139赞/111收藏）从渐近谱讲算术张量几何：一句话是过去只用线性映射研究对象、已知不变量基本都退化到线性情形，现在出现了真正能提取信息的多重线性不变量。把Δ(R)=Hom(R,•)的对偶框架、量子泛函前史、EGT新谱点与ATG的误差兼容、以及「几何」命名为何误导、谱点非构造性与可计算性未明，串成一条硬核链。正对你的AI4Math主线，是继谢凝争议篇之后补地基的一篇；作者自承部分是意识流暴论、可能有不准确处，结论当观点看。</p>
+<p class="meta">2026-12-20</p>
+</div>
+<div class="src">原文链接：<a href="https://www.zhihu.com/question/2115989795662984809/answer/2117973447393527059">https://www.zhihu.com/question/2115989795662984809/answer/2117973447393527059</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 一句话版本：从线性到多重线性不变量</h2>
+<ul>
+<li>过去只用线性映射研究对象，因为已知不变量基本都退化到线性情形</li>
+<li>现在出现真正新的、能提取信息的不变量</li>
+</ul>
+<h2>2. 渐近谱框架 Δ(R)=Hom(R,•)</h2>
+<ul>
+<li>代数结构 R 带偏序 ≤，看所有保序同态到测试对象 •，理想上恢复 ≤ 的全部信息</li>
+<li>例子随 R 而变：只有加法≈LP对偶；交换环≈多项式优化对偶；交换半环、•=R≥0 即 Strassen 对偶</li>
+<li>严格说只恢复 ≤ 的渐近行为，故名「渐近谱」</li>
+</ul>
+<h2>3. 难的不是定义谱点，是构造谱点</h2>
+<ul>
+<li>R 通常巨大，对偶证明多为非构造性，不告诉你如何穷尽 Δ(R)</li>
+<li>具体进展=在 Δ(R) 里找到新构造，精神上像构造新上同调：写下容易、验证极难，一旦完成信息量丰富</li>
+</ul>
+<h2>4. 前史：量子泛函</h2>
+<ul>
+<li>OpenAI 之前人类已构造一族非平凡张量谱点：量子泛函，完全刻画组合中 slice rank 的渐近行为</li>
+<li>slice rank 曾证明弱化版向日葵猜想（Erdős–Szemerédi）；在此光照下顺带解决原 Erdős–Rado 猜想不奇怪</li>
+</ul>
+<h2>5. EGT 与 ATG 各做了什么</h2>
+<ul>
+<li>EGT：在张量交换半环上构造全新一族谱点，≤ 只查严格代数关系</li>
+<li>ATG：进一步证明允许算术误差时这些点仍兼容——这一步才打开数论应用</li>
+</ul>
+<h2>6. 「几何」命名为何误导</h2>
+<ul>
+<li>以往谱点多可归因于对象的「几何实现」：图最清楚，Zuiddam 证明 Shannon 容量由渐近谱刻画，旧方法都是把图放进几何空间</li>
+<li>张量是线性代数对象，过去只能 flatten 成线性映射→矩阵秩；量子泛函仍是秩的衍生物</li>
+<li>EGT 的新点恰恰是最不「几何」的</li>
+<li>「欧氏」指可用欧氏空间点集参数化，量子泛函用树上点集；参数空间须为 CAT(0)，欧氏与树分别是其最平与最不平的两端</li>
+</ul>
+<h2>7. 非构造性存在证明与两个问题</h2>
+<ul>
+<li>反证法：若谱点不存在，Strassen 对偶会给出过分高效的「算法」，违反时间层级定理（图灵不可判定性的定量版）</li>
+<li>问题一：没真正看见新「几何」——要么旧构造是巧合、一般谱点不是几何实现的投影，要么几何还没构造出来</li>
+<li>问题二：谱点不完全显式，给定张量不知其在某谱点的值是否可计算</li>
+</ul>
+<h2>8. 展望</h2>
+<ul>
+<li>作者倾向对角化不可避免：新谱点已能证 VP≠VNP，很难相信能证它的理论绕得开对角化；但 MIP*=RE 是反例先例</li>
+<li>不是一切的终点：只靠线性信息也解决了无数问题；这是新冰山一角，像回到矩阵秩刚被发现的时刻——一切能否从头重做</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[一句话 线性到多重线性不变量] --&gt; B[渐近谱 ΔR等于Hom]
+    B --&gt; C[三例 LP 多项式优化 Strassen对偶]
+    C --&gt; D[对偶非构造 价值在构造谱点]
+    D --&gt; E[前史 量子泛函与slice rank]
+    E --&gt; F[EGT 新张量谱点]
+    F --&gt; G[ATG 误差兼容 通向数论]
+    G --&gt; H[批判 几何命名误导]
+    H --&gt; I[欧氏与树 CAT0两端]
+    I --&gt; J[反证 Strassen加时间层级]
+    J --&gt; K{两个开放问题}
+    K --&gt; L[没看见真几何]
+    K --&gt; M[谱点值可计算性未明]
+    L --&gt; N[VP不等于VNP与对角化之争]
+    M --&gt; N
+    N --&gt; O[新冰山一角 重做一切]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">数学</span><span class="tag">AI</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-20</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

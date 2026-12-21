@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic RL 之路：多轮交互中的信用分配</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>Agentic RL 之路：多轮交互中的信用分配</h1>
+<p class="sub">skydive（2026-12-19编辑，13赞/16收藏）用改签火车票等玩具例把Agentic RL信用分配讲成一条链：POMDP与token/turn/trajectory粒度、稀疏终局奖励、MC/TD/GAE的λ权衡、PPO-Clip与GRPO广播优势的局限，再到GiGPO锚点状态、BEACON里程碑、InfoPO信息价值三种细粒度修法，最后落到环境探索、异步系统与Pass@k/Pass^k评估。正对你的Agent RL主线，公式与数值例都可手算核查；属综述教程无原创实验，BEACON/InfoPO的ICML 2026出处与公式引用前需回原论文核。</p>
+<p class="meta">2026-12-20</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2117745934264169330">https://zhuanlan.zhihu.com/p/2117745934264169330</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 从 Reasoning RL 到 Agentic RL</h2>
+<ul>
+<li>Reasoning RL：Prompt→Rollout→Reward→Advantage→Policy Update，二值可验证奖励</li>
+<li>Agentic RL 多了环境交互、动态状态、长程决策；改签例中当前动作决定后续能拿到什么信息、还可能改变环境</li>
+<li>Search-R1：主动决定何时搜/搜什么/何时停，Retrieved Token Masking 让检索文本不进 policy loss</li>
+</ul>
+<h2>2. 建模与粒度</h2>
+<ul>
+<li>部分可观测故用 POMDP：历史 h_t，a_t∼π(·|h_t)，目标 J=E[Σγ^t r_t]</li>
+<li>token/turn/trajectory 三层粒度；Action Mask 区分模型动作与观察（工具返回不进 loss）</li>
+<li>核心张力：奖励在轨迹末尾、优势按 turn 估、loss 按 token 算</li>
+</ul>
+<h2>3. 信用分配基础：MC→TD→GAE</h2>
+<ul>
+<li>奖励设计（测什么）≠信用分配（每步怎么评）；终局失败不定位哪步错</li>
+<li>MC 受远处随机性拖累，TD 依赖 critic 准确度；GAE 用 λ 加权多步 TD 残差，λ=0 纯 TD、λ→1 回到 MC</li>
+<li>数值例：λ=0.5 时第二步自身 +0.3 的预测增益被终局失败传播的 -0.45 压过——GAE 只控制传播权重，不能靠符号判因果</li>
+</ul>
+<h2>4. PPO-Clip 与 GRPO 的局限</h2>
+<ul>
+<li>PPO 用概率比裁剪限制单步更新激励，但不保证更新后所有比值都在区间内</li>
+<li>GRPO 同题组内相对优势、去 critic；但整轨优势广播：查对车次忘提交与查错站同权，错查后纠正成功反而奖励错查</li>
+<li>全同奖励组 σ=0、无区分信号，DAPO 动态采样等是缓解而非解决</li>
+</ul>
+<h2>5. 三种细粒度修法</h2>
+<ul>
+<li>GiGPO：同锚点状态的动作组内比较未来回报；共享状态少或后续全零时无额外信号，部分可观测下同页不同购物车会误判</li>
+<li>BEACON：里程碑分段塑形奖励+同里程碑局部比较，全失败也有信号；但距里程碑近≠必要（开冰箱门得负优势）</li>
+<li>InfoPO：用真实反馈 vs 空占位下下一动作的对数概率比给信息收集定价，组奖励越齐权重越大；反馈改变选择≠选择更对</li>
+</ul>
+<h2>6. 工程、评估与挑战</h2>
+<ul>
+<li>同奖励组概率：p=1%、G=8 时至少一次成功仅约7.73%，太难太易都塌缩；环境须可重置、并发隔离</li>
+<li>异步采样减等待但引入策略陈旧；loss 按轨迹还是按 token 平均会改变长短轨迹权重</li>
+<li>Pass@k（至少一次成）vs Pass^k（次次成，可靠性）：p=80% 时 Pass@3=99.2% 而 Pass^3=51.2%；还要看每成功任务成本</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[Reasoning RL 可验证奖励] --&gt; B[加入环境交互与状态变化]
+    B --&gt; C[POMDP 历史决定动作]
+    C --&gt; D[token turn trajectory 粒度错位]
+    D --&gt; E[稀疏终局奖励 不定位失败步]
+    E --&gt; F[MC与TD各有偏方差]
+    F --&gt; G[GAE 用λ加权多步残差]
+    G --&gt; H[PPO-Clip 限制更新激励]
+    H --&gt; I[GRPO 组相对优势去critic]
+    I --&gt; J{广播优势的局限}
+    J --&gt; K[GiGPO 锚点状态组内比]
+    J --&gt; L[BEACON 里程碑分段]
+    J --&gt; M[InfoPO 信息价值定价]
+    K --&gt; N[环境探索与异步系统]
+    L --&gt; N
+    M --&gt; N
+    N --&gt; O[Pass@k对Pass^k与成本评估]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">Agent RL</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-20</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

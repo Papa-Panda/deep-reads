@@ -41,6 +41,13 @@
 | sweep-41-a | 深读 | [applovin q2财报](./sweep-41-applovin-q2财报/) |  |
 | sweep-39-g | 深读 | [Gary Vaynerchuk on the rise of live social shopping: It will disrupt multiple industries](./sweep-39-gary-vaynerchuk-on-the-rise-of-live-social-shopp/) |  |
 | sweep-38-h | 深读 | [How TikTok Shop Became The Fastest Growing Social Media Shopping Platform](./sweep-38-how-tiktok-shop-became-the-fastest-growing-socia/) |  |
+| sweep-365- | 深读 | [胰岛素：一场从头错到尾的实验，凭什么拿下诺贝尔奖？](./sweep-365-胰岛素-一场从头错到尾的实验-凭什么拿下诺贝尔奖/) |  |
+| sweep-364- | 深读 | [万字详解Search Agent 数据合成方案（DeepDive、WebSailor-V2、REDSearcher）](./sweep-364-万字详解search-agent-数据合成方案-deepdive-websailor-v2-re/) |  |
+| sweep-363- | 深读 | [现代的数学研究抽象到了哪种地步？](./sweep-363-现代的数学研究抽象到了哪种地步/) |  |
+| sweep-362- | 深读 | [【推理优化】投机解码基础详解](./sweep-362-推理优化-投机解码基础详解/) |  |
+| sweep-361- | 深读 | [故意画错的图纸：芯片的掩模为什么长得像一团虫子](./sweep-361-故意画错的图纸-芯片的掩模为什么长得像一团虫子/) |  |
+| sweep-360- | 深读 | [大模型推理引擎vllm、sglang已经优化到上限了？](./sweep-360-大模型推理引擎vllm-sglang已经优化到上限了/) |  |
+| sweep-359- | 深读 | [Agent 负载一直在变，PD 分离的推理集群怎么跟着变](./sweep-359-agent-负载一直在变-pd-分离的推理集群怎么跟着变/) |  |
 | sweep-358- | 深读 | [Qwen4还没出来，先聊聊 Inkling 2 Small：594B 参数、全程 NVFP4 训练，顺带看下 NF12 和 MaxxBench](./sweep-358-qwen4还没出来-先聊聊-inkling-2-small-594b-参数-全程-nvfp4-训/) |  |
 | sweep-357- | 深读 | [Zero-SM NCCL：把 GPU 集合通信从 SM 上彻底摘下来](./sweep-357-zero-sm-nccl-把-gpu-集合通信从-sm-上彻底摘下来/) |  |
 | sweep-356- | 深读 | [[护城河] Mac 在 AI 时代何以领先？](./sweep-356-护城河-mac-在-ai-时代何以领先/) |  |
@@ -311,6 +318,13 @@
 | sweep-100- | 深读 | [Claude Code源码曝光 底层技术硬核拆解：1884个文件背后，Anthropic如何构建Agent Runtime？](./sweep-100-claude-code源码曝光-底层技术硬核拆解-1884个文件背后-anthropic如何构建/) |  |
 | sweep-10-雪 | 深读 | [雪球 402127008 - 抓取受限](./sweep-10-雪球-402127008-抓取受限/) |  |
 | deepread-l | 深读 | [LangChain smithtune × 小米 HySparse2 深读](./deepread-langchain-smithtune-小米-hysparse2-深读/) |  |
+| 2026-12-22 | 扫读 | [什么是Strassen渐进张量谱？](./sweep-565-什么是strassen渐进张量谱/) | 海原穹乃（93赞，改自其算子代数研讨报告）硬核讲 Strassen 渐进张量谱：从矩阵谱、Gelfand 谱一路推广到张 |
+| 2026-12-22 | 扫读 | [做训练其实是做数据，做数据其实是做 Infra：算子生成模型后训练感受分享](./sweep-564-做训练其实是做数据-做数据其实是做-infra-算子生成模型后训练感受分享/) | Chery（约半小时前发布，0赞/3收藏）一手复盘算子生成模型的后训练：核心判断是做训练其实是做数据、做数据其实是做 I |
+| 2026-12-21 | 扫读 | [通过数学证明JEPA存在根本性缺陷](./sweep-563-通过数学证明jepa存在根本性缺陷/) | AI4S（2026-12-16，56赞/52收藏）短想法加8页slides，宣布论文Why JEPA can fail： |
+| 2026-12-21 | 扫读 | [MegaMoE 不止 MegaKernel](./sweep-562-megamoe-不止-megakernel/) | 朱翼（2026-07-15编辑，113赞/162收藏）横向拆四家同名Mega系统：DeepSeek MegaMoE统一d |
+| 2026-12-21 | 扫读 | [I've completely solved inference](./sweep-561-i-ve-completely-solved-inference/) | Sunt（2026-12-15，31赞/35收藏）的玩笑式想法，实质是链到arXiv:2612.18018的InferG |
+| 2026-12-21 | 扫读 | [一部视频以最简单的方式学会电学](./sweep-560-一部视频以最简单的方式学会电学/) | 电子大小事ET（2026-12-19发布）约3.5小时长视频，从直流电路一路讲到麦克斯韦方程组与电磁波，章节时间戳齐全。 |
+| 2026-12-21 | 扫读 | [基于reward gain的RL Prompt数据筛选：一个RLHF上古时期提出并且在内部成功验证但最终没有变成paper的方法](./sweep-559-基于reward-gain的rl-prompt数据筛选-一个rlhf上古时期提出并且在内部成功验/) | 一手复盘2024年RLHF时期未成文的RL prompt筛选法：用reward gain估计一条prompt的探索价值， |
 | 2026-12-21 | 扫读 | [DeepSeek v4.1 RL训练踩坑日记](./sweep-558-deepseek-v4-1-rl训练踩坑日记/) | sallon88（2026-11-13编辑，734赞/989收藏）一手记录在自研LoongSage框架里把DeepSee |
 | 2026-12-21 | 扫读 | [2029泡沫，8个月后我更坚定了｜王钦文对话王煜全](./sweep-557-2029泡沫-8个月后我更坚定了-王钦文对话王煜全/) | 王钦文对话王煜全（2026-12-18发布，46:13，约17万播放），是其8个月前「我认为的泡沫是2029年」的续篇： |
 | 2026-12-21 | 扫读 | [MegaMoE与Consistent RL：FlashInfer与cuDNN在Blackwell/Rubin上的最新进展](./sweep-556-megamoe与consistent-rl-flashinfer与cudnn在blackwell/) | BBuf（2026-12-20发布，5赞/15收藏）精讲GPU MODE Lecture 123（NVIDIA Flas |
@@ -503,13 +517,6 @@
 | 2026-11-20 | 扫读 | [从 Harness 自我改进到模型权重更新：一次 SIA 复现实践](./sweep-368-从-harness-自我改进到模型权重更新-一次-sia-复现实践/) | Johnson7788（2026-11-18）复现 SIA 论文（arXiv:2605.27276）：Harness 自 |
 | 2026-11-19 | 扫读 | [AgentCore + Codex 构建生产级 Agent 的原理与实践](./sweep-367-agentcore-codex-构建生产级-agent-的原理与实践/) | 阿里中间件团队详解 Codex + AgentCore-Runloop 如何构建生产级 Agent：三层架构、Runlo |
 | 2026-11-19 | 扫读 | [RSI-Infra Bench Preview：给 AI Agent 10 小时优化真实训练基础设施](./sweep-366-rsi-infra-bench-preview-给-ai-agent-10-小时优化真实训练基础/) | ydove1031（2026-11-19）介绍北大 RSI-Infra Bench Preview：给 Agent 每个 |
-| 2026-11-19 | 扫读 | [胰岛素：一场从头错到尾的实验，凭什么拿下诺贝尔奖？](./sweep-365-胰岛素-一场从头错到尾的实验-凭什么拿下诺贝尔奖/) | 2026-11-16 视频讲班廷从动物胰腺提取降血糖物质：第一针杂质过多险些害死少年，联手麦克劳德提纯后第二针救人，19 |
-| 2026-11-19 | 扫读 | [万字详解Search Agent 数据合成方案（DeepDive、WebSailor-V2、REDSearcher）](./sweep-364-万字详解search-agent-数据合成方案-deepdive-websailor-v2-re/) | 余培杰（腾讯混元，2026-02-20，113 赞 / 213 收藏）万字拆解三套 Search Agent 数据合成方 |
-| 2026-11-19 | 扫读 | [现代的数学研究抽象到了哪种地步？](./sweep-363-现代的数学研究抽象到了哪种地步/) | 酱紫君（2026-09-30，1899 赞 / 2729 收藏）以反向数学“大五元体系”为主线：用“量词交替 = 两人博 |
-| 2026-11-18 | 扫读 | [【推理优化】投机解码基础详解](./sweep-362-推理优化-投机解码基础详解/) | Twinkle（2026-11-17）把投机解码从头讲透：解码慢在访存而非算力（单 token 算力利用率不到 1%）， |
-| 2026-11-18 | 扫读 | [故意画错的图纸：芯片的掩模为什么长得像一团虫子](./sweep-361-故意画错的图纸-芯片的掩模为什么长得像一团虫子/) | 辞月赴尘（2026-11-17）从影子雕塑讲起：光会拐弯、手里的光比要画的线还粗，工程师只能先定好结果再倒推掩模该画什么 |
-| 2026-11-18 | 扫读 | [大模型推理引擎vllm、sglang已经优化到上限了？](./sweep-360-大模型推理引擎vllm-sglang已经优化到上限了/) | 不归牛顿管的熊猫（2026-11-17）论证：固定模型、硬件与负载时推理引擎确有上限（8B BF16 在 H100 上约 |
-| 2026-11-18 | 扫读 | [Agent 负载一直在变，PD 分离的推理集群怎么跟着变](./sweep-359-agent-负载一直在变-pd-分离的推理集群怎么跟着变/) | momo（2026-11-17）解读 Georgia Tech 等的论文《Evolving Infra: Agent-A |
 | 2026-09-29 | 想法 | [Muse 替代信息流](./idea-8-muse-替代信息流/) | 核心判断：信息流时间会少，但不会自动少。设计从刷流到定向提问的替代回路——找答案就问 Muse、无聊就离屏、睡前听音频— |
 | 2026-09-29 | 想法 | [CPU 与虚拟机](./idea-7-cpu-与虚拟机/) | 讲清 socket / core / thread / vCPU 四级概念、hypervisor 时间片调度、硬件虚拟化 |
 | 2026-09-29 | 想法 | [Loop / Graph Engineering](./idea-6-loop-graph-engineering/) | 澄清三个易混概念：Loop 是运行时控制结构，Graph 是控制流的显式表示，Engineering 是让循环可靠的整套 |

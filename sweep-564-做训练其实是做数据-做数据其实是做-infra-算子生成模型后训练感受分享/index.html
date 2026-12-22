@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>做训练其实是做数据，做数据其实是做 Infra：算子生成模型后训练感受分享</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>做训练其实是做数据，做数据其实是做 Infra：算子生成模型后训练感受分享</h1>
+<p class="sub">Chery（约半小时前发布，0赞/3收藏）一手复盘算子生成模型的后训练：核心判断是做训练其实是做数据、做数据其实是做 Infra，训练算法反而是最小的一块。正对你的后训练与 CUDA 线——数据分布、编译/测速验证吞吐、rollout 与评测流水线三处如何互相卡脖子；属经验分享、无硬数字与具名系统，结论当一线感受看。</p>
+<p class="meta">2026-12-22</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2118670592105952695">https://zhuanlan.zhihu.com/p/2118670592105952695</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 核心判断</h2>
+<ul>
+<li>做训练其实是做数据，做数据其实是做 Infra</li>
+<li>训练算法本身是整件事里最小的一块</li>
+</ul>
+<h2>2. 问题一：数据</h2>
+<ul>
+<li>需要足够多正确、多样、可编译的 kernel 任务，及可信的正确性/性能标签</li>
+<li>合成任务的风险：与真实 workload 分布不一致</li>
+</ul>
+<h2>3. 问题二：验证与奖励 Infra</h2>
+<ul>
+<li>大规模编译+测速生成 kernel 慢、易抖、吃 GPU，奖励吞吐直接卡住 RL 迭代</li>
+<li>沙箱、超时处理、防作弊（刷 benchmark、缓存结果）占去大量工程时间</li>
+</ul>
+<h2>4. 问题三：训练/服务闭环</h2>
+<ul>
+<li>rollout 生成、评测、权重更新必须流水线化，否则 GPU 空转</li>
+<li>挂起、OOM、计时不确定等 infra 故障常伪装成模型故障</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[算子生成模型后训练] --&gt; B[数据: 正确多样的kernel任务]
+    B --&gt; C[验证: 编译与测速打标签]
+    C --&gt; D[奖励吞吐卡RL迭代]
+    D --&gt; E[rollout评测更新流水线]
+    E --&gt; F[GPU利用率]
+    G[沙箱与防作弊] --&gt; C
+    H[infra故障伪装模型故障] --&gt; E</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">后训练</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-22</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

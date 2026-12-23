@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mega MoE 超详细解析</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>Mega MoE 超详细解析</h1>
+<p class="sub">Rocket 逐 warp 拆 MegaMoE：把 EP 下 dispatch 的 all-to-all、专家 FFN 两次矩阵乘、SwiGLU 与 combine 融进单个 CUDA kernel，用 warp specialization 让通信与计算流水重叠，含 MegaMoEBuffer 双 ring buffer、round-robin 拉取、TMA/UMMA 流水与 epilogue 的 FP8 量化细节。正中你的 MoE 推理与 CUDA 底层线，是源码级解析而非新闻复读。</p>
+<p class="meta">2026-12-23</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2108289969450177221">https://zhuanlan.zhihu.com/p/2108289969450177221</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 朴素 MoE 的延迟账</h2>
+<ul>
+<li>Router 给 token 分 top-k 专家，SwiGLU FFN 后按路由权重加权求和</li>
+<li>EP 下专家跨 GPU，无重叠时延迟 = dispatch + L1 + 激活 + L2 + combine 串行相加</li>
+</ul>
+<h2>2. MegaMoE 总览</h2>
+<ul>
+<li>dispatch、两次矩阵乘、SwiGLU、combine 融合为单个 CUDA kernel</li>
+<li>warp specialization：不同 warp 分工，通信与计算并行流水</li>
+<li>L1 尾处理做 SwiGLU + FP8 量化 + 乘路由权重；L2 尾处理转 BF16 并发回原 GPU</li>
+</ul>
+<h2>3. 缓冲与元数据</h2>
+<ul>
+<li>MegaMoEBuffer：L1/L2 两组 ring buffer 存拉来的激活、量化参数与中间结果</li>
+<li>workspace 对称内存：全局计数器、src_token_topk_idx、TokenSrcMetadata 管返回路径</li>
+<li>SharedStorage：smem_a/smem_b 流水、task_infos 调度、barrier 管数据生命周期</li>
+</ul>
+<h2>4. Dispatch：先元数据后拉数据</h2>
+<ul>
+<li>统计每专家 token 数并向目标 GPU 写路由元数据，grid_sync + nvlink_barrier 后才拉 payload</li>
+<li>round-robin 排列 token_idx，避免相邻 warp 同时打同一远端 rank 造成热点</li>
+<li>TMA 分 chunk 拉激活到 pull_buffer 再写 L1 ring buffer，权重与量化参数并行拉取</li>
+</ul>
+<h2>5. 计算流水</h2>
+<ul>
+<li>TMA Load A/B warp 作 producer，MMA issue warp 作 consumer，full/empty barrier 推进 stage</li>
+<li>Blackwell tcgen05.mma 双 CTA 协作；交换矩阵乘顺序以适配 UMMA 维度约束，按有效 token 数动态调 N</li>
+<li>Scheduler warp 发 task（专家、M/N 分块、L1/L2 阶段）；shared L1 优先、routed 先 warm up 再 L1/L2 交错</li>
+</ul>
+<h2>6. Epilogue 与 Combine</h2>
+<ul>
+<li>L1：TMEM 中 gate/up 交错排列使同 lane 直接算 SwiGLU，再按每 32 元素 amax 做 FP8 量化</li>
+<li>L2：FP32 转 BF16，按缓存的源元数据写回各 src rank 的 combine buffer</li>
+<li>Combine：grid 同步后逐 chunk 累加同一 token 的各专家输出，TMA 写回</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[Router分专家] --&gt; B[Dispatch写元数据]
+    B --&gt; C[TMA拉激活]
+    C --&gt; D[L1矩阵乘]
+    D --&gt; E[SwiGLU与FP8量化]
+    E --&gt; F[L2矩阵乘]
+    F --&gt; G[写回源GPU]
+    G --&gt; H[Combine累加输出]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">推理优化</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-23</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

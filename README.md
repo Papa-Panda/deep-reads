@@ -41,6 +41,14 @@
 | sweep-41-a | 深读 | [applovin q2财报](./sweep-41-applovin-q2财报/) |  |
 | sweep-39-g | 深读 | [Gary Vaynerchuk on the rise of live social shopping: It will disrupt multiple industries](./sweep-39-gary-vaynerchuk-on-the-rise-of-live-social-shopp/) |  |
 | sweep-38-h | 深读 | [How TikTok Shop Became The Fastest Growing Social Media Shopping Platform](./sweep-38-how-tiktok-shop-became-the-fastest-growing-socia/) |  |
+| sweep-373- | 深读 | [DeepSeek-V4的并行策略和计算通信遮掩](./sweep-373-deepseek-v4的并行策略和计算通信遮掩/) |  |
+| sweep-372- | 深读 | [长辈泡的“药酒”，里面到底有什么？](./sweep-372-长辈泡的-药酒-里面到底有什么/) |  |
+| sweep-371- | 深读 | [「万字长文」大模型异步 RL 框架的设计与权衡：从 Staleness 控制谈起](./sweep-371-万字长文-大模型异步-rl-框架的设计与权衡-从-staleness-控制谈起/) |  |
+| sweep-370- | 深读 | [OneTrans-GSR：让推荐通往序贯决策](./sweep-370-onetrans-gsr-让推荐通往序贯决策/) |  |
+| sweep-369- | 深读 | [有一段咒语可以加快 Agent 理解你的代码！AOCI 索引赏析～](./sweep-369-有一段咒语可以加快-agent-理解你的代码-aoci-索引赏析/) |  |
+| sweep-368- | 深读 | [从 Harness 自我改进到模型权重更新：一次 SIA 复现实践](./sweep-368-从-harness-自我改进到模型权重更新-一次-sia-复现实践/) |  |
+| sweep-367- | 深读 | [AgentCore + Codex 构建生产级 Agent 的原理与实践](./sweep-367-agentcore-codex-构建生产级-agent-的原理与实践/) |  |
+| sweep-366- | 深读 | [RSI-Infra Bench Preview：给 AI Agent 10 小时优化真实训练基础设施](./sweep-366-rsi-infra-bench-preview-给-ai-agent-10-小时优化真实训练基础/) |  |
 | sweep-365- | 深读 | [胰岛素：一场从头错到尾的实验，凭什么拿下诺贝尔奖？](./sweep-365-胰岛素-一场从头错到尾的实验-凭什么拿下诺贝尔奖/) |  |
 | sweep-364- | 深读 | [万字详解Search Agent 数据合成方案（DeepDive、WebSailor-V2、REDSearcher）](./sweep-364-万字详解search-agent-数据合成方案-deepdive-websailor-v2-re/) |  |
 | sweep-363- | 深读 | [现代的数学研究抽象到了哪种地步？](./sweep-363-现代的数学研究抽象到了哪种地步/) |  |
@@ -318,6 +326,14 @@
 | sweep-100- | 深读 | [Claude Code源码曝光 底层技术硬核拆解：1884个文件背后，Anthropic如何构建Agent Runtime？](./sweep-100-claude-code源码曝光-底层技术硬核拆解-1884个文件背后-anthropic如何构建/) |  |
 | sweep-10-雪 | 深读 | [雪球 402127008 - 抓取受限](./sweep-10-雪球-402127008-抓取受限/) |  |
 | deepread-l | 深读 | [LangChain smithtune × 小米 HySparse2 深读](./deepread-langchain-smithtune-小米-hysparse2-深读/) |  |
+| 2026-12-23 | 扫读 | [作为一名科技从业者，如何总结你的 2026？](./sweep-573-作为一名科技从业者-如何总结你的-2026/) | Raymond（大模型算法工程师，2026-12-08 收藏）的一线年度复盘：2026 大模型从拼参数转向拼后训练与 A |
+| 2026-12-23 | 扫读 | [Mega MoE 超详细解析](./sweep-572-mega-moe-超详细解析/) | Rocket 逐 warp 拆 MegaMoE：把 EP 下 dispatch 的 all-to-all、专家 FFN  |
+| 2026-12-22 | 扫读 | [带你本地部署 Qwen4-35B-A3B，从选版本、调参数到写代码，一次全部解释清楚！五年前的 MacBook Pro 也能跑起来](./sweep-571-带你本地部署-qwen4-35b-a3b-从选版本-调参数到写代码-一次全部解释清楚-五年前的/) | 在 MacBook Pro（32GB、M1 Pro）上用 LM Studio 完整演示本地部署 Qwen4-35B-A3 |
+| 2026-12-22 | 扫读 | [简单谈谈K3的MoE和Attention](./sweep-570-简单谈谈k3的moe和attention/) | 苏剑林（科学空间，编辑于2026-08-10，761赞同/858收藏）拆 K3 架构的 MoE 与 MLA 两块：SiT |
+| 2026-12-22 | 扫读 | [一个被忽视的线性注意力改进方向](./sweep-569-一个被忽视的线性注意力改进方向/) | syc632（2026-12-21，7赞同/6收藏）提出线性注意力被忽视的维度：进展多在改进循环状态的更新算法（Delt |
+| 2026-12-22 | 扫读 | [Claude Code 用到这个程度，我算是开眼了](./sweep-568-claude-code-用到这个程度-我算是开眼了/) | 转述Matt Van Horn的Claude Code极端工作流：不用IDE，只用plan.md和语音；/ce:plan |
+| 2026-12-22 | 扫读 | [我把整个人生喂给了AI](./sweep-567-我把整个人生喂给了ai/) | UP主把账单、睡眠、体检、影库、书架、音乐全囤进硬盘，基于DeepSeek Harness搓出「智能体即应用」的插件体系 |
+| 2026-12-22 | 扫读 | [我们终于做出了与RLHF完全等价的VfDPO](./sweep-566-我们终于做出了与rlhf完全等价的vfdpo/) | 俞扬（南京大学AI学院教授，2026-12-21，76赞同/69收藏）宣布VfDPO（arXiv:2612.34066） |
 | 2026-12-22 | 扫读 | [什么是Strassen渐进张量谱？](./sweep-565-什么是strassen渐进张量谱/) | 海原穹乃（93赞，改自其算子代数研讨报告）硬核讲 Strassen 渐进张量谱：从矩阵谱、Gelfand 谱一路推广到张 |
 | 2026-12-22 | 扫读 | [做训练其实是做数据，做数据其实是做 Infra：算子生成模型后训练感受分享](./sweep-564-做训练其实是做数据-做数据其实是做-infra-算子生成模型后训练感受分享/) | Chery（约半小时前发布，0赞/3收藏）一手复盘算子生成模型的后训练：核心判断是做训练其实是做数据、做数据其实是做 I |
 | 2026-12-21 | 扫读 | [通过数学证明JEPA存在根本性缺陷](./sweep-563-通过数学证明jepa存在根本性缺陷/) | AI4S（2026-12-16，56赞/52收藏）短想法加8页slides，宣布论文Why JEPA can fail： |
@@ -509,14 +525,6 @@
 | 2026-11-21 | 扫读 | [时隔5年，我造出一台满血版AI手机，能控制任意软件！](./sweep-376-时隔5年-我造出一台满血版ai手机-能控制任意软件/) | 晨钟酱（2026-11-21，6:30，13.5万播放）：5 年前自研的《自动化助手》只能按脚本点按滑动、看不懂屏幕；这 |
 | 2026-11-21 | 扫读 | [关于分离架构的一点碎碎念——从 Prefill/Decode 分离到 Attention/FFN 分离，重新理解大模型推理的性能](./sweep-375-关于分离架构的一点碎碎念-从-prefill-decode-分离到-attention-ffn/) | 美团 mlsys 实习生 QIU Chengyu（2026-11-20，19 赞）从一年分离式推理实践出发：MFU、利用 |
 | 2026-11-21 | 扫读 | [我亲眼看到了量子力学，真的太诡异了！](./sweep-374-我亲眼看到了量子力学-真的太诡异了/) | Veritasium（2026-11-15，63:50）实地重现实验讲超流体与玻色-爱因斯坦凝聚：世界上最冷的液体如何让 |
-| 2026-11-21 | 扫读 | [DeepSeek-V4的并行策略和计算通信遮掩](./sweep-373-deepseek-v4的并行策略和计算通信遮掩/) | 九老师（2026-05-04，502 赞 / 754 收藏）精讲 DeepSeek-V4 论文的并行策略：MoE 的 M |
-| 2026-11-20 | 扫读 | [长辈泡的“药酒”，里面到底有什么？](./sweep-372-长辈泡的-药酒-里面到底有什么/) | 亿点点不一样（2026-11-20，7:44）用显微镜观察 + 成分检测，实测长辈泡的、买的“药酒”里到底有什么，检验“ |
-| 2026-11-20 | 扫读 | [「万字长文」大模型异步 RL 框架的设计与权衡：从 Staleness 控制谈起](./sweep-371-万字长文-大模型异步-rl-框架的设计与权衡-从-staleness-控制谈起/) | 小八在coding（北大 PKU-DAIR 博士在读，2026-11-16）万字拆解异步 RL 框架的 stalenes |
-| 2026-11-20 | 扫读 | [OneTrans-GSR：让推荐通往序贯决策](./sweep-370-onetrans-gsr-让推荐通往序贯决策/) | 字节电商推荐团队把重排 + 混排合成一个自回归 Transformer 整页生成：预训练 → SFT → RL（每请求  |
-| 2026-11-20 | 扫读 | [有一段咒语可以加快 Agent 理解你的代码！AOCI 索引赏析～](./sweep-369-有一段咒语可以加快-agent-理解你的代码-aoci-索引赏析/) | 飞天闪客（2026-11-18，5:51）讲 AOCI 索引：把每个文件压成一条固定维度的字母编码记录（职责/关联/接口 |
-| 2026-11-20 | 扫读 | [从 Harness 自我改进到模型权重更新：一次 SIA 复现实践](./sweep-368-从-harness-自我改进到模型权重更新-一次-sia-复现实践/) | Johnson7788（2026-11-18）复现 SIA 论文（arXiv:2605.27276）：Harness 自 |
-| 2026-11-19 | 扫读 | [AgentCore + Codex 构建生产级 Agent 的原理与实践](./sweep-367-agentcore-codex-构建生产级-agent-的原理与实践/) | 阿里中间件团队详解 Codex + AgentCore-Runloop 如何构建生产级 Agent：三层架构、Runlo |
-| 2026-11-19 | 扫读 | [RSI-Infra Bench Preview：给 AI Agent 10 小时优化真实训练基础设施](./sweep-366-rsi-infra-bench-preview-给-ai-agent-10-小时优化真实训练基础/) | ydove1031（2026-11-19）介绍北大 RSI-Infra Bench Preview：给 Agent 每个 |
 | 2026-09-29 | 想法 | [Muse 替代信息流](./idea-8-muse-替代信息流/) | 核心判断：信息流时间会少，但不会自动少。设计从刷流到定向提问的替代回路——找答案就问 Muse、无聊就离屏、睡前听音频— |
 | 2026-09-29 | 想法 | [CPU 与虚拟机](./idea-7-cpu-与虚拟机/) | 讲清 socket / core / thread / vCPU 四级概念、hypervisor 时间片调度、硬件虚拟化 |
 | 2026-09-29 | 想法 | [Loop / Graph Engineering](./idea-6-loop-graph-engineering/) | 澄清三个易混概念：Loop 是运行时控制结构，Graph 是控制流的显式表示，Engineering 是让循环可靠的整套 |

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浅谈 RL 里面的 KL 散度</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>浅谈 RL 里面的 KL 散度</h1>
+<p class="sub">Taki（清华电子信息硕士，558赞同/926收藏）从R1/GRPO争议切入：KL项为何可从loss提出、为何用k3估计（引Schulman的k1/k2/k3），并提出难度—泛化框架——SFT的token级强监督易学故记答案，RL句级稀疏奖励难学故学方法，KL本质是限制参数偏离、增难度、防reward hacking的约束，可被蒸馏变体、L2正则或LoRA替代。正中你的后训练/GRPO线；作者自承未在RL做实验，属观点型解析。</p>
+<p class="meta">2026-12-23</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/26370587517">https://zhuanlan.zhihu.com/p/26370587517</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 背景问题</h2>
+<ul>
+<li>R1/GRPO大火，争议：KL项为何可从loss提出、不需逐token累加</li>
+<li>提出后为何须用k3估计</li>
+<li>引John Schulman博客KL三种估计k1/k2/k3及KL放loss内/外的对应</li>
+</ul>
+<h2>2. RL为何有效</h2>
+<ul>
+<li>SFT是token-level 0/1奖励，RL是sentence-level离散奖励</li>
+<li>PRM是介于整句与单token间的sub-sentence监督</li>
+<li>rule-based reward（如-1/0.2/1三段式）本质近似one-hot平滑</li>
+<li>数据与基座够好时可不用Reward Model</li>
+</ul>
+<h2>3. 难度—泛化暴论</h2>
+<ul>
+<li>RL难学→聚焦学方法、acc涨慢但泛化；SFT易拟合→记答案</li>
+<li>推论：增大SFT难度也可泛化，降低RL难度则RL也只是记忆</li>
+<li>reward model难度更大，解释PPO效果更好</li>
+</ul>
+<h2>4. KL项作用（核心）</h2>
+<ul>
+<li>正则化：限制参数空间大幅改变，倒逼运用已有知识、多思考而非改知识</li>
+<li>可理解为蒸馏loss，方向是KL(policy||ref)的reverse KL</li>
+<li>质疑token生成空间里mode-seeking/mean-seeking分析是否成立</li>
+<li>作者自承未在RL做实验、只在KD验证</li>
+</ul>
+<h2>5. 可替代约束的推测</h2>
+<ul>
+<li>KD变体（FKL、JS、AKL）或可施加到RKL上</li>
+<li>换L2正则，或用LoRA低秩承接RL更新、可能不再需要KL项（推荐MoSLoRA）</li>
+<li>SFT大改增难度亦可；format reward与rule-based答案灵活性仍有改进空间</li>
+</ul>
+<h2>6. 哲学收束</h2>
+<ul>
+<li>模型成长类比人类学习：类比、回溯、剪枝对应顿悟</li>
+<li>核心是防走捷径：整体reward防填鸭，KL约束学习速度防hack</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[SFT token级强监督易学] --&gt; B[记答案]
+    C[RL句级稀疏奖励难学] --&gt; D[学方法与泛化]
+    D --&gt; E[KL限制参数偏离]
+    E --&gt; F[增难度防reward hacking]
+    F --&gt; G[约束可被蒸馏变体或LoRA替代]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">后训练</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-23</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

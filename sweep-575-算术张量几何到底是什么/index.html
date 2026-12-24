@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算术张量几何到底是什么？</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎收藏</div>
+<h1>算术张量几何到底是什么？</h1>
+<p class="sub">酱紫君（2026-12-15，1589赞同/1581收藏）用自创「信息学三定律」重构 Strassen 理论与算术张量几何的动机：全局信息守恒、局部信息散耗、渐近可达性（打包摊薄零碎浪费但抹不掉结构税），再转译为投影宽度几何与数论的双窗口（大小窗口/整除窗口）对账、反例经张量积放大露馅。合你的 AI4Math 线，是 Why 层面的直觉框架；评论区指出推论偏感觉、数论对象如何 map 到张量未交代，作者自承跳过 CAT(0) 空间，abc/ERH 等声称为转述无出处。</p>
+<p class="meta">2026-12-23</p>
+</div>
+<div class="src">原文链接：<a href="https://www.zhihu.com/question/2115989795662984809/answer/2116510282231052039">https://www.zhihu.com/question/2115989795662984809/answer/2116510282231052039</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 出发点</h2>
+<ul>
+<li>AI 的解释只给 How、丢失 Why</li>
+<li>用自创「信息学三定律」重构 Strassen 理论与算术张量几何（ATG）的动机</li>
+</ul>
+<h2>2. 信息学三定律</h2>
+<ul>
+<li>第一定律（全局信息守恒）：系统保留完整状态且每步可逆时，独立自由度守恒；编码/混合/打散只腾挪信息，不增减</li>
+<li>第二定律（局部信息散耗）：现实工具只能拿到局部切片；例：65535 与 2147483647 在「除以 1024 取余」查询下同为 1023，再强算力也无法区分——计算只能整理已有区分度，不能恢复已丢失者；类比哥德巴赫猜想的奇偶性屏障</li>
+<li>第三定律（渐近可达性）：批处理/打包摊薄协议头式零碎浪费（类比 TCP 头），但消除不了局部隔离的结构性散耗；构造端最低代价与提取端最高产出之间存在打包也抹不掉的差额（结构税）</li>
+</ul>
+<h2>3. 几何转译</h2>
+<ul>
+<li>数据端口放进高维空间作几何点，共享信息量对应距离与凸包周长/投影宽度</li>
+<li>局部散耗下界变成具体的投影宽度几何问题</li>
+</ul>
+<h2>4. 数论应用：双窗口对账</h2>
+<ul>
+<li>非零整数 a+b=c 在全局唯一确定，人类只能透过两个窗口观察：数值大小窗口（实数轴/和差结构）与素数整除窗口（被 2、3、5 整除深度、模 2^q 余数/同余结构）</li>
+<li>猜想反例等价于在整除窗口偷省巨额自由度的作弊压缩方案，与全局守恒对总账后超支而露馅</li>
+</ul>
+<h2>5. 反例放大</h2>
+<ul>
+<li>单份偷省 0.1% 藏在启动成本下，但 n 次张量积后固定开销为 o(n)、按比例偷省为 0.001n，n 足够大必碾压误差项；递归嵌套使折扣变为 (1-ε)^d</li>
+<li>数论反例偷得更少，再用跨窗口套利：特征 0 窗口低成本操作、特征 p 窗口账目对数暴涨，两窗口共用 Adèle 守恒律同一账本</li>
+<li>作者声称 OpenAI 据此证明 abc、ERH 等猜想反例不存在（转述，未给出可核验出处）</li>
+</ul>
+<h2>6. 评论区质疑</h2>
+<ul>
+<li>推论偏「感觉是对的」，缺少严谨论证（银黑永不灭，51赞）</li>
+<li>数论对象究竟如何 map 到高维张量、张量间如何编排未交代（Astaroth）</li>
+<li>作者自承跳过了 CAT(0) 空间，没有它无法从第一、第二定律严格推出第三定律，正在整理讲义</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[全局信息守恒] --&gt; D[结构税]
+    B[局部信息散耗] --&gt; D
+    C[渐近可达性] --&gt; D
+    D --&gt; E[投影宽度几何]
+    E --&gt; F[数论双窗口对账]
+    F --&gt; G[反例偷省自由度]
+    G --&gt; H[张量积放大]
+    H --&gt; I[与守恒律对账露馅]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">数学</span><span class="tag">AI</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-23</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

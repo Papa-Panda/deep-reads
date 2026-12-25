@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic RL 训练：它不是单一 RL 算法，而是一整套环境建模、学习信号、异步数据流、策略优化和基础设施的协同系统</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎收藏</div>
+<h1>Agentic RL 训练：它不是单一 RL 算法，而是一整套环境建模、学习信号、异步数据流、策略优化和基础设施的协同系统</h1>
+<p class="sub">Snail/Zhiyuan Hu（NUS PhD，280赞同/501收藏）以Kimi/MiniMax/GLM技术报告立论：Agentic RL不是把GRPO套到更长输出，而是环境、奖励、采样、调度、缓存、优化器、评测接成的同一闭环；提出三不变量（探索不塌缩、学习信号非退化、分布偏移可控）与八个方面。正中你的后训练/Agent infra线，框架感强；属综述文，无公式推导。</p>
+<p class="meta">2026-12-24</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2014843795380904030">https://zhuanlan.zhihu.com/p/2014843795380904030</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 与RLHF/RLVR之别</h2>
+<ul>
+<li>训练对象是环境中交互的策略，非prompt→答案映射</li>
+<li>状态由轨迹+工具返回+记忆+上下文构成；动作是选工具/压缩上下文/并行分派</li>
+<li>奖励延迟稀疏复合；rollout时长不均匀，同步贵、异步引入偏移</li>
+</ul>
+<h2>2. 三个不变量（总纲）</h2>
+<ul>
+<li>探索空间不塌缩：保有语义不同、真实可行的路径，非token熵更高</li>
+<li>学习信号非退化：全对/全错组advantage消失，信号质量取决于比较是否可学</li>
+<li>分布偏移可控：rollout/learner/部署三分布偏移须在可校正范围</li>
+<li>耦合张力：强探索与强稳定互相拉扯，目标是同处可学习区间</li>
+</ul>
+<h2>3. 八个方面（选要）</h2>
+<ul>
+<li>环境建模：structural fidelity，环境覆盖度是第一条scaling axis；task/verifier/scaffold三个编译器</li>
+<li>探索多样性：support management，看Pass@k/Potential@k而非只Pass@1</li>
+<li>算力分配：优化non-zero gradient ratio，uniform allocation制造degenerate groups</li>
+<li>异步调度即算法：partial rollout、Windowed FIFO、陈旧过滤</li>
+<li>奖励是工作方式规范化；记忆/层级使Token Policy变Operating Policy</li>
+<li>Infra三层：塑造分布、吞吐成本、数值与训推一致（TITO）</li>
+</ul>
+<h2>4. 结论</h2>
+<ul>
+<li>Agentic RL≠更大模型×更多数据×更多token</li>
+<li>=更丰富环境覆盖×更高密度有效信号×更一致分布×更高单位时间有效效率</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[单轮文本优化] --&gt; B[长上下文加工具调用]
+    B --&gt; C[探索不塌缩]
+    B --&gt; D[学习信号非退化]
+    B --&gt; E[分布偏移可控]
+    C --&gt; F[环境与探索设计]
+    D --&gt; G[算力分配与奖励设计]
+    E --&gt; H[异步调度与Infra一致性]
+    F --&gt; I[协同闭环]
+    G --&gt; I
+    H --&gt; I</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">后训练</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-24</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

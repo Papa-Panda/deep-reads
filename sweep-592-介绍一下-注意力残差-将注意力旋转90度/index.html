@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>介绍一下「注意力残差」：将注意力旋转90度</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎收藏</div>
+<h1>介绍一下「注意力残差」：将注意力旋转90度</h1>
+<p class="sub">Kimi机构号（74赞同/80收藏，文末注明K2.5创作、含AI辅助）介绍Attention Residuals：把softmax注意力从序列维旋转到深度维，每层以可学习权重竞争性聚合前面各层，替代标准残差的等权累加；Block版（块内标准残差、块间注意力，约8个块摘要）称等效约25%计算效率提升，48B/3B激活、1.4T tokens验证中GPQA-Diamond 36.9→44.4。合你的架构线，与收藏里肖达残差综述、LoomFormer一篇互为对照；属机构自宣发，知乎版未展开完整权重公式与强基线对比。</p>
+<p class="meta">2026-12-26</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2018056040218932797">https://zhuanlan.zhihu.com/p/2018056040218932797</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 问题</h2>
+<ul>
+<li>标准残差：每层等权累加前面所有层，深层早期信息被稀释</li>
+<li>PreNorm隐藏幅度随深度近似线性膨胀，深层须输出更大、早期层梯度偏大</li>
+</ul>
+<h2>2. 方法：注意力旋转90度</h2>
+<ul>
+<li>Full AttnRes：每层用softmax注意力对前面所有层输出分配可学习权重</li>
+<li>Block AttnRes：分块（如每6层一块），块内标准残差、块间注意力聚合块摘要；约8个块摘要恢复大部分收益</li>
+<li>理论视角：深度残差累积与RNN时间递推对偶；传统残差/Highway/mHC相当于深度方向线性注意力，AttnRes是softmax注意力</li>
+</ul>
+<h2>3. 成本</h2>
+<ul>
+<li>每层仅加一个RMSNorm和一个d维查询向量</li>
+<li>复杂度O(Ld)→O(Nd)（L层数、N块数）；推理在线softmax，额外延迟称2%以内</li>
+</ul>
+<h2>4. 实验</h2>
+<ul>
+<li>Scaling：194M-528M激活参数，Loss拟合1.891·C^-0.057→1.870·C^-0.058，同等性能约80%计算量</li>
+<li>大模型：Kimi Linear 48B总/3B激活、1.4T tokens，验证损失更低、块输出幅度有界、梯度更均匀</li>
+<li>基准：GPQA-Diamond 36.9→44.4、Minerva Math 53.5→57.1、HumanEval 59.1→62.2、MMLU 73.5→74.6</li>
+</ul>
+<h2>5. 局限（知乎版证据边界）</h2>
+<ul>
+<li>机构自宣发、AI创作，无局限/失败案例章节</li>
+<li>25%效率为小模型scaling拟合外推；大模型仅一个配置</li>
+<li>块大小敏感性、与mHC同条件对比、2%延迟的硬件条件未展开；完整公式需看技术报告/arXiv</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[标准残差等权累加] --&gt; B[深层早期信息稀释与幅度膨胀]
+    B --&gt; C[注意力旋转到深度维]
+    C --&gt; D[Full版逐层softmax聚合]
+    C --&gt; E[Block版块间聚合摘要]
+    E --&gt; F[复杂度降至O Nd]
+    F --&gt; G[等效约25%计算效率]
+    G --&gt; H[推理类基准提升最显著]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">架构</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-26</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

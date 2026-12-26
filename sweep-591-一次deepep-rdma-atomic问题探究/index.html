@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一次DeepEP RDMA atomic问题探究</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>一次DeepEP RDMA atomic问题探究</h1>
+<p class="sub">Difer（36赞同/82收藏，标注含AI创作）记录接入DeepEP V2.5时性能异常的定位：逻辑独立的8字节signal计数器因编译期stride=8KiB被打散到不同4KiB页，接收端网卡原子引擎跨页串行化，32个QP总吞吐退化到单QP水平（1.15 Mops）；改成按实际rank数紧凑排布后同页流水可达23.21 Mops。合你的AI Infra/通信底层线——MoE EP通信里内存布局即性能，且GH200一致性架构下结论相反（伪共享），平台相关性讲得很清楚。</p>
+<p class="meta">2026-12-26</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2109722531057899039">https://zhuanlan.zhihu.com/p/2109722531057899039</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 背景与流程</h2>
+<ul>
+<li>接入DeepEP V2.5性能异常，定位到RDMA atomic（关联DeepEP issue 793）</li>
+<li>跨机多QP两个硬约束：SQ锁争用；单QP在途原子上限max_qp_rd_atom=16，约10µs RTT下单QP天花板约1.4 Mops</li>
+<li>SM/Warp/Channel/QP映射：channel数由shared memory槽位决定（如H=7168、32 SM、overlap时224 channel、32 QP）</li>
+<li>传输：每6个token一次RDMA WRITE后发FETCH_AND_ADD(+6)更新signaled_tail，Forward Warp轮询消费</li>
+</ul>
+<h2>2. 关键观察</h2>
+<ul>
+<li>每个(channel, src)有专属8B计数器、逻辑完全独立</li>
+<li>但物理摆放（stride）直接决定接收端网卡atomic速度</li>
+</ul>
+<h2>3. 关卡A：4KiB页切换串行化</h2>
+<ul>
+<li>32 QP压测：stride 128B同页23.21 Mops；每翻倍跨页数翻倍、速率阶梯减半；stride≥4KiB时1.15 Mops，32 QP退化成1 QP</li>
+<li>猜测：网卡原子单元跨4KiB页无法流水，同页内可重叠</li>
+</ul>
+<h2>4. 关卡B：Cache Line伪共享（平台相关）</h2>
+<ul>
+<li>GH200一致性架构：64/128B cache line独占锁，8B stride从15跌至3.1-3.5 Mops，须隔开64-128B</li>
+<li>x86+GPU+ConnectX同PCIe Switch直连：GPUDirect绕过CPU一致性，GPU L2细粒度并行，8B stride仍23.03 Mops</li>
+</ul>
+<h2>5. 修复</h2>
+<ul>
+<li>原实现按编译期kNumMaxRanks=1024定stride，相邻channel相差8KiB、100%跨页</li>
+<li>改为channel_idx*num_scaleout_ranks+rank_idx紧凑排布，计数器挤进同一页</li>
+<li>残余跨页可容忍：800Gbps下tail频率上限约2.21 Mops，信号未必需满速</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[DeepEP V2.5接入性能异常] --&gt; B[每6 token一次RDMA atomic更新tail]
+    B --&gt; C[计数器stride为8KiB跨页打散]
+    C --&gt; D[网卡原子引擎跨4KiB页串行]
+    D --&gt; E[32 QP退化为单QP的1.15 Mops]
+    C --&gt; F[紧凑排布同页流水]
+    F --&gt; G[恢复23.21 Mops]
+    G --&gt; H[平台差异 GH200伪共享结论相反]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">AI Infra</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-26</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多模态 Agent RL 的系统设计与优化</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>多模态 Agent RL 的系统设计与优化</h1>
+<p class="sub">小强（主攻SFT/RL训练与训推引擎，35赞同/45收藏，标注含AI辅助创作）记录在AReaL上做多模态3D建模Agent RL的系统实战：Qwen3.8-27B不到一个月GPU减半、单步101.98→37.22分钟、单卡吞吐6.01倍，拆视觉token对齐、负载均衡租约、MTP、RTensor数据通路与logp一致性（GDN状态BF16舍入）等坑。正中你的后训练/Agent infra线，且与收藏里Thinking Machines批不变性一篇互为训推一致性对照。</p>
+<p class="meta">2026-12-25</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2117297052774295523">https://zhuanlan.zhihu.com/p/2117297052774295523</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 任务与结果</h2>
+<ul>
+<li>看多视角参考图写代码还原几何/颜色/纹理，几十轮后单请求20+图</li>
+<li>AReaL适配Ring 2.6/Ling V3/GLM-5.1/Qwen3.8；27B GPU减半、单步101.98→37.22分钟、单卡吞吐6.01倍</li>
+<li>avg@3：立绘风格建模+37.2%、单体建模+53.0%</li>
+</ul>
+<h2>2. 架构</h2>
+<ul>
+<li>每题多轨迹采样，沙箱建模，多视角渲染对照打分，同题相对Advantage</li>
+<li>输入中位数56K tokens、输出仅248；异步Rollout+逐token权重版本/logp+IcePop修正</li>
+<li>SGLang推理+Megatron训练共卡，AWEX同步权重</li>
+</ul>
+<h2>3. 性能四刀</h2>
+<ul>
+<li>视觉：训推缩放/processor对齐，单图像素上限1M（4096→1024 token），单图粒度缓存命中58.1%、P95 613→347ms；视觉编码复用完整RL反慢7.6%故放弃</li>
+<li>负载：Controller按Group派发+Router按轨迹选副本，租约Lease同步计数、工具期绑定复用KV；97.7%输入token命中前缀缓存</li>
+<li>MTP：Rollout开MTP冻结其参数只训主模型；logp必须取主模型分布，不能用草稿概率</li>
+<li>RTensor：Mooncake RDMA+/dev/shm传原始字节替代JSON/Base64，74.22GB回放62.42→25.48s，单步60.11→40.97分钟</li>
+</ul>
+<h2>4. 正确性</h2>
+<ul>
+<li>模型错误记0保留、系统错误排除样本；超时须框架明确回执</li>
+<li>Entropy塌缩时Logp Diff涨3倍而Reward仍涨：定位GDN递归状态BF16写回舍入，改FP32后大幅偏差位置消失</li>
+</ul>
+<h2>5. 稳定性与展望</h2>
+<ul>
+<li>Arena探活区分单点/全局故障，Attempt ID防旧Agent脏数据</li>
+<li>PerfBench+Perf RSI让Agent自主迭代系统优化，愿景与Model RSI结合走通完整RSI</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[多视角图加长轨迹] --&gt; B[视觉传输与数据准备成瓶颈]
+    B --&gt; C[视觉对齐与单图缓存]
+    B --&gt; D[两层调度加租约负载均衡]
+    B --&gt; E[MTP加速Rollout]
+    B --&gt; F[RTensor RDMA数据通路]
+    C --&gt; G[单步102到37分钟]
+    D --&gt; G
+    E --&gt; G
+    F --&gt; G
+    G --&gt; H[logp一致性与GDN FP32修复]
+    H --&gt; I[Perf RSI自主迭代]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">后训练</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-25</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

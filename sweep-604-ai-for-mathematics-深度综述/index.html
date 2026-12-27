@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI for Mathematics 深度综述</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎指定</div>
+<h1>AI for Mathematics 深度综述</h1>
+<p class="sub">综述作者自述版图：特定问题建模单点突破 vs 通用建模（自然语言推理、形式化推理、数学信息检索）；北大本科/博士资格考实测呈分层，代数强、几何拓扑弱；验证瓶颈、形式化数据稀缺、从求解器到副驾驶、理解 vs 正确。合 AI4Math 全景坐标，属综述观点。</p>
+<p class="meta">2026-12-26</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/1998027174565941529">https://zhuanlan.zhihu.com/p/1998027174565941529</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 两条路径</h2>
+<ul>
+<li>特定问题建模：纽结、Bruhat、AlphaGeometry，单点突破但难迁移</li>
+<li>通用建模：自然语言推理、形式化推理、数学信息检索</li>
+</ul>
+<h2>2. 实测水位</h2>
+<ul>
+<li>本科标准课推理模型部分科目 90+</li>
+<li>博士资格考：代数强，几何与拓扑大幅下降</li>
+</ul>
+<h2>3. 挑战</h2>
+<ul>
+<li>验证瓶颈：99% 正确的证明等于错误，须向形式化收敛</li>
+<li>数据非对称：自然语言文本海量，Lean 数据稀缺</li>
+</ul>
+<h2>4. 前景</h2>
+<ul>
+<li>形式化逻辑环境提供 verifier feedback 供 RL 试错</li>
+<li>从求解器到副驾驶：高通量猜想生成器</li>
+<li>理解 vs 正确：类比之类比</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+    A[特定问题建模] --&gt; C[单点突破]
+    B[通用建模] --&gt; D[自然语言推理]
+    B --&gt; E[形式化推理]
+    B --&gt; F[数学信息检索]
+    E --&gt; G[验证反馈供RL]
+    G --&gt; H[副驾驶而非求解器]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">数学</span><span class="tag">AI4Math</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-26</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek 3FS：面向AI基础设施的高带宽分布式文件系统(2026.12.18)</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>DeepSeek 3FS：面向AI基础设施的高带宽分布式文件系统(2026.12.18)</h1>
+<p class="sub">译介 DeepSeek 3FS 部署论文：同一文件系统同时扛数据预处理、10TiB 级检查点与约100PiB 的 SSD KV Cache，靠数据解耦 FUSE、BIBD 静态放置、副本转纠删码把集群读带宽推到 TiB/s 级。正中 AI Infra/KV Cache 线；数字均为 DeepSeek 生产自报、无第三方对照。</p>
+<p class="meta">2026-12-27</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2118649733526844521">https://zhuanlan.zhihu.com/p/2118649733526844521</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 三类负载定需求</h2>
+<ul>
+<li>数据预处理：PB 级原始数据、PiB 级中间结果反复读写，持久化中间状态简化恢复与调度</li>
+<li>检查点：每 5–20 分钟写一次，V4-Pro 约 10 TiB，后训练/评估并发读多个检查点</li>
+<li>KV Cache：复用间隔长尾（聊天 P99 &gt;12 小时），命中率 95%→99% 成本降约 57%，故用大容量 SSD 而非只放 HBM/DRAM</li>
+<li>规模：多实例合计约 1 EiB，专用 KV Cache 约 100 PiB，日服务 &gt;100 万亿 tokens（自报口径）</li>
+</ul>
+<h2>2. 架构三件套</h2>
+<ul>
+<li>客户端：用户态 FUSE 保 POSIX 兼容，数据路径解耦</li>
+<li>元数据：无状态服务 + FoundationDB 事务；inode 存布局，客户端本地算块位置，数据路径不查元数据</li>
+<li>块服务器：默认 512 KiB 块、副本或纠删码；RocksDB 存块元数据，Direct I/O 不用页缓存，CoW 原子提交，写确认即持久</li>
+</ul>
+<h2>3. 关键机制</h2>
+<ul>
+<li>数据解耦：FUSE 仅约 400K IOPS，性能随机 I/O 走共享内存 Iov/Ior 零拷贝 + RDMA，崩溃回收复用 FUSE 租约信号</li>
+<li>工作负载感知元数据：只读 open 不持久化 fd、大小/mtime 5 秒批量上报、rendezvous hashing 串行化同 inode 更新</li>
+<li>BIBD 静态放置：链选择表保证节点与节点对均衡，单故障流量均匀摊开；简化 CRAQ 链式复制免 WAL</li>
+<li>副本→EC 转换：完整块闲置约 30 分钟转 8+2 等纠删码，适配一次写多次读；局部更新先转回副本</li>
+<li>拥塞控制：读由块服务器 RDMA WRITE 推送、接收端授权限在途 32；写由服务器 RDMA READ 拉取</li>
+</ul>
+<h2>4. 性能（生产自报）</h2>
+<ul>
+<li>单客户端约 23 GiB/s 贴近 200 Gbps 网卡；集群读峰值 4.67 TiB/s，检查点写突发约 3 TiB/s</li>
+<li>KV Cache 实例读均值 6.3 TiB/s、峰值 10.8 TiB/s，命中率 V4-Flash 均值约 95%、V4-Pro 约 97.6%</li>
+<li>元数据：只读 open 970K ops/s，创建 69K 文件/秒</li>
+</ul>
+<h2>5. 取舍与局限</h2>
+<ul>
+<li>不优化时延与小文件元数据：批量合并换带宽，小文件需聚合与异步 GC</li>
+<li>一致性条件放宽：只读 unlink 语义、mtime 可陈旧、有待定写时读需重试</li>
+<li>无第三方复现与同硬件对照，100 PiB KV Cache 的 TCO 未展开</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+  A[三类负载: 预处理 检查点 KV Cache] --&gt; B[需求: 高带宽 一致性 POSIX兼容]
+  B --&gt; C[FUSE保兼容 数据路径解耦]
+  C --&gt; D[Iov/Ior共享内存零拷贝加RDMA]
+  B --&gt; E[FoundationDB元数据 客户端本地算块位置]
+  B --&gt; F[BIBD链放置 副本转纠删码]
+  D --&gt; G[集群读带宽TiB每秒级]
+  E --&gt; G
+  F --&gt; G
+  G --&gt; H[KV Cache外置SSD 天级TTL 高命中率]
+  G --&gt; I[检查点与数据集共享层 瓶颈推回GPU网络]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">AI Infra</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-27</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

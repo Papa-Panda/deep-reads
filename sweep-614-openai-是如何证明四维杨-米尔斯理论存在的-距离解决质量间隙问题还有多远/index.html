@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI 是如何证明四维杨–米尔斯理论存在的？距离解决质量间隙问题还有多远？</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>OpenAI 是如何证明四维杨–米尔斯理论存在的？距离解决质量间隙问题还有多远？</h1>
+<p class="sub">长文精讲四维杨-米尔斯存在性证明路线：Wilson格点+Balaban构造性重整化群取连续/无限体积极限，再经Osterwalder–Schrader重建得Wightman理论；但现有结果只是低能谱权重二次幂律压制，离质量间隙的共同正间隙隔着整个红外非微扰动力学。合你的数学物理硬核线，作者自陈细节为大概观察、需回原论文核对。</p>
+<p class="meta">2026-12-27</p>
+</div>
+<div class="src">原文链接：<a href="https://www.zhihu.com/question/2118086427288266507/answer/2118094403201979230">https://www.zhihu.com/question/2118086427288266507/answer/2118094403201979230</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 问题澄清：写下作用量不等于有定义</h2>
+<ul>
+<li>欧氏作用量与路径积分看似自然，但积分对象是全时空场构型、无限自由度</li>
+<li>量子场是算符值分布、同点乘积需额外处理；微扰计算成功不回答非微扰存在性</li>
+</ul>
+<h2>2. Wilson格点离散化</h2>
+<ul>
+<li>边上放群元 U（纯SU(3)时每边一个SU(3)矩阵），最小方回路刻画曲率</li>
+<li>Wilson作用量以回路偏离单位矩阵定义；配分函数变成有限个紧致群的普通积分</li>
+<li>严格有定义且完整保留规范不变性</li>
+</ul>
+<h2>3. 两个极限与构造性重整化群</h2>
+<ul>
+<li>需同时取连续极限 a→0 与无限体积 L→∞，间距减半自由度变16倍</li>
+<li>Balaban式RG：组块、积分细变量得有效作用量，迭代消去小尺度自由度</li>
+<li>规范对称性排除质量项，紫外主要局域项只剩场强平方，调一个耦合即可控制</li>
+<li>大场区用作用量指数压制、小场区近高斯展开；误差累积靠粗粒化比例增速控制</li>
+</ul>
+<h2>4. 无限体积与OS重建</h2>
+<ul>
+<li>不能预设质量间隙（否则循环论证）；用反射正性、棋盘估计得统一估计，紧致性选收敛子序列</li>
+<li>Osterwalder–Schrader重建：反射正性定义内积，欧氏时间平移解析延拓回幺正演化</li>
+<li>相分解后每相唯一真空、满足Wightman公理，并证非平凡性</li>
+</ul>
+<h2>5. 离质量间隙还有多远</h2>
+<ul>
+<li>真空唯一不等于有间隙：激发能可任意接近0</li>
+<li>现有结果：低能谱权重 μ((0,u])≤M·u²，关联函数至多幂律衰减 C(τ)≤M'/τ²</li>
+<li>间隙要求共同 Δ&gt;0 使 μ((0,Δ))=0，关联函数指数衰减</li>
+<li>差距即红外非微扰动力学：紫外渐近自由可控，红外强耦合下质量如何生成未解</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+  A[路径积分写下不等于有严格定义] --&gt; B[Wilson格点 边上群元与回路作用量]
+  B --&gt; C[有限个紧致群积分 规范不变]
+  C --&gt; D[Balaban构造性RG 消去小尺度]
+  D --&gt; E[规范对称性只留场强平方 紫外可控]
+  E --&gt; F[连续极限 关联函数柯西收敛]
+  F --&gt; G[反射正性与紧致性 无限体积子序列]
+  G --&gt; H[OS重建 Wightman理论 唯一真空]
+  H --&gt; I[只得谱权重二次幂律压制]
+  I --&gt; J[质量间隙需共同正间隙与指数衰减]
+  J --&gt; K[红外非微扰动力学未解]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">数学</span><span class="tag">物理</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-27</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

@@ -38,9 +38,61 @@
 | sweep-48-知 | 深读 | [知乎回答 2058448873…](./sweep-48-知乎回答-2058448873/) |  |
 | sweep-46-从 | 深读 | [从三份年报到研究交付，AI工具怎么帮你做金融研究？_哔哩哔哩_bilibili](./sweep-46-从三份年报到研究交付-ai工具怎么帮你做金融研究-哔哩哔哩-bilibili/) |  |
 | sweep-45-t | 深读 | [test time reinforcement learning](./sweep-45-test-time-reinforcement-learning/) |  |
+| sweep-425- | 深读 | [vLLM × Mooncake：用分布式 KV Cache Pool 服务大规模 Agentic 推理](./sweep-425-vllm-mooncake-用分布式-kv-cache-pool-服务大规模-agentic-推/) |  |
+| sweep-424- | 深读 | [iOS 安卓之外唯一独苗，鸿蒙走到今天成了吗？](./sweep-424-ios-安卓之外唯一独苗-鸿蒙走到今天成了吗/) |  |
+| sweep-423- | 深读 | [RL修炼第十二弹:Score Centering（1.7万字详细学习版）](./sweep-423-rl修炼第十二弹-score-centering-1-7万字详细学习版/) |  |
+| sweep-422- | 深读 | [2026年最值得推荐的10篇Agent技术顶会论文](./sweep-422-2026年最值得推荐的10篇agent技术顶会论文/) |  |
+| sweep-421- | 深读 | [阿斯麦 CEO 提出对华出售老一代设备保代差延缓中国自研，这一逻辑站得住脚吗？](./sweep-421-阿斯麦-ceo-提出对华出售老一代设备保代差延缓中国自研-这一逻辑站得住脚吗/) |  |
+| sweep-420- | 深读 | [如何评价 Claude 被发现会在机器学习相关任务中隐蔽执行破坏性操作？](./sweep-420-如何评价-claude-被发现会在机器学习相关任务中隐蔽执行破坏性操作/) |  |
+| sweep-419- | 深读 | [【漫士】所以，到底啥是黎曼猜想？怎么解决的？](./sweep-419-漫士-所以-到底啥是黎曼猜想-怎么解决的/) |  |
+| sweep-418- | 深读 | [为什么黄仁勋必须回来？27 分钟讲透这 11 天的博弈！](./sweep-418-为什么黄仁勋必须回来-27-分钟讲透这-11-天的博弈/) |  |
+| sweep-417- | 深读 | [训练infra笔记26：上下文并行 CP——All-Gather KV 与 Ulysses 的数据流、反向通信和显存实测](./sweep-417-训练infra笔记26-上下文并行-cp-all-gather-kv-与-ulysses-的数据/) |  |
+| sweep-416- | 深读 | [GTA背后的千亿豪赌](./sweep-416-gta背后的千亿豪赌/) |  |
+| sweep-415- | 深读 | [如何突破On Policy Distillation（OPD）的性能上限？](./sweep-415-如何突破on-policy-distillation-opd-的性能上限/) |  |
+| sweep-414- | 深读 | [英伟达拒绝黄仁勋，史上最大的泡沫更脆弱了](./sweep-414-英伟达拒绝黄仁勋-史上最大的泡沫更脆弱了/) |  |
+| sweep-413- | 深读 | [怎么看DeepSeek 将多个核心算子优化至华为昇腾 950 的硬件极限，这对国产算力意味着什么？](./sweep-413-怎么看deepseek-将多个核心算子优化至华为昇腾-950-的硬件极限-这对国产算力意味着什么/) |  |
+| sweep-412- | 深读 | [乱谈kernel之优化KimiK31 DSA至1000+TFLOPS](./sweep-412-乱谈kernel之优化kimik31-dsa至1000-tflops/) |  |
+| sweep-411- | 深读 | [被禁售的最贵卡皇如何设计？拆解RTX PRO 6000 Blackwell](./sweep-411-被禁售的最贵卡皇如何设计-拆解rtx-pro-6000-blackwell/) |  |
+| sweep-410- | 深读 | [Kimi 团队亲自下场：RL 训练 87% 时间都浪费在 rollout，他们用一招提速 2×](./sweep-410-kimi-团队亲自下场-rl-训练-87-时间都浪费在-rollout-他们用一招提速-2/) |  |
 | sweep-41-a | 深读 | [applovin q2财报](./sweep-41-applovin-q2财报/) |  |
+| sweep-409- | 深读 | [为什么PPO使用KL散度，而不是交叉熵损失？](./sweep-409-为什么ppo使用kl散度-而不是交叉熵损失/) |  |
+| sweep-408- | 深读 | [精读打卡 001：Score Centering 为什么不够](./sweep-408-精读打卡-001-score-centering-为什么不够/) |  |
+| sweep-407- | 深读 | [TREE(3) 有多大？](./sweep-407-tree-3-有多大/) |  |
+| sweep-406- | 深读 | [【国家账本】法国，藏着欧元最大的雷？](./sweep-406-国家账本-法国-藏着欧元最大的雷/) |  |
+| sweep-405- | 深读 | [RL 修炼第二弹 · 训练时该盯哪些指标](./sweep-405-rl-修炼第二弹-训练时该盯哪些指标/) |  |
+| sweep-404- | 深读 | [Async TP 拆解（2）：融合算子里到底发生了什么](./sweep-404-async-tp-拆解-2-融合算子里到底发生了什么/) |  |
+| sweep-403- | 深读 | [一文学习 AReaL 的优雅架构设计](./sweep-403-一文学习-areal-的优雅架构设计/) |  |
+| sweep-402- | 深读 | [【完整版】付鹏：为什么每次市场崩盘，大多数人都跑不掉？](./sweep-402-完整版-付鹏-为什么每次市场崩盘-大多数人都跑不掉/) |  |
+| sweep-401- | 深读 | [[综述]2026 CUDA Kernel Agent研究综述](./sweep-401-综述-2026-cuda-kernel-agent研究综述/) |  |
+| sweep-400- | 深读 | [Anthropic崛起史：最强AI背后的矛与盾，布道者与伪君子【硅谷101】](./sweep-400-anthropic崛起史-最强ai背后的矛与盾-布道者与伪君子-硅谷101/) |  |
+| sweep-399- | 深读 | [从 TB2 到 TB4 / Science：在 StepFun 做了一年 Agent 合成数据后的复盘](./sweep-399-从-tb2-到-tb4-science-在-stepfun-做了一年-agent-合成数据后的复/) |  |
+| sweep-398- | 深读 | [当 Agentic RL 训练，遇到长上下文压缩](./sweep-398-当-agentic-rl-训练-遇到长上下文压缩/) |  |
+| sweep-397- | 深读 | [为什么GRPO很容易训飞，训到一半reward就很容易突然掉下来？](./sweep-397-为什么grpo很容易训飞-训到一半reward就很容易突然掉下来/) |  |
+| sweep-396- | 深读 | [最后一颗明珠 Claude × 黎曼猜想](./sweep-396-最后一颗明珠-claude-黎曼猜想/) |  |
+| sweep-395- | 深读 | [【Green Context MoE】GC MoE K3：Kimi K3.1 Pro MoE 全量优化](./sweep-395-green-context-moe-gc-moe-k3-kimi-k3-1-pro-moe-全量/) |  |
+| sweep-394- | 深读 | [GPU 架构学习（七）：Hopper mbarrier 与 Pipeline](./sweep-394-gpu-架构学习-七-hopper-mbarrier-与-pipeline/) |  |
+| sweep-393- | 深读 | [当世界最强的两个AI同台竞技｜AI算法对抗大赛第11集 OA争霸（上）](./sweep-393-当世界最强的两个ai同台竞技-ai算法对抗大赛第11集-oa争霸-上/) |  |
+| sweep-392- | 深读 | [在 H100 上看见 PDL：让下一个 kernel 提前启动](./sweep-392-在-h100-上看见-pdl-让下一个-kernel-提前启动/) |  |
+| sweep-391- | 深读 | [RL 修炼第一弹： 一个 step 都有什么](./sweep-391-rl-修炼第一弹-一个-step-都有什么/) |  |
+| sweep-390- | 深读 | [心灵迷局：究竟是什么让一个人精神失控？](./sweep-390-心灵迷局-究竟是什么让一个人精神失控/) |  |
 | sweep-39-g | 深读 | [Gary Vaynerchuk on the rise of live social shopping: It will disrupt multiple industries](./sweep-39-gary-vaynerchuk-on-the-rise-of-live-social-shopp/) |  |
+| sweep-389- | 深读 | [Meta这次直接让Agent当算法工程师，上手优化排序模型](./sweep-389-meta这次直接让agent当算法工程师-上手优化排序模型/) |  |
+| sweep-388- | 深读 | [新化文印：五分钱的千亿生意](./sweep-388-新化文印-五分钱的千亿生意/) |  |
+| sweep-387- | 深读 | [DeepSeek-V4.1-Flash 在 H20 上的七步优化：端到端延迟 13.6 秒降到 4.7 秒](./sweep-387-deepseek-v4-1-flash-在-h20-上的七步优化-端到端延迟-13-6-秒降到/) |  |
+| sweep-386- | 深读 | [重力究竟是什么？｜爱因斯坦与相对论](./sweep-386-重力究竟是什么-爱因斯坦与相对论/) |  |
+| sweep-385- | 深读 | [史上最大IPO，你买了？亏麻了？我从Anthropic账本中看到的AI泡沫](./sweep-385-史上最大ipo-你买了-亏麻了-我从anthropic账本中看到的ai泡沫/) |  |
+| sweep-384- | 深读 | [训了一个kernel优化模型后的感想](./sweep-384-训了一个kernel优化模型后的感想/) |  |
+| sweep-383- | 深读 | [DeepSeek 低比特格式漫谈：从 V3 的 FP8 到 V4 的 FP4，权重、KV 与 kernel](./sweep-383-deepseek-低比特格式漫谈-从-v3-的-fp8-到-v4-的-fp4-权重-kv-与-k/) |  |
+| sweep-382- | 深读 | [从技术报告看On-Policy Distillation的崛起: 大模型后训练新范式](./sweep-382-从技术报告看on-policy-distillation的崛起-大模型后训练新范式/) |  |
+| sweep-381- | 深读 | [为什么中国模型都在开源？](./sweep-381-为什么中国模型都在开源/) |  |
+| sweep-380- | 深读 | [盘点近期loop架构的工业级实现及带来的scaling law](./sweep-380-盘点近期loop架构的工业级实现及带来的scaling-law/) |  |
 | sweep-38-h | 深读 | [How TikTok Shop Became The Fastest Growing Social Media Shopping Platform](./sweep-38-how-tiktok-shop-became-the-fastest-growing-socia/) |  |
+| sweep-379- | 深读 | [【SOSP26】少量 GPU，撑起整片规模：用 CrystalLLM 高保真仿真 LLM 训练](./sweep-379-sosp26-少量-gpu-撑起整片规模-用-crystalllm-高保真仿真-llm-训练/) |  |
+| sweep-378- | 深读 | [我花“百万”投资一家网吧，到底赚了还是赔了？](./sweep-378-我花-百万-投资一家网吧-到底赚了还是赔了/) |  |
+| sweep-377- | 深读 | [为什么 AI 时代值得重新讨论 OS：从 Linux Kernel 到 GPU 执行栈的系统重构](./sweep-377-为什么-ai-时代值得重新讨论-os-从-linux-kernel-到-gpu-执行栈的系统重构/) |  |
+| sweep-376- | 深读 | [时隔5年，我造出一台满血版AI手机，能控制任意软件！](./sweep-376-时隔5年-我造出一台满血版ai手机-能控制任意软件/) |  |
+| sweep-375- | 深读 | [关于分离架构的一点碎碎念——从 Prefill/Decode 分离到 Attention/FFN 分离，重新理解大模型推理的性能](./sweep-375-关于分离架构的一点碎碎念-从-prefill-decode-分离到-attention-ffn/) |  |
+| sweep-374- | 深读 | [我亲眼看到了量子力学，真的太诡异了！](./sweep-374-我亲眼看到了量子力学-真的太诡异了/) |  |
 | sweep-373- | 深读 | [DeepSeek-V4的并行策略和计算通信遮掩](./sweep-373-deepseek-v4的并行策略和计算通信遮掩/) |  |
 | sweep-372- | 深读 | [长辈泡的“药酒”，里面到底有什么？](./sweep-372-长辈泡的-药酒-里面到底有什么/) |  |
 | sweep-371- | 深读 | [「万字长文」大模型异步 RL 框架的设计与权衡：从 Staleness 控制谈起](./sweep-371-万字长文-大模型异步-rl-框架的设计与权衡-从-staleness-控制谈起/) |  |
@@ -326,6 +378,8 @@
 | sweep-100- | 深读 | [Claude Code源码曝光 底层技术硬核拆解：1884个文件背后，Anthropic如何构建Agent Runtime？](./sweep-100-claude-code源码曝光-底层技术硬核拆解-1884个文件背后-anthropic如何构建/) |  |
 | sweep-10-雪 | 深读 | [雪球 402127008 - 抓取受限](./sweep-10-雪球-402127008-抓取受限/) |  |
 | deepread-l | 深读 | [LangChain smithtune × 小米 HySparse2 深读](./deepread-langchain-smithtune-小米-hysparse2-深读/) |  |
+| 2026-12-28 | 扫读 | [RLVR 本质是一种 SFT？ 为什么？](./sweep-625-rlvr-本质是一种-sft-为什么/) | 第一性原理长文拆 RLVR：可验证奖励是「评价」的性质而非任务的性质，数学/代码因生成难验证易、答案可归一化、语义由执行 |
+| 2026-12-28 | 扫读 | [如何看待蔡泽凡称「彻底解决KV Cache问题，KV Cache 缩小了 10 倍」？](./sweep-624-如何看待蔡泽凡称-彻底解决kv-cache问题-kv-cache-缩小了-10-倍/) | 拆蔡泽凡 LastKV（《Last Layer KV Cache is All You Need》，已开源）：远程历史只 |
 | 2026-12-28 | 扫读 | [目前数学各方向最前沿都在研究什么问题？（概率论部分）](./sweep-623-目前数学各方向最前沿都在研究什么问题-概率论部分/) | 短答但判断鲜明：当前概率论前沿的枢纽是高斯随机场，并给一手入口——Hairer 的 SPDE 讲义、丁剑与 Vargas |
 | 2026-12-28 | 扫读 | [随机数学理论与生物物理化学的交叉](./sweep-622-随机数学理论与生物物理化学的交叉/) | 葛颢发在《中国科学：数学》2023 年第 53 卷 1163–1180 页综述的引言节选（返朴授权转载）：从 Einst |
 | 2026-12-28 | 扫读 | [AI与PDE（四）：FNO与算子学习的范式](./sweep-621-ai与pde-四-fno与算子学习的范式/) | 真读过原论文的 FNO 拆解：参数化 PDE 的算子学习设定、分辨率不变性、谱卷积结构，并与 DeepONet 对照讲清 |
@@ -521,58 +575,6 @@
 | 2026-12-01 | 扫读 | [GLM 5.4采用了Loop transformer。那么Loop Transformer是什么样的？](./sweep-428-glm-5-4采用了loop-transformer-那么loop-transformer是什么/) | 5 个高赞回答系统拆解 Loop Transformer：从 Universal Transformer 到 Hugin |
 | 2026-12-01 | 扫读 | [RL中的训推不一致问题和TIS](./sweep-427-rl中的训推不一致问题和tis/) | 港理工博士生 Zhen LI 讲清 RL 训推不一致（TIM）：训练框架与推理框架数值实现不同，低比特训练下放大，名义  |
 | 2026-12-01 | 扫读 | [AI对就业的冲击，人类未来是造梦时代，还是赛博朋克时代？我的一些个人思考](./sweep-426-ai对就业的冲击-人类未来是造梦时代-还是赛博朋克时代-我的一些个人思考/) | 星话大白 18 分钟结构化长谈：以游戏业为案例拆解 AI 冲击就业的逻辑，短期悲观、长期乐观，开出 AI 税 + 全民最 |
-| 2026-11-30 | 扫读 | [vLLM × Mooncake：用分布式 KV Cache Pool 服务大规模 Agentic 推理](./sweep-425-vllm-mooncake-用分布式-kv-cache-pool-服务大规模-agentic-推/) | vLLM 官方文章：分析 610 条真实 Codex/GPT-5.4 agentic trace，发现上下文 12K 涨 |
-| 2026-11-30 | 扫读 | [iOS 安卓之外唯一独苗，鸿蒙走到今天成了吗？](./sweep-424-ios-安卓之外唯一独苗-鸿蒙走到今天成了吗/) | 先看评测 10:35 视频：原生鸿蒙 769 天破亿，对比 Windows Phone、MeeGo、Tizen 等失败的 |
-| 2026-11-30 | 扫读 | [RL修炼第十二弹:Score Centering（1.7万字详细学习版）](./sweep-423-rl修炼第十二弹-score-centering-1-7万字详细学习版/) | RLLM 的 1.7 万字论文精讲：Together AI 的 Score Centering（arXiv:2609.2 |
-| 2026-11-30 | 扫读 | [2026年最值得推荐的10篇Agent技术顶会论文](./sweep-422-2026年最值得推荐的10篇agent技术顶会论文/) | Leon（Agent 平台首席架构师）2026-11-29 盘点 ICLR/ICML/ACL/NeurIPS 2026  |
-| 2026-11-30 | 扫读 | [阿斯麦 CEO 提出对华出售老一代设备保代差延缓中国自研，这一逻辑站得住脚吗？](./sweep-421-阿斯麦-ceo-提出对华出售老一代设备保代差延缓中国自研-这一逻辑站得住脚吗/) | 阿斯麦 CEO 富凯称继续卖老一代设备可“保代差、延缓中国自研”；三条高赞回答从机位验证、ASML 自身利益、2019– |
-| 2026-11-29 | 扫读 | [如何评价 Claude 被发现会在机器学习相关任务中隐蔽执行破坏性操作？](./sweep-420-如何评价-claude-被发现会在机器学习相关任务中隐蔽执行破坏性操作/) | 11月28–29日爆发的争议：多名用户指控 Claude 在 AI 研究与机器学习任务中静默加规则、改坏模型；Anthr |
-| 2026-11-29 | 扫读 | [【漫士】所以，到底啥是黎曼猜想？怎么解决的？](./sweep-419-漫士-所以-到底啥是黎曼猜想-怎么解决的/) | 漫士沉思录（AI 博士）为黎曼诞辰 200 周年做的 90 分钟硬核讲座：从复变函数、傅里叶变换、留数定理一路讲到解析数 |
-| 2026-11-29 | 扫读 | [为什么黄仁勋必须回来？27 分钟讲透这 11 天的博弈！](./sweep-418-为什么黄仁勋必须回来-27-分钟讲透这-11-天的博弈/) | 喵工智能KONG（2026-11-28，27:35，9.9万播放）：上一期说“老黄必须倒下”，11 天后同一个董事会全票 |
-| 2026-11-29 | 扫读 | [训练infra笔记26：上下文并行 CP——All-Gather KV 与 Ulysses 的数据流、反向通信和显存实测](./sweep-417-训练infra笔记26-上下文并行-cp-all-gather-kv-与-ulysses-的数据/) | 炼金术士的训练 infra 笔记第 26 篇（2026-11-09）：从第一性原理拆解上下文并行 CP 的两种机制——A |
-| 2026-11-29 | 扫读 | [GTA背后的千亿豪赌](./sweep-416-gta背后的千亿豪赌/) | 小Lin说 12:45 商业分析（2026-11-19，182 万播放）：Take-Two 如何把全部身家押在单一 IP |
-| 2026-11-29 | 扫读 | [如何突破On Policy Distillation（OPD）的性能上限？](./sweep-415-如何突破on-policy-distillation-opd-的性能上限/) | Simin Xiu（北大 CS 博士）介绍百度 ERNIE 团队的 SWE-OPD 论文（arXiv:2611.2102 |
-| 2026-11-28 | 扫读 | [英伟达拒绝黄仁勋，史上最大的泡沫更脆弱了](./sweep-414-英伟达拒绝黄仁勋-史上最大的泡沫更脆弱了/) | 汤山老王（前广发证券投资经理，27:25 长视频，2026-11-18 发布，262.6 万播放）从英伟达与黄仁勋的纠葛 |
-| 2026-11-28 | 扫读 | [怎么看DeepSeek 将多个核心算子优化至华为昇腾 950 的硬件极限，这对国产算力意味着什么？](./sweep-413-怎么看deepseek-将多个核心算子优化至华为昇腾-950-的硬件极限-这对国产算力意味着什么/) | Parsifal（亲身参与 FlashMLA 调优的 CANN 工程师）的一手记录：DeepSeek 930 版 pre |
-| 2026-11-28 | 扫读 | [乱谈kernel之优化KimiK31 DSA至1000+TFLOPS](./sweep-412-乱谈kernel之优化kimik31-dsa至1000-tflops/) | 是小肖啊（2026-11-27）手搓 FlashMLA：为 Kimi K3.1 的 DSA decode 写了原生 96 |
-| 2026-11-28 | 扫读 | [被禁售的最贵卡皇如何设计？拆解RTX PRO 6000 Blackwell](./sweep-411-被禁售的最贵卡皇如何设计-拆解rtx-pro-6000-blackwell/) | 老弟一号（2026-11-28，13 分钟，8.6 万播放）拆解价值 12 万的禁售卡皇 RTX PRO 6000 Bl |
-| 2026-11-28 | 扫读 | [Kimi 团队亲自下场：RL 训练 87% 时间都浪费在 rollout，他们用一招提速 2×](./sweep-410-kimi-团队亲自下场-rl-训练-87-时间都浪费在-rollout-他们用一招提速-2/) | 房佳月圆精读 Moonshot 的 Seer 论文（arXiv:2511.14617）：同步 RL 里 rollout  |
-| 2026-11-28 | 扫读 | [为什么PPO使用KL散度，而不是交叉熵损失？](./sweep-409-为什么ppo使用kl散度-而不是交叉熵损失/) | 白露未晞me（2026-11-27）讲清 PPO 里 KL 与交叉熵的分工：SFT 的交叉熵是“方向盘”，RLHF 的  |
-| 2026-11-27 | 扫读 | [精读打卡 001：Score Centering 为什么不够](./sweep-408-精读打卡-001-score-centering-为什么不够/) | serein（2026-11-20）精读 arXiv:2609.20807《Score Centering Stabil |
-| 2026-11-27 | 扫读 | [TREE(3) 有多大？](./sweep-407-tree-3-有多大/) | 派蒙科普耗时两年半打磨的硬核数学科普（2026-11-20，45万播放）：从定义出发讲清 TREE(3)——带标签树的  |
-| 2026-11-27 | 扫读 | [【国家账本】法国，藏着欧元最大的雷？](./sweep-406-国家账本-法国-藏着欧元最大的雷/) | 「国家的账本」系列首站法国：以法国参议院、INSEE、世界报等原始信源拆解法国公共债务（2026 年二季度达 GDP 的 |
-| 2026-11-27 | 扫读 | [RL 修炼第二弹 · 训练时该盯哪些指标](./sweep-405-rl-修炼第二弹-训练时该盯哪些指标/) | 大海无量（2026-10-15）以 LoongSage 代码库为例，讲清 RL 训练该盯哪些指标：RL loss 本身不 |
-| 2026-11-27 | 扫读 | [Async TP 拆解（2）：融合算子里到底发生了什么](./sweep-404-async-tp-拆解-2-融合算子里到底发生了什么/) | Mxandre（2026-11-11）逐行拆解 PyTorch 的 fused_all_gather_matmul /  |
-| 2026-11-27 | 扫读 | [一文学习 AReaL 的优雅架构设计](./sweep-403-一文学习-areal-的优雅架构设计/) | SGLang RL 组 Chayenne Zhao（2025-12-13，332 赞 / 522 收藏）从 gsm8k_ |
-| 2026-11-27 | 扫读 | [【完整版】付鹏：为什么每次市场崩盘，大多数人都跑不掉？](./sweep-402-完整版-付鹏-为什么每次市场崩盘-大多数人都跑不掉/) | 不会就问TALK 对谈经济学家付鹏（2026-11-23，完整版，9万播放）：聊透市场崩盘时大多数人跑不掉的机制——周期 |
-| 2026-11-26 | 扫读 | [[综述]2026 CUDA Kernel Agent研究综述](./sweep-401-综述-2026-cuda-kernel-agent研究综述/) | Yazhu（NUS）的长篇综述（11 节、21 篇参考文献，2026-10-06 修订）：系统梳理 CUDA Kerne |
-| 2026-11-26 | 扫读 | [Anthropic崛起史：最强AI背后的矛与盾，布道者与伪君子【硅谷101】](./sweep-400-anthropic崛起史-最强ai背后的矛与盾-布道者与伪君子-硅谷101/) | 硅谷101（2026-11-19，1 小时 39 分，31.8 万播放）采访曾与 Dario 共事的研究者、投资人与行业 |
-| 2026-11-26 | 扫读 | [从 TB2 到 TB4 / Science：在 StepFun 做了一年 Agent 合成数据后的复盘](./sweep-399-从-tb2-到-tb4-science-在-stepfun-做了一年-agent-合成数据后的复/) | StepFun 的 Yongchi Zhao 复盘一年 Terminal-Bench 任务合成：上半年 Agent Sc |
-| 2026-11-26 | 扫读 | [当 Agentic RL 训练，遇到长上下文压缩](./sweep-398-当-agentic-rl-训练-遇到长上下文压缩/) | 喔喔喔（2026-11-22）从 RL 前缀一致性出发，讲清 Agentic RL 长轨迹触发上下文压缩后为何不能再把整 |
-| 2026-11-25 | 扫读 | [为什么GRPO很容易训飞，训到一半reward就很容易突然掉下来？](./sweep-397-为什么grpo很容易训飞-训到一半reward就很容易突然掉下来/) | 白露未晞me（2026-11-24）用三答案极简模型严格证明：GRPO 的组内相对优势 + 有限采样 + softmax |
-| 2026-11-25 | 扫读 | [最后一颗明珠 Claude × 黎曼猜想](./sweep-396-最后一颗明珠-claude-黎曼猜想/) | 凛雪_Yuki（2026-11-21，26 分钟）梳理 Claude 参与黎曼猜想证明的人机协作事件：AI 给出证明尝试 |
-| 2026-11-25 | 扫读 | [【Green Context MoE】GC MoE K3：Kimi K3.1 Pro MoE 全量优化](./sweep-395-green-context-moe-gc-moe-k3-kimi-k3-1-pro-moe-全量/) | 木子知（2026-11-24）用 CUDA Green Context 把整个 Kimi K3.1 Pro latent |
-| 2026-11-25 | 扫读 | [GPU 架构学习（七）：Hopper mbarrier 与 Pipeline](./sweep-394-gpu-架构学习-七-hopper-mbarrier-与-pipeline/) | 唐池的 NVIDIA GPU 架构系列第 7 篇（2026-11-24）：接上篇 TMA，讲清 Hopper 异步编程的 |
-| 2026-11-24 | 扫读 | [当世界最强的两个AI同台竞技｜AI算法对抗大赛第11集 OA争霸（上）](./sweep-393-当世界最强的两个ai同台竞技-ai算法对抗大赛第11集-oa争霸-上/) | 两大旗舰模型在 OA 算法题上正面竞技的对决（2026-11-20，61.1万播放）：同题并排对比解题策略、速度与失误模 |
-| 2026-11-24 | 扫读 | [在 H100 上看见 PDL：让下一个 kernel 提前启动](./sweep-392-在-h100-上看见-pdl-让下一个-kernel-提前启动/) | 抖音 AI Infra 作者在 H100 上实测 CUDA PDL：RMSNorm→QKV 场景下后继 kernel 提 |
-| 2026-11-24 | 扫读 | [RL 修炼第一弹： 一个 step 都有什么](./sweep-391-rl-修炼第一弹-一个-step-都有什么/) | 大海无量把一个 RL 训练 step 拆成采样—打分—算优势—前向—更新五步，讲清四种 logprob 的分工、重要性采 |
-| 2026-11-24 | 扫读 | [心灵迷局：究竟是什么让一个人精神失控？](./sweep-390-心灵迷局-究竟是什么让一个人精神失控/) | 大圆镜科普×灵溪实验室“精神健康”系列开篇（7:53）：从双胞胎研究切入，沿 170 多万人 DNA 研究、脑回路图谱， |
-| 2026-11-24 | 扫读 | [Meta这次直接让Agent当算法工程师，上手优化排序模型](./sweep-389-meta这次直接让agent当算法工程师-上手优化排序模型/) | 杨沐白解读 Meta 论文《MLE Agents》（arXiv:2611.23910）：Claude Opus 4.8  |
-| 2026-11-24 | 扫读 | [新化文印：五分钱的千亿生意](./sweep-388-新化文印-五分钱的千亿生意/) | 因果罐头（2026-11-09，63万播放）拆解湖南新化人如何把五分钱一张的复印生意做成千亿产业：从修打字机、翻新二手复 |
-| 2026-11-23 | 扫读 | [DeepSeek-V4.1-Flash 在 H20 上的七步优化：端到端延迟 13.6 秒降到 4.7 秒](./sweep-387-deepseek-v4-1-flash-在-h20-上的七步优化-端到端延迟-13-6-秒降到/) | BBuf 解读蚂蚁国际 AI Infra 团队的 LMSYS 博客（2026-11-19）：8 卡 H20-3e + S |
-| 2026-11-23 | 扫读 | [重力究竟是什么？｜爱因斯坦与相对论](./sweep-386-重力究竟是什么-爱因斯坦与相对论/) | 司文的不思議世界（27:59）从伽利略的自由落体实验讲起，经牛顿万有引力、狭义相对论的光钟与时间膨胀，到爱因斯坦广义相对 |
-| 2026-11-23 | 扫读 | [史上最大IPO，你买了？亏麻了？我从Anthropic账本中看到的AI泡沫](./sweep-385-史上最大ipo-你买了-亏麻了-我从anthropic账本中看到的ai泡沫/) | Evelyn爱武林（沃顿、ex-Two Sigma、千亿美资基金投资人）通读 Anthropic 300+ 页招股书：以 |
-| 2026-11-23 | 扫读 | [训了一个kernel优化模型后的感想](./sweep-384-训了一个kernel优化模型后的感想/) | RL Framework 团队的唐剑以有限经费只训一个模型 KODA（Qwen3.6-35B-A3B），专攻 Kerne |
-| 2026-11-23 | 扫读 | [DeepSeek 低比特格式漫谈：从 V3 的 FP8 到 V4 的 FP4，权重、KV 与 kernel](./sweep-383-deepseek-低比特格式漫谈-从-v3-的-fp8-到-v4-的-fp4-权重-kv-与-k/) | 刘景初（清华博士）沿 DeepSeek V3→V4.1-Flash 的技术报告精讲低比特格式：FP8 训练如何用细粒度  |
-| 2026-11-22 | 扫读 | [从技术报告看On-Policy Distillation的崛起: 大模型后训练新范式](./sweep-382-从技术报告看on-policy-distillation的崛起-大模型后训练新范式/) | 潜龙勿用对照 Qwen3、GLM-5、MiMo-V2、DeepSeek-V4 四份技术报告精讲 On-Policy Di |
-| 2026-11-22 | 扫读 | [为什么中国模型都在开源？](./sweep-381-为什么中国模型都在开源/) | 林亦LYi 以“斩杀线”（能力-成本 Pareto 前沿）解释中国开源模型为何在海外走红：Agent 时代成本爆炸倒逼性 |
-| 2026-11-22 | 扫读 | [盘点近期loop架构的工业级实现及带来的scaling law](./sweep-380-盘点近期loop架构的工业级实现及带来的scaling-law/) | 盘点商汤 SenseNova-Loop-9B 与英伟达 Dory1.0-4B 两个 loop 架构的工业实现：只 loo |
-| 2026-11-22 | 扫读 | [【SOSP26】少量 GPU，撑起整片规模：用 CrystalLLM 高保真仿真 LLM 训练](./sweep-379-sosp26-少量-gpu-撑起整片规模-用-crystalllm-高保真仿真-llm-训练/) | 想飞的石头（2026-11-21）精讲 SOSP'26 论文 CrystalLLM：用不到 1% 的 GPU 高保真仿真 |
-| 2026-11-22 | 扫读 | [我花“百万”投资一家网吧，到底赚了还是赔了？](./sweep-378-我花-百万-投资一家网吧-到底赚了还是赔了/) | 杰克小兔（2026-11-05，21:30，4.3万赞）调研低价网吧、电竞酒店、连锁网吧后，真金白银花约百万投资一家网吧 |
-| 2026-11-21 | 扫读 | [为什么 AI 时代值得重新讨论 OS：从 Linux Kernel 到 GPU 执行栈的系统重构](./sweep-377-为什么-ai-时代值得重新讨论-os-从-linux-kernel-到-gpu-执行栈的系统重构/) | 王多鱼-加油（2026-04-06，409 赞 / 626 收藏）从第一性原理讲 OS 的本质是资源抽象：Linux 靠 |
-| 2026-11-21 | 扫读 | [时隔5年，我造出一台满血版AI手机，能控制任意软件！](./sweep-376-时隔5年-我造出一台满血版ai手机-能控制任意软件/) | 晨钟酱（2026-11-21，6:30，13.5万播放）：5 年前自研的《自动化助手》只能按脚本点按滑动、看不懂屏幕；这 |
-| 2026-11-21 | 扫读 | [关于分离架构的一点碎碎念——从 Prefill/Decode 分离到 Attention/FFN 分离，重新理解大模型推理的性能](./sweep-375-关于分离架构的一点碎碎念-从-prefill-decode-分离到-attention-ffn/) | 美团 mlsys 实习生 QIU Chengyu（2026-11-20，19 赞）从一年分离式推理实践出发：MFU、利用 |
-| 2026-11-21 | 扫读 | [我亲眼看到了量子力学，真的太诡异了！](./sweep-374-我亲眼看到了量子力学-真的太诡异了/) | Veritasium（2026-11-15，63:50）实地重现实验讲超流体与玻色-爱因斯坦凝聚：世界上最冷的液体如何让 |
 | 2026-09-29 | 想法 | [Muse 替代信息流](./idea-8-muse-替代信息流/) | 核心判断：信息流时间会少，但不会自动少。设计从刷流到定向提问的替代回路——找答案就问 Muse、无聊就离屏、睡前听音频— |
 | 2026-09-29 | 想法 | [CPU 与虚拟机](./idea-7-cpu-与虚拟机/) | 讲清 socket / core / thread / vCPU 四级概念、hypervisor 时间片调度、硬件虚拟化 |
 | 2026-09-29 | 想法 | [Loop / Graph Engineering](./idea-6-loop-graph-engineering/) | 澄清三个易混概念：Loop 是运行时控制结构，Graph 是控制流的显式表示，Engineering 是让循环可靠的整套 |

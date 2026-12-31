@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>读懂 Interval-Constrained Brownian Paths：被关在区间里的布朗路径，怎样精确采样？</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎收藏</div>
+<h1>读懂 Interval-Constrained Brownian Paths：被关在区间里的布朗路径，怎样精确采样？</h1>
+<p class="sub">论文精读（Herbei &amp; Somnath，arXiv:2609.21943）：布朗路径被关在 [0,a] 内时如何精确采样固定时刻位置——核心只有 killed 转移密度 g 与边界 meander 密度 h，桥密度是两者乘积归一化；双级数表示按参数切换收敛方向，Devroye series method 用单调上下界做无截断的精确拒绝采样，六个算法覆盖四种端点组合并给出接受率与耗时表。每条结论标注论文页码/公式号可核查，正中概率与精确模拟。</p>
+<p class="meta">2026-12-30</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2121364367262466458">https://zhuanlan.zhihu.com/p/2121364367262466458</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 问题与总纲</h2>
+<ul>
+<li>路径关在 [0,a] 内，固定时刻精确采样：外推（只知起点）与插值（已知首尾的桥）</li>
+<li>核心只有两个密度：g（内点 killed 转移密度）与 h（边界起点 meander 密度）；桥密度 = 两者乘积归一化（Prop.1）</li>
+<li>边界端点是零概率条件的极限，须用 meander 处理，四种端点组合各有算法</li>
+</ul>
+<h2>2. 双级数表示</h2>
+<ul>
+<li>镜像/反射求和：短时收敛快（衰减 e^{-βt n²}）；正弦谱展开：长时收敛快（e^{-αt n²}）</li>
+<li>αt=π²t/(2a²)、βt=a²/(2t)，Jacobi theta 恒等式保证等价，可按参数自动切换</li>
+<li>Fig.1/Fig.4 各以 10,000 样本验证直方图与理论密度重合</li>
+</ul>
+<h2>3. 精确拒绝采样</h2>
+<ul>
+<li>Devroye series method：目标是无穷级数时不用截断近似，用单调上下界 L_N/U_N 在有限项内严格判定接受/拒绝</li>
+<li>Prop.2 给紧余项界；tol=2⁻⁵³ 时所需项数 N 仍温和</li>
+</ul>
+<h2>4. 边界与桥的六个算法</h2>
+<ul>
+<li>Alg.1–2 采 h：两条包络（Rayleigh 混合 vs 帐篷密度），交叉点 α0≈1.086165，两侧接受率都 ≥ 约 0.70</li>
+<li>Alg.3–6 采桥：提议取乘积的一个因子、接受看另一因子/常数上界；多时刻骨架靠 Markov 性质顺序复用</li>
+<li>Table 1（a=2,T=3）：Alg.6 接受率 0.343–0.512、0.322–0.491s/10k，明显优于 Alg.3 的 0.112–0.130</li>
+</ul>
+<h2>5. 局限与追问</h2>
+<ul>
+<li>实验只有直方图对照 + 接受率/耗时，无下游任务或与近似采样器的系统 benchmark</li>
+<li>「精确」是分布意义，浮点仍有界；时变边界/漂移、与 exact simulation 的比较留作追问</li>
+<li>代码：github.com/herbei/Brownian_Extrapolation_Interpolation</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+  A[布朗路径关在区间内] --&gt; B[g 内点killed密度]
+  A --&gt; C[h 边界meander密度]
+  B --&gt; D[桥密度等于乘积归一化]
+  C --&gt; D
+  B --&gt; E[双级数按参数切换]
+  C --&gt; E
+  E --&gt; F[series上下界精确判定]
+  F --&gt; G[六算法覆盖四种端点]
+  G --&gt; H[Markov顺序拼多时刻骨架]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">数学</span><span class="tag">概率论</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-30</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

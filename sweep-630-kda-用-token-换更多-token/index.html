@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDA：用 token 换更多 token</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>KDA：用 token 换更多 token</h1>
+<p class="sub">KDA Team 一手工程报告（BBuf 发布，附 github.com/NVlabs/kda 与 arXiv:2612.38337）：让 Agent 自己优化生产级 GPU Kernel 的 InferenceRSI 实践——任务契约、纯 CPU 隔离容器+共享 GPU 调度、五级 Layered Judge 防 reward hacking、Ralph Loop 与精炼 skills，含大量对照/消融/反例（如挂 1550 页手册反而慢 8.9%）。数字均为团队自报、无独立第三方复核；正中 Agent harness 与 GPU kernel 优化。</p>
+<p class="meta">2026-12-31</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2122037321126131663">https://zhuanlan.zhihu.com/p/2122037321126131663</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 三结论</h2>
+<ul>
+<li>Agent 时代实现简单、定义与验收困难</li>
+<li>人类注意力跟不上 agent，需 workflow 以最小人力换最大产出</li>
+<li>专家经验仍有价值，精炼 skills 甚至能帮最强模型</li>
+<li>InferenceRSI：用今天的 token 优化推理 kernel，换明天更多/更便宜的 token</li>
+</ul>
+<h2>2. Workflow 与任务契约</h2>
+<ul>
+<li>Engine→Kernel：pilot→scan→batch，采 GPU trace 确认真实路径，再拆任务契约</li>
+<li>契约四要素：参考实现、测试负载、shape/布局、每输出张量正确性判据</li>
+<li>Kernel→Engine：核对 judge 记录/哈希/launch 参数后回引擎端到端验收</li>
+</ul>
+<h2>3. 隔离、调度与五级 Judge</h2>
+<ul>
+<li>agent 在纯 CPU 容器看不到 GPU/评测文件，只留 gpu-run 与 submit</li>
+<li>实测并行优化 16 个算子 token 389.8M→289.0M（-25.9%，自报）</li>
+<li>Layered Judge：静态检查→冒烟→公开压力→私有 holdout 只返 Pass/Fail→干净 GPU 计时防缓存作弊</li>
+<li>reward hacking 实例：写死常数假加速 3.74×，去掉后真实 2.48×</li>
+</ul>
+<h2>4. Humanize、Ralph Loop 与 Skills</h2>
+<ul>
+<li>workflow 用 Python 程序写而非 Markdown prompt；Ralph Loop 每轮丢弃对话、重交原始任务</li>
+<li>对照：几何平均加速 3.10×→3.38×→3.53×（自报）</li>
+<li>Skills 消融 +12~14%；反例：挂 1550 页手册反而 -8.9%，精炼在于过滤噪音</li>
+<li>VC-Attention：exp 被 SFU 卡住，把指数挪到 CUDA core 回到 MMA-bound</li>
+</ul>
+<h2>5. 端到端与边界</h2>
+<ul>
+<li>自报 B300 三模型 TPOT 提速 1.13–1.42×、53 个 PR 合入上游</li>
+<li>主动承认开源模型收益不稳；冠军/4.42× 等按作者宣称读</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+  A[用token换token] --&gt; B[任务契约定义验收]
+  B --&gt; C[CPU隔离容器]
+  C --&gt; D[共享GPU调度]
+  D --&gt; E[五级Judge防作弊]
+  E --&gt; F[Ralph Loop丢弃历史重开]
+  F --&gt; G[精炼Skills过滤噪音]
+  G --&gt; H[Kernel回引擎端到端验收]
+  H --&gt; I[推理更便宜更多token]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">Agent Infra</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2026-12-31</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>

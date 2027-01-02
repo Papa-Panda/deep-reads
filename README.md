@@ -38,6 +38,8 @@
 | sweep-48-知 | 深读 | [知乎回答 2058448873…](./sweep-48-知乎回答-2058448873/) |  |
 | sweep-46-从 | 深读 | [从三份年报到研究交付，AI工具怎么帮你做金融研究？_哔哩哔哩_bilibili](./sweep-46-从三份年报到研究交付-ai工具怎么帮你做金融研究-哔哩哔哩-bilibili/) |  |
 | sweep-45-t | 深读 | [test time reinforcement learning](./sweep-45-test-time-reinforcement-learning/) |  |
+| sweep-433- | 深读 | [漫谈之RL对齐工作,把 RL 训推做成 bitwise](./sweep-433-漫谈之rl对齐工作-把-rl-训推做成-bitwise/) |  |
+| sweep-432- | 深读 | [我们能看见力了](./sweep-432-我们能看见力了/) |  |
 | sweep-431- | 深读 | [搜推场景下的Target-Attention和可变长Flash-attention的加速策略](./sweep-431-搜推场景下的target-attention和可变长flash-attention的加速策略/) |  |
 | sweep-430- | 深读 | [AI短剧90%以上血亏！钱到底被谁赚走了？【乌鸦校尉】](./sweep-430-ai短剧90-以上血亏-钱到底被谁赚走了-乌鸦校尉/) |  |
 | sweep-429- | 深读 | [Qwen4拿到了中文模型大结果！？](./sweep-429-qwen4拿到了中文模型大结果/) |  |
@@ -384,6 +386,8 @@
 | sweep-100- | 深读 | [Claude Code源码曝光 底层技术硬核拆解：1884个文件背后，Anthropic如何构建Agent Runtime？](./sweep-100-claude-code源码曝光-底层技术硬核拆解-1884个文件背后-anthropic如何构建/) |  |
 | sweep-10-雪 | 深读 | [雪球 402127008 - 抓取受限](./sweep-10-雪球-402127008-抓取受限/) |  |
 | deepread-l | 深读 | [LangChain smithtune × 小米 HySparse2 深读](./deepread-langchain-smithtune-小米-hysparse2-深读/) |  |
+| 2027-01-01 | 扫读 | [从一条 trajectory 看懂 RL](./sweep-633-从一条-trajectory-看懂-rl/) | 原创教学长文：用一条虚构的订餐厅 trajectory（四次尝试只有一次做对）串起生产级 RL 全链路——verifie |
+| 2027-01-01 | 扫读 | [GTP：把 DP/TP/SP/CP/FSDP 统一成一种并行，12,288 张 GB300 上跑到 13 EFLOP/s](./sweep-632-gtp-把-dp-tp-sp-cp-fsdp-统一成一种并行-12-288-张-gb300-上跑/) | 转述解读 NVIDIA GTP 论文（arXiv:2611.32057v2）：DP/TP/SP/CP/FSDP 不是五种 |
 | 2026-12-31 | 扫读 | [MiniMax Sparse Attention 2 如何降低百万级上下文的推理开销](./sweep-631-minimax-sparse-attention-2-如何降低百万级上下文的推理开销/) | 王易诺的 MiniMax MSA2 论文精讲（转述、非自测）：稀疏注意力瓶颈不在主分支读多少，而在索引器选块扫描整段历史 |
 | 2026-12-31 | 扫读 | [KDA：用 token 换更多 token](./sweep-630-kda-用-token-换更多-token/) | KDA Team 一手工程报告（BBuf 发布，附 github.com/NVlabs/kda 与 arXiv:2612 |
 | 2026-12-30 | 扫读 | [Looped Transformer直觉与学习-个人笔记](./sweep-629-looped-transformer直觉与学习-个人笔记/) | 转述张祥雨（Step5）演讲的个人笔记，观点密度高：loop 的价值不在动态深度（训练太难、已搁置），而在两处——数据稀 |
@@ -579,8 +583,6 @@
 | 2026-12-02 | 扫读 | [RAG 答错了先别急着调 Prompt：从“搜不到”到“搜到了模型不信”，两条完全不同的故障链路](./sweep-436-rag-答错了先别急着调-prompt-从-搜不到-到-搜到了模型不信-两条完全不同的故障链路/) | RAG 答错的两种故障链路拆解：搜不到用 ExpandR 联合优化查询扩写与稠密检索（DPO），搜到了模型不信则用 Pa |
 | 2026-12-02 | 扫读 | [反直觉！负样本强化学习在LLM推理中的奇效](./sweep-435-反直觉-负样本强化学习在llm推理中的奇效/) | 弗吉尼亚大学/普林斯顿论文精讲：只用负样本做 RLVR（NSR），Pass@1 媲美 PPO/GRPO，Pass@256 |
 | 2026-12-02 | 扫读 | [DeepSeek开源国产推理代码 \| 对话清华教授刘知远、于济凡谈中国AI开源社区的价值](./sweep-434-deepseek开源国产推理代码-对话清华教授刘知远-于济凡谈中国ai开源社区的价值/) | 图灵的猫 70 分钟对谈清华刘知远、于济凡：DeepSeek 开源国产推理代码的价值与中国 AI 开源社区，兼谈 AI  |
-| 2026-12-02 | 扫读 | [漫谈之RL对齐工作,把 RL 训推做成 bitwise](./sweep-433-漫谈之rl对齐工作-把-rl-训推做成-bitwise/) | 一线 RL infra 踩坑笔记：把 Megatron 训练端与 SGLang 推理端在同一批 token 上算出的 l |
-| 2026-12-02 | 扫读 | [我们能看见力了](./sweep-432-我们能看见力了/) | SteveMould 12:49 硬核物理科普：用偏振片 + 光弹性让颗粒材料里的力链肉眼可见，从偏振光原理、双折射讲到 |
 | 2026-09-29 | 想法 | [Muse 替代信息流](./idea-8-muse-替代信息流/) | 核心判断：信息流时间会少，但不会自动少。设计从刷流到定向提问的替代回路——找答案就问 Muse、无聊就离屏、睡前听音频— |
 | 2026-09-29 | 想法 | [CPU 与虚拟机](./idea-7-cpu-与虚拟机/) | 讲清 socket / core / thread / vCPU 四级概念、hypervisor 时间片调度、硬件虚拟化 |
 | 2026-09-29 | 想法 | [Loop / Graph Engineering](./idea-6-loop-graph-engineering/) | 澄清三个易混概念：Loop 是运行时控制结构，Graph 是控制流的显式表示，Engineering 是让循环可靠的整套 |

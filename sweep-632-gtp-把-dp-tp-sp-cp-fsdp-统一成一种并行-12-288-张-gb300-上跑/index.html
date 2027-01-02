@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTP：把 DP/TP/SP/CP/FSDP 统一成一种并行，12,288 张 GB300 上跑到 13 EFLOP/s</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#23272f;--muted:#6b7280;--accent:#1e40af;
+--accent-ink:#1e3a8a;--accent-bg:#eff6ff;--border:#e8e4dc;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:20px;padding:40px 36px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.1em;background:rgba(255,255,255,.18);
+padding:4px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:700}
+.hero .sub{opacity:.9;font-size:15px;margin:6px 0 0}
+.hero .meta{opacity:.75;font-size:13.5px;margin:10px 0 0}
+.hero .meta a{color:#fff}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:30px 34px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.sec h2{margin:0 0 18px;font-size:21px;color:var(--accent-ink);
+border-bottom:2px solid var(--accent-bg);padding-bottom:10px}
+.sec ul,.sec ol{margin:0 0 14px;padding-left:24px}
+.sec li{margin-bottom:10px}
+.sec li::marker{color:var(--accent);font-weight:600}
+.sec p{margin:0 0 14px}
+.src{margin:20px 0;padding:14px 20px;background:var(--accent-bg);border-radius:12px;font-size:15px}
+.src a{color:var(--accent-ink);font-weight:600;word-break:break-all}
+.mermaid{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+.back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent-ink)}
+.footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.tag{display:inline-block;font-size:12.5px;background:#eef2ff;color:var(--accent-ink);
+border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 全部内容</a>
+<div class="hero">
+<div class="kicker">扫读 SWEEP · 知乎推荐</div>
+<h1>GTP：把 DP/TP/SP/CP/FSDP 统一成一种并行，12,288 张 GB300 上跑到 13 EFLOP/s</h1>
+<p class="sub">转述解读 NVIDIA GTP 论文（arXiv:2611.32057v2）：DP/TP/SP/CP/FSDP 不是五种并行，而是同一 GEMM 切分框架的特例——参数沿隐藏维切 t 份、激活沿 token 维切 c 份，再物化开关决定 SP/FSDP；真正的工程创新是把参数 all-gather 调度粒度从 block 下沉到每个 GEMM，用预取链藏通信。数字均为论文自报（12,288 张 GB300 达 13.03 EFLOP/s、弱扩展 98.2%），且只在 GB300 拓扑验证、基准多为代理模型。正中分布式训练 infra 与 FSDP 底层。</p>
+<p class="meta">2027-01-01</p>
+</div>
+<div class="src">原文链接：<a href="https://zhuanlan.zhihu.com/p/2122377638237034384">https://zhuanlan.zhihu.com/p/2122377638237034384</a></div>
+<div class="sec"><h2>大纲</h2><h2>1. 统一框架：两条切分轴</h2>
+<ul>
+<li>线性层 GEMM：参数沿隐藏维切 t 份、激活沿 token 维切 c 份，n=t·c 张卡，两轴独立</li>
+<li>激活再物化（all-gather 还原）= SP；参数再物化 = FSDP；PP 不在框架内但正交可组合</li>
+</ul>
+<h2>2. 权重组与 GTP 度</h2>
+<ul>
+<li>参数只 shard 到 r 张卡（权重组），每卡持久存 1/(t·r)，GEMM 前组内 all-gather 出 1/t 分片；GTP 度 p=t·r</li>
+<li>特例：r=c,t=1 是 FSDP；r=1,t=1 是 DP；t&gt;1 叠 r 是 TP+FSDP 组合</li>
+<li>MoE 专家权重另做 EGTP、度数独立；长序列 q×m 放置使有效 CP=q·m，避免权重组跨 NVLink 域</li>
+</ul>
+<h2>3. 通信账本与最优 TP 度</h2>
+<ul>
+<li>参数再物化 γW=1.5、激活再物化 γX=1.25：显存换通信的明账</li>
+<li>最优 t<em>=√[1.2·(h'/s)·(Bt/Bc)]：每卡 token 多则 t</em>→1（像 FSDP），token 少/层宽/链路快则加大 TP</li>
+<li>核心变量是每专家 token 数 s_e：决定通信能否被计算藏住的是 token 数而非权重大小，梯度累积救不了</li>
+</ul>
+<h2>4. 关键设计：消灭单位等待</h2>
+<ul>
+<li>FSDP 的 module hook 让第一个 GEMM 等全 block 参数；GTP 把调度下沉到每个 GEMM，静态权重可提前发 all-gather</li>
+<li>C1 预取链、C2 逐消费者等待、C3 本地专家权重合并一次 all-gather；消融去掉三者分别 -12.2%/-15.7%/-8.3%</li>
+</ul>
+<h2>5. 评测（转述论文自报）</h2>
+<ul>
+<li>Internal-2T 全模型 12,288 卡达 13.03 EFLOP/s、1,060 TFLOP/s/GPU，弱扩展效率 98.2%</li>
+<li>vs Megatron-FSDP 吞吐 1.05–1.55×、显存低 4–16%；vs 调优 3D 并行吞吐 1.27–1.31× 但多用 29–48% 显存</li>
+<li>8K→1M 上下文吞吐 1,258→883 TFLOP/s/GPU，attention 占计算升至约 64%</li>
+</ul>
+<h2>6. 局限</h2>
+<ul>
+<li>只在 GB300（72 卡域/900GB/s/域间 100GB/s）验证，换拓扑 t* 与放置收益全变</li>
+<li>基准多为随机初始化、MXFP8、强制负载均衡、减层代理模型；vs FSDP2 仅 256 卡单点且条件不完全等</li>
+</ul></div>
+<div class="sec"><h2>流程图</h2><div class="mermaid">graph TD
+  A[GEMM双输入 X与W] --&gt; B[参数切t份 激活切c份]
+  B --&gt; C[再物化开关]
+  C --&gt; D[激活还原即SP]
+  C --&gt; E[参数还原即FSDP]
+  E --&gt; F[权重组r卡 shard]
+  F --&gt; G[逐GEMM预取链藏通信]
+  G --&gt; H[消灭block级单位等待]
+  H --&gt; I[12288卡 13 EFLOPs 论文自报]</div></div>
+<div class="sec"><h2>标签</h2><span class="tag">AI</span><span class="tag">训练Infra</span></div>
+<div class="footer">Papa-Panda / deep-reads · 知乎/B站扫读归档 · 2027-01-01</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>
